@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Study buddy",
-    "description": "Turn your notes into a sourced knowledge map, explanations, quizzes, and spaced review inside your own DSH.",
-    "detail": "docs/DETAIL.md"
+    "description": "Close the notes and explain in your own words, then let an AI examiner follow up from the source. Keep accepted gaps in a misconception notebook, confirm them yourself after immediate or 24h+ delayed variant retest, and save a checked, restorable local archive. Bundled bilingual course r5."
   }
 }
