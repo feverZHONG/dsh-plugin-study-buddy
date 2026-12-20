@@ -1,9 +1,9 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "DSH code plugin: a local-first study workbench with a bundled bilingual course, turning your own notes into a sourced knowledge map, explanatory cards, quizzes, and spaced review.",
+  "description": "DSH code plugin: a retell-first coach that asks you to explain from memory, then has a sourced AI examiner follow up; local records, independent FSRS retelling, and a bundled bilingual course.",
   "keywords": [
     "dsh",
     "dsh-plugin",

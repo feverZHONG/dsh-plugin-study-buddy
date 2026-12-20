@@ -1,36 +1,64 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-20T22:06:00+08:00",
+  "checkedAt": "2026-12-20T22:37:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows after installing the local plugin. The first two surfaces show the v0.2.0 bundled course and a user course together after resetting built-in progress. Later surfaces were captured for v0.1.0 with a real model-generated course; the source-aware explanation label keeps those user-course screenshots accurate. Width and height describe the PNG evidence file itself at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations made against the saved images and live interaction, not automated pixel assertions.",
+  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows with the local study-buddy v0.3.0 build. wide-library-builtin and narrow-builtin-library show the updated r2 course alongside the user’s existing course; the built-in verification records were reset afterward. wide-retell-* and narrow-retell-home record a real default-model retell on built-in node-cycle using a deliberately incomplete answer: two saved attempts, one learner-confirmed gap, a retried examiner response, a Good self-rating, and persistence after reload. Examiner wording is observed model output, not an endorsed answer key. wide-workspace, wide-practice-feedback, regular-*, and narrow-study/narrow-map-drawer remain valid v0.1 evidence for the user course tabs, whose visible behavior did not change. Width and height describe the final PNG evidence file at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations from saved images and live interaction, not automated pixel assertions.",
   "surfaces": [
     {
       "id": "wide-library-builtin",
       "width": 1478,
       "height": 912,
       "pixelRatio": 1,
-      "state": "Library with the bundled bilingual course and an existing user course, Simplified Chinese, built-in progress reset",
+      "state": "Library after v0.3 verification: built-in course r2 plus existing user course; built-in progress reset",
       "method": "manual",
       "screenshot": "docs/images/acceptance/wide-library-builtin.png",
       "checks": [
-        "The built-in course appears first with a visible 内置课程 badge, 适配 v0.2.0 · 内容包 r1, 12 questions, and 6 recall cards due.",
-        "Its action row offers 重置进度 instead of deleting it; the neighboring user course keeps its ordinary 删除 action.",
-        "Both course cards fit inside the library at 1478x912 without overlap, clipped controls, or horizontal scrolling."
+        "The built-in card shows 14 questions, 适配 v0.3.0 · 内容包 r2, 已掌握 0/7 and 7 cards due; the reset toast confirms only the built-in learning progress was reset.",
+        "The action is 开始反讲, not a document-generation CTA; the user-owned course still offers 删除 and its existing 20-question content.",
+        "Both cards, actions and the toast fit at 1478x912 without overlap, clipping or horizontal page scroll."
       ]
     },
     {
-      "id": "wide-builtin-study",
+      "id": "wide-retell-home",
       "width": 1478,
       "height": 912,
       "pixelRatio": 1,
-      "state": "Bundled course open at zero progress: three source passages, three top-level chapters, six concrete points, structured explanation",
+      "state": "Retell home after one completed round and page reload; seven concrete points, persisted schedule and history",
       "method": "manual",
-      "screenshot": "docs/images/acceptance/wide-builtin-study.png",
+      "screenshot": "docs/images/acceptance/wide-retell-home.png",
       "checks": [
-        "The map shows the three chapters and six concrete points delivered by the bundled pack, with 待学习 6 and 已掌握 0.",
-        "The selected point shows 结构化详解 rather than claiming the authored text was AI-generated; source passage [src-1-c0] is visible on the right.",
-        "The title, long summary, steps, callout, passages, and 问搭子 control fit the three-pane wide layout without overlap."
+        "Retell is the selected first tab; 学习地图, 练习, 复习 and 进度 remain available without 问搭子 acting as the opening action.",
+        "The page shows the v0.3 tagline, seven concrete points including the new 先反讲，再对照反馈, one recorded point, next retell time, and a completed-round history row.",
+        "Only titles, dates and status badges appear before starting; no overview, detailed explanation, source passage, quiz answer or previous answer is expanded."
+      ]
+    },
+    {
+      "id": "wide-retell-writing",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "First closed-book retell answer being composed; no examiner feedback yet",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-retell-writing.png",
+      "checks": [
+        "Before submission the panel shows only the point title, closed-book cue, generic explanation task, local draft note and empty 8000-character composer.",
+        "No overview, AI/structured explanation, source pane, quiz answer, prior answer or Ask-buddy action is visible in this stage.",
+        "The prompt and composer fit inside the main pane at 1478x912; the submit action is disabled while empty."
+      ]
+    },
+    {
+      "id": "wide-retell-feedback",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Read-only history of a real examiner round: incomplete first explanation, confirmed gap resolved after follow-up",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-retell-feedback.png",
+      "checks": [
+        "The saved first answer is shown apart from the examiner reference verdict, strengths, specific gap and a clickable [src-1-c0] citation.",
+        "A learner-confirmed gap is visibly labelled 已记入误解记录 and 考官认为这次补上了 after the follow-up; the disclaimer says feedback is advisory and does not change mastery or card schedules.",
+        "The long Chinese feedback wraps inside the card without horizontal overflow; the page is shown in read-only history after reopening the persisted round."
       ]
     },
     {
@@ -118,31 +146,31 @@
       ]
     },
     {
-      "id": "narrow-builtin-study",
-      "width": 884,
-      "height": 892,
-      "pixelRatio": 1,
-      "state": "884px-wide desktop window with the sidebar collapsed; bundled course at zero progress, study card",
-      "method": "manual",
-      "screenshot": "docs/images/acceptance/narrow-builtin-study.png",
-      "checks": [
-        "At narrow width the map and sources are behind 地图 and 原文 controls; only the study card occupies the body.",
-        "The built-in course title, 结构化详解 heading, steps, callout, source citation, and 问搭子 control wrap inside the 884px window without horizontal scrolling.",
-        "The card remains readable in a single column; source and map drawers remain available rather than squeezing three panes."
-      ]
-    },
-    {
       "id": "narrow-builtin-library",
       "width": 884,
       "height": 892,
       "pixelRatio": 1,
-      "state": "884px-wide desktop window with the sidebar collapsed; library shows the bundled course and one user course after reset",
+      "state": "884px desktop window with sidebar collapsed; v0.3 library shows built-in r2 and existing user course",
       "method": "manual",
       "screenshot": "docs/images/acceptance/narrow-builtin-library.png",
       "checks": [
-        "Both course cards fit at 884px; the built-in badge wraps onto its own line without covering the title, questions, or version.",
-        "The built-in card offers 重置进度; the user course keeps 删除. Descriptive text truncates with an ellipsis instead of overflowing.",
-        "The import button, course cards, and progress tracks stay within the viewport without horizontal scrolling."
+        "Both cards fit at 884px; the built-in badge wraps above the 14 questions and 适配 v0.3.0 · 内容包 r2 metadata.",
+        "Both primary actions read 开始反讲; built-in offers 重置进度 and the user course keeps 删除. Descriptions truncate rather than overflow.",
+        "No horizontal scrollbar or overlap appears within the 884x892 window."
+      ]
+    },
+    {
+      "id": "narrow-retell-home",
+      "width": 884,
+      "height": 892,
+      "pixelRatio": 1,
+      "state": "884px desktop window with sidebar collapsed; persisted retell home before cleanup",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-retell-home.png",
+      "checks": [
+        "At narrow width reference buttons (地图/原文) and 问搭子 are hidden during retell; only the two-column point cards and tabs remain in the body.",
+        "All tabs, the long explanation-first tagline, point titles, next-retell time and progress note wrap or fit without horizontal scrolling.",
+        "The screenshot was captured with one built-in retell record; that record and its schedule were subsequently reset through the built-in progress control."
       ]
     }
   ]

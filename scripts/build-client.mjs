@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE_DIR = path.join(ROOT, 'client-src')
 const OUTPUT = path.join(ROOT, 'client.js')
-const SECTIONS = ['header.js', '@contract', 'i18n.js', 'api.js', 'styles.js', 'primitives.js', 'library.js', 'study.js', 'sessions.js', 'workspace.js', 'page.js', 'apply.js']
+const SECTIONS = ['header.js', '@contract', 'i18n.js', 'api.js', 'styles.js', 'primitives.js', 'library.js', 'study.js', 'sessions.js', 'retell.js', 'workspace.js', 'page.js', 'apply.js']
 
 export function renderClient() {
   const sections = SECTIONS.map(name => {

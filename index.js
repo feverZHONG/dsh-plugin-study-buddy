@@ -2,7 +2,7 @@ import { ApiError } from './lib/errors.js'
 import { isOwner, parseJsonBody, readBoundedBody, readBoundedBytes, sendJson, sendMethodNotAllowed } from './lib/http.js'
 import { extractSource } from './lib/extract.js'
 import { openStudyStore } from './lib/store.js'
-import { generateCourse, listModels, tutor } from './lib/ai.js'
+import { examineRetell, generateCourse, listModels, tutor } from './lib/ai.js'
 import { API_BASE, LIMITS } from './shared/contract.js'
 
 export const name = 'study-buddy'
@@ -104,6 +104,28 @@ export async function apply(ctx) {
   register('/session/end', 'POST', async body => store.endSession(body))
   register('/session/result', 'POST', async body => ({ result: store.sessionResult(body) }))
   register('/review', 'POST', async body => store.review(body))
+  register('/retell/start', 'POST', async body => store.startRetell(body))
+  register('/retell/answer', 'POST', async body => store.submitRetell(body))
+  register('/retell/gap', 'POST', async body => store.setRetellGapVerdict(body))
+  register('/retell/rate', 'POST', async body => store.rateRetell(body))
+  register('/retell/abandon', 'POST', async body => store.abandonRetell(body))
+  register('/retell/evaluate', 'POST', async (body, signal) => {
+    try {
+      const assessed = await examineRetell(ctx, store, body, signal)
+      return await store.saveRetellEvaluation(assessed)
+    } catch (error) {
+      if (body && typeof body.courseId === 'string' && typeof body.attemptId === 'string') {
+        try {
+          await store.failRetellEvaluation({
+            courseId: body.courseId,
+            attemptId: body.attemptId,
+            code: error?.code ?? 'ai-failed',
+          })
+        } catch { /* The original error is more useful; the attempt may have been deleted. */ }
+      }
+      throw error
+    }
+  })
   register('/tutor', 'POST', async (body, signal, emit) => {
     const text = await tutor(ctx, store, body, signal,
       delta => emit({ type: 'delta', text: delta }),

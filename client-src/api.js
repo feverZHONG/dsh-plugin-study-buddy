@@ -102,5 +102,11 @@
       endSession: body => apiRequest('/session/end', { method: 'POST', body }),
       sessionResult: body => apiRequest('/session/result', { method: 'POST', body }),
       review: body => apiRequest('/review', { method: 'POST', body }),
+      startRetell: body => apiRequest('/retell/start', { method: 'POST', body }),
+      answerRetell: body => apiRequest('/retell/answer', { method: 'POST', body }),
+      evaluateRetell: (body, signal) => apiRequest('/retell/evaluate', { method: 'POST', body, signal }),
+      gapRetell: body => apiRequest('/retell/gap', { method: 'POST', body }),
+      rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
+      abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
       tutor: (body, onEvent, signal) => streamRequest('/tutor', body, onEvent, signal),
     }

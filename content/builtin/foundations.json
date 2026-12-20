@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packId": "study-buddy-foundations",
-  "packRevision": 1,
-  "updatedForVersion": "0.2.0",
+  "packRevision": 2,
+  "updatedForVersion": "0.3.0",
   "changeSummary": {
-    "zh": "第一门双语内置课程：从资料到掌握，并解释版本更新如何保留学习记录。",
-    "en": "First bilingual built-in course: from sources to mastery, including how version updates preserve learning records."
+    "zh": "反讲教练成为主路径：新增“先反讲，再对照反馈”知识点与原文；原有知识点、题目和卡片保持原标识与原学习进度。",
+    "en": "Retell coaching becomes the primary path: a new “Retell first, then check feedback” point and source are added; existing points, questions, and cards keep their ids and progress."
   },
   "content": {
     "title": {
@@ -57,22 +57,45 @@
           "zh": "复习页的每张回忆卡按 FSRS 安排下一次到期时间；只有你在 Again、Hard、Good、Easy 中给出的真实回忆评分会推进排期。问搭子只在你点击提问后调用模型，默认只发送当前知识点和关联原文，也可以明确切换到整门课程；回答会用类似 [src-1-c0] 的段落编号标记依据，问答不会写进 DSH 会话日志。内置课程与用户课程不同：它由插件随包附带，不需要先生成，不允许普通删除，可以重置学习进度。插件升级时，内置课程在原课程上更新；普通的文字修正保留作答、掌握和复习排期，显式标记为语义变化的题目或卡片会让对应进度重新开始。旧记录保留为历史，但不再计入新题目的掌握。用户自己的课程不受内置课程更新影响，仍各自保留原来的删除规则。",
           "en": "Each recall card on the Review page gets its next due date from FSRS; only your actual Again, Hard, Good, or Easy rating advances the schedule. Ask Buddy calls a model only after your click. It sends the current point and related source passages by default, and you can explicitly switch to the entire course; answers mark evidence with passage ids such as [src-1-c0], and the conversation is not written to the DSH session log. A built-in course differs from a user course: it ships with the plugin, needs no prior generation, cannot be deleted normally, and offers a learning-progress reset. When the plugin upgrades, bundled content is updated on the same course. Ordinary wording fixes keep answers, mastery, and review schedules, while questions or cards explicitly marked with a semantic change restart the affected progress. Old records remain as history but no longer count toward mastery of a changed question. Your own courses are untouched by built-in updates and keep their normal delete rules."
         }
+      },
+      {
+        "id": "src-4",
+        "name": {
+          "zh": "课程手册 04 · 反讲",
+          "en": "Course handbook 04 · Retell"
+        },
+        "kind": "handbook",
+        "text": {
+          "zh": "反讲教练把顺序倒过来：合上资料，先用自己的话解释一个知识点，再由考官对照参考资料追问。第一遍看不到概述、详解、原文或旧答案，要先凭回忆组织因果、例子和边界。提交后，回答先保存在本机；只有点击“请考官看看”，才把这段回答、当前知识点的参考资料和本轮对话发给所选模型。模型没有工具，只扮演考官：指出你讲到的、遗漏或说错的地方，并追问一个问题，不会直接把某点标成已掌握。反馈只是参考，要由你核对：同意的才记入误解记录，不同意的可以忽略。后续回答用于查看哪些已确认缺口被补上。结束一轮时，按自己的掌握感安排下一次脱稿重讲；这个排期独立于题目掌握度和回忆卡。没有可用模型时，已经写下的回答仍会保留，可以重试，也可以直接自评并安排重讲。",
+          "en": "Retell coaching reverses the order: close the notes, explain a knowledge point in your own words, then let an examiner follow up against the reference material. The first explanation hides the overview, detailed explanation, sources, and previous answers; you first have to organise causes, examples, and limits from memory. Your answer is saved on this computer first. Only when you click Ask the examiner are that answer, the current point’s reference material, and the current round sent to the selected model. The model has no tools and acts only as an examiner: it says what you explained, what was missing or wrong, and asks one follow-up question. It does not directly mark mastery. Feedback is advisory and you check it: only gaps you accept enter your misconception record, and you can dismiss the rest. Later answers show which confirmed gaps you addressed. At the end you schedule the next from-memory retell using your own sense of mastery; this schedule is independent of question mastery and recall cards. With no model available, the answer you wrote is still saved and can be retried or self-rated for scheduling."
+        }
       }
     ],
     "nodes": [
       {
         "id": "chapter-start",
         "parentId": null,
-        "title": { "zh": "开始学习", "en": "Start learning" },
-        "summary": { "zh": "先认识学习循环和掌握的证据。", "en": "Start with the learning loop and the evidence behind mastery." },
+        "title": {
+          "zh": "开始学习",
+          "en": "Start learning"
+        },
+        "summary": {
+          "zh": "先认识学习循环和掌握的证据。",
+          "en": "Start with the learning loop and the evidence behind mastery."
+        },
         "explanation": [],
-        "sourceIds": ["src-1-c0"],
+        "sourceIds": [
+          "src-1-c0"
+        ],
         "order": 0
       },
       {
         "id": "node-cycle",
         "parentId": "chapter-start",
-        "title": { "zh": "学习循环与本地优先", "en": "The learning loop and local-first study" },
+        "title": {
+          "zh": "学习循环与本地优先",
+          "en": "The learning loop and local-first study"
+        },
         "summary": {
           "zh": "理解、回忆、检查、再安排复习。已有课程的学习与复习不依赖模型，数据保存在本机。",
           "en": "Understand, recall, check, then schedule review. Studying an existing course does not depend on a model, and data stays local."
@@ -94,21 +117,57 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "学习搭子不是把文章读完就算学会，而是把一次学习组织成一个可以重复的循环。", "en": "Study Buddy is not built around finishing an article. It organizes learning into a repeatable loop." } },
-          { "type": "steps", "title": { "zh": "一次完整的学习循环", "en": "One complete learning loop" }, "items": [
-            { "zh": "理解：先读概述、结构化详解并回看原文。", "en": "Understand: read the summary and structured explanation, then trace the source." },
-            { "zh": "回忆：合上答案，先用自己的话想一遍或翻看回忆卡。", "en": "Recall: before revealing the answer, explain it in your own words or use the recall card." },
-            { "zh": "检查：用题目验证会不会，客观题本地判分，简答题需要自评。", "en": "Check: verify with questions; objective answers are graded locally and short answers need self-assessment." },
-            { "zh": "安排复习：按真实回忆的难易评分，让 FSRS 决定下次到期时间。", "en": "Schedule: rate the actual recall difficulty so FSRS chooses the next due time." }
-          ] },
-          { "type": "callout", "text": { "zh": "本地优先不等于所有功能都离线：只有主动触发的生成和问搭子可能把内容发送给所选模型。", "en": "Local-first does not mean every feature is offline: only explicitly triggered generation and Ask Buddy may send content to the selected model." } }
+          {
+            "type": "text",
+            "text": {
+              "zh": "学习搭子不是把文章读完就算学会，而是把一次学习组织成一个可以重复的循环。",
+              "en": "Study Buddy is not built around finishing an article. It organizes learning into a repeatable loop."
+            }
+          },
+          {
+            "type": "steps",
+            "title": {
+              "zh": "一次完整的学习循环",
+              "en": "One complete learning loop"
+            },
+            "items": [
+              {
+                "zh": "理解：先读概述、结构化详解并回看原文。",
+                "en": "Understand: read the summary and structured explanation, then trace the source."
+              },
+              {
+                "zh": "回忆：合上答案，先用自己的话想一遍或翻看回忆卡。",
+                "en": "Recall: before revealing the answer, explain it in your own words or use the recall card."
+              },
+              {
+                "zh": "检查：用题目验证会不会，客观题本地判分，简答题需要自评。",
+                "en": "Check: verify with questions; objective answers are graded locally and short answers need self-assessment."
+              },
+              {
+                "zh": "安排复习：按真实回忆的难易评分，让 FSRS 决定下次到期时间。",
+                "en": "Schedule: rate the actual recall difficulty so FSRS chooses the next due time."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "本地优先不等于所有功能都离线：只有主动触发的生成和问搭子可能把内容发送给所选模型。",
+              "en": "Local-first does not mean every feature is offline: only explicitly triggered generation and Ask Buddy may send content to the selected model."
+            }
+          }
         ],
-        "sourceIds": ["src-1-c0"]
+        "sourceIds": [
+          "src-1-c0"
+        ]
       },
       {
         "id": "node-evidence",
         "parentId": "chapter-start",
-        "title": { "zh": "按证据掌握，不靠感觉", "en": "Mastery from evidence, not a feeling" },
+        "title": {
+          "zh": "按证据掌握，不靠感觉",
+          "en": "Mastery from evidence, not a feeling"
+        },
         "summary": {
           "zh": "至少两个不同题目最近答对，并且最近一次正确，才标为已掌握。",
           "en": "At least two different questions most recently correct, including the latest answer, are needed for mastery."
@@ -130,37 +189,199 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "掌握状态只读取你的作答证据，不读取你读了多久，也不会由模型直接点亮。", "en": "Mastery reads only your answer evidence: not time spent reading, and never a direct model action." } },
-          { "type": "bullets", "title": { "zh": "几个容易混淆的点", "en": "Often-confused details" }, "items": [
-            { "zh": "一个知识点有多个不同题目；重复答同一题不能凑成“两个不同题目”。", "en": "A point has several distinct questions; repeating one question does not count as two different questions." },
-            { "zh": "“最近答对”按每个题目的最近一次有效作答看，最近一次知识点作答还必须正确。", "en": "Recent correctness uses each question's latest valid attempt, and the latest attempt for the point must also be correct." },
-            { "zh": "最近答错或简答自评只答到一部分，会把知识点标成需加强。", "en": "A recent incorrect or partly correct self-assessment marks the point as needing work." },
-            { "zh": "章节的掌握由其下具体知识点汇总，不能靠做一章的一道题代替整章。", "en": "A chapter's mastery is aggregated from its concrete points; one question cannot stand in for the chapter." }
-          ] },
-          { "type": "table", "title": { "zh": "证据与状态的直觉对应", "en": "A quick map from evidence to status" }, "headers": [
-            { "zh": "你做了什么", "en": "What you did" }, { "zh": "通常的状态", "en": "Usual status" }
-          ], "rows": [
-            [ { "zh": "只读过内容，还没作答", "en": "Only read, no answers yet" }, { "zh": "待学习", "en": "Not started" } ],
-            [ { "zh": "有作答，但还未满足掌握证据", "en": "Answered, but mastery evidence is not met" }, { "zh": "练习中", "en": "Practising" } ],
-            [ { "zh": "最近答错或部分答到", "en": "Recently incorrect or partly correct" }, { "zh": "需加强", "en": "Needs work" } ],
-            [ { "zh": "两个不同题最近答对且最近一次正确", "en": "Two distinct questions last correct and latest answer correct" }, { "zh": "已掌握", "en": "Mastered" } ]
-          ] }
+          {
+            "type": "text",
+            "text": {
+              "zh": "掌握状态只读取你的作答证据，不读取你读了多久，也不会由模型直接点亮。",
+              "en": "Mastery reads only your answer evidence: not time spent reading, and never a direct model action."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "几个容易混淆的点",
+              "en": "Often-confused details"
+            },
+            "items": [
+              {
+                "zh": "一个知识点有多个不同题目；重复答同一题不能凑成“两个不同题目”。",
+                "en": "A point has several distinct questions; repeating one question does not count as two different questions."
+              },
+              {
+                "zh": "“最近答对”按每个题目的最近一次有效作答看，最近一次知识点作答还必须正确。",
+                "en": "Recent correctness uses each question's latest valid attempt, and the latest attempt for the point must also be correct."
+              },
+              {
+                "zh": "最近答错或简答自评只答到一部分，会把知识点标成需加强。",
+                "en": "A recent incorrect or partly correct self-assessment marks the point as needing work."
+              },
+              {
+                "zh": "章节的掌握由其下具体知识点汇总，不能靠做一章的一道题代替整章。",
+                "en": "A chapter's mastery is aggregated from its concrete points; one question cannot stand in for the chapter."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": {
+              "zh": "证据与状态的直觉对应",
+              "en": "A quick map from evidence to status"
+            },
+            "headers": [
+              {
+                "zh": "你做了什么",
+                "en": "What you did"
+              },
+              {
+                "zh": "通常的状态",
+                "en": "Usual status"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "zh": "只读过内容，还没作答",
+                  "en": "Only read, no answers yet"
+                },
+                {
+                  "zh": "待学习",
+                  "en": "Not started"
+                }
+              ],
+              [
+                {
+                  "zh": "有作答，但还未满足掌握证据",
+                  "en": "Answered, but mastery evidence is not met"
+                },
+                {
+                  "zh": "练习中",
+                  "en": "Practising"
+                }
+              ],
+              [
+                {
+                  "zh": "最近答错或部分答到",
+                  "en": "Recently incorrect or partly correct"
+                },
+                {
+                  "zh": "需加强",
+                  "en": "Needs work"
+                }
+              ],
+              [
+                {
+                  "zh": "两个不同题最近答对且最近一次正确",
+                  "en": "Two distinct questions last correct and latest answer correct"
+                },
+                {
+                  "zh": "已掌握",
+                  "en": "Mastered"
+                }
+              ]
+            ]
+          }
         ],
-        "sourceIds": ["src-1-c0"]
+        "sourceIds": [
+          "src-1-c0"
+        ]
+      },
+      {
+        "id": "node-retell",
+        "parentId": "chapter-start",
+        "title": {
+          "zh": "先反讲，再对照反馈",
+          "en": "Retell first, then check feedback"
+        },
+        "summary": {
+          "zh": "合上资料先讲出来，再让考官只追问一个问题；反馈由你核实，排期由你自评。",
+          "en": "Explain from memory before checking anything, let the examiner ask one follow-up, then verify feedback yourself and rate your own next retell."
+        },
+        "thinkPrompt": {
+          "zh": "为什么先看答案再复述，更难暴露自己真正没讲清的地方？",
+          "en": "Why does reading the answer before explaining make it harder to notice what you cannot yet explain?"
+        },
+        "retellVersion": 1,
+        "flashcardVersion": 1,
+        "semanticVersion": 1,
+        "flashcard": {
+          "front": {
+            "zh": "反讲时，考官反馈和下一次重讲分别由什么决定？",
+            "en": "In retelling, what decides whether feedback is recorded and when you retell next?"
+          },
+          "back": {
+            "zh": "反馈由你核对后决定是否记入；下一次重讲由你按自己的掌握感自评排期。考官不直接改变掌握度或闪卡排期。",
+            "en": "You verify feedback before recording it; you rate your own explanation to schedule the next retell. The examiner never directly changes mastery or card schedules."
+          }
+        },
+        "explanation": [
+          {
+            "type": "text",
+            "text": {
+              "zh": "掌握不是“看过答案后能复述”。反讲先要求你合上资料，把理解从记忆里重新组织出来；有了这份回答，考官才能指出你真正遗漏或讲错的部分。",
+              "en": "Understanding is not being able to repeat an answer while looking at it. Retelling first asks you to close the notes and rebuild the idea from memory; only then can the examiner point to what you actually omitted or got wrong."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "一次反讲怎样进行",
+              "en": "How one retell round works"
+            },
+            "items": [
+              {
+                "zh": "第一遍关卷：首屏只给知识点标题和通用提示，不展开概述、详解、原文、题目答案或旧回答。",
+                "en": "Closed-book first: the opening screen gives only the title and a general prompt, never the overview, explanation, sources, quiz answers, or older answers."
+              },
+              {
+                "zh": "先保存再请考官：回答先落本机，再把当前点、引用原文和本轮对话交给模型；模型只能给反馈和追问，不能调用工具。",
+                "en": "Save before exam: the answer is stored locally before the current point, cited source passages, and this round are sent to the model. It can only return feedback and a follow-up; it has no tools."
+              },
+              {
+                "zh": "你核实反馈：考官说“缺了”或“说错了”只是参考；同意的才记入误解记录，不同意的可以忽略。",
+                "en": "You verify feedback: an examiner’s claim that something is missing or wrong is advisory. Only what you accept enters the misconception record; you can dismiss the rest."
+              },
+              {
+                "zh": "你决定下一轮：结束时按自己的掌握感选择 Again、Hard、Good 或 Easy；独立的重讲排期随自评更新，题目掌握与卡片排期不变。",
+                "en": "You decide what comes next: end with your own Again, Hard, Good, or Easy rating. The separate retell schedule updates from that rating; question mastery and card schedules do not change."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "本地优先不等于完全离线：已经保存的回答和旧课程仍可读，但新的考官反馈需要你主动触发一次模型调用。",
+              "en": "Local-first is not fully offline: saved answers and existing courses remain readable, but fresh examiner feedback requires a model call that you trigger."
+            }
+          }
+        ],
+        "sourceIds": [
+          "src-4-c0"
+        ]
       },
       {
         "id": "chapter-work",
         "parentId": null,
-        "title": { "zh": "把资料变成练习", "en": "Turn sources into practice" },
-        "summary": { "zh": "了解资料怎样进入课程，以及理解、回忆和测验的不同作用。", "en": "See how sources become a course and how understanding, recall, and quizzes differ." },
+        "title": {
+          "zh": "把资料变成练习",
+          "en": "Turn sources into practice"
+        },
+        "summary": {
+          "zh": "了解资料怎样进入课程，以及理解、回忆和测验的不同作用。",
+          "en": "See how sources become a course and how understanding, recall, and quizzes differ."
+        },
         "explanation": [],
-        "sourceIds": ["src-2-c0"],
+        "sourceIds": [
+          "src-2-c0"
+        ],
         "order": 1
       },
       {
         "id": "node-sources",
         "parentId": "chapter-work",
-        "title": { "zh": "资料怎样进入课程", "en": "How sources become a course" },
+        "title": {
+          "zh": "资料怎样进入课程",
+          "en": "How sources become a course"
+        },
         "summary": {
           "zh": "模型只生成草稿，保存由你决定；每个知识点都要能追溯到真实原文段落。",
           "en": "A model only drafts; you decide what to save, and each point must trace back to a real source passage."
@@ -182,21 +403,57 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "用户课程的入口是“导入资料”。你可以粘贴文字或选择支持的文档；提取后的文本被切成有编号的段落，引用只能指向真实存在的段落。", "en": "User courses start with Import material. Paste text or choose a supported document; extracted text is split into numbered passages, and citations may point only to real passages." } },
-          { "type": "flow", "title": { "zh": "从资料到保存", "en": "From source to save" }, "items": [
-            { "zh": "准备资料并填写可选标题、目标", "en": "Prepare sources and optional title and goal" },
-            { "zh": "点击生成，查看真实阶段，可停止", "en": "Click generate, watch real stages, optionally stop" },
-            { "zh": "审核草稿，移除不想学的知识点", "en": "Review the draft and remove unwanted points" },
-            { "zh": "点击保存，课程才入库", "en": "Click Save to put the course in your library" }
-          ] },
-          { "type": "callout", "text": { "zh": "首版每个用户项目最多 10 份资料、合计 150,000 个提取字符。内置课程不占你的资料额度。", "en": "A user project holds at most 10 sources and 150,000 extracted characters. The built-in course does not use your source allowance." } }
+          {
+            "type": "text",
+            "text": {
+              "zh": "用户课程的入口是“导入资料”。你可以粘贴文字或选择支持的文档；提取后的文本被切成有编号的段落，引用只能指向真实存在的段落。",
+              "en": "User courses start with Import material. Paste text or choose a supported document; extracted text is split into numbered passages, and citations may point only to real passages."
+            }
+          },
+          {
+            "type": "flow",
+            "title": {
+              "zh": "从资料到保存",
+              "en": "From source to save"
+            },
+            "items": [
+              {
+                "zh": "准备资料并填写可选标题、目标",
+                "en": "Prepare sources and optional title and goal"
+              },
+              {
+                "zh": "点击生成，查看真实阶段，可停止",
+                "en": "Click generate, watch real stages, optionally stop"
+              },
+              {
+                "zh": "审核草稿，移除不想学的知识点",
+                "en": "Review the draft and remove unwanted points"
+              },
+              {
+                "zh": "点击保存，课程才入库",
+                "en": "Click Save to put the course in your library"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "首版每个用户项目最多 10 份资料、合计 150,000 个提取字符。内置课程不占你的资料额度。",
+              "en": "A user project holds at most 10 sources and 150,000 extracted characters. The built-in course does not use your source allowance."
+            }
+          }
         ],
-        "sourceIds": ["src-2-c0"]
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "node-practice",
         "parentId": "chapter-work",
-        "title": { "zh": "理解、回忆与测验", "en": "Understanding, recall, and quizzes" },
+        "title": {
+          "zh": "理解、回忆与测验",
+          "en": "Understanding, recall, and quizzes"
+        },
         "summary": {
           "zh": "概述和详解帮助你理解；合上答案的回忆与不同题型才是在检查能否提取。",
           "en": "Summaries and explanations help you understand; recall without looking and varied question types test retrieval."
@@ -218,30 +475,74 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "学习卡片上的“AI 详解”是理解材料的一种结构化辅助，不是掌握证明。真正的检查发生在你暂时不看的回忆和独立作答里。", "en": "A guided explanation is structured help for understanding, not proof of mastery. The real check happens when you recall without looking and answer independently." } },
-          { "type": "bullets", "title": { "zh": "五种题型分别在做什么", "en": "What each question type checks" }, "items": [
-            { "zh": "单选与多选：辨认正确选项，并区分“一个正确”和“所有正确”。", "en": "Single and multiple choice: recognize the right options and distinguish one correct option from all correct options." },
-            { "zh": "判断：验证你能否识破一个看似合理的错误说法。", "en": "True or false: check whether you can reject a plausible false statement." },
-            { "zh": "填空：在不提供选项时回忆关键词或短语。", "en": "Fill in the blank: recall a key word or phrase without choices." },
-            { "zh": "简答：自己组织解释，再对照参考要点判断答到了多少。", "en": "Short answer: construct an explanation, then judge which reference points you covered." }
-          ] },
-          { "type": "note", "text": { "zh": "章节检测汇总一章的题目，练习回顾保留未答题；薄弱点重测只取最近没有答对的题，不是重新随机整章。", "en": "A chapter test gathers a chapter's questions and its review keeps unanswered items. Weak-point retry selects only questions missed most recently, not a new random chapter quiz." } }
+          {
+            "type": "text",
+            "text": {
+              "zh": "学习卡片上的“AI 详解”是理解材料的一种结构化辅助，不是掌握证明。真正的检查发生在你暂时不看的回忆和独立作答里。",
+              "en": "A guided explanation is structured help for understanding, not proof of mastery. The real check happens when you recall without looking and answer independently."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "五种题型分别在做什么",
+              "en": "What each question type checks"
+            },
+            "items": [
+              {
+                "zh": "单选与多选：辨认正确选项，并区分“一个正确”和“所有正确”。",
+                "en": "Single and multiple choice: recognize the right options and distinguish one correct option from all correct options."
+              },
+              {
+                "zh": "判断：验证你能否识破一个看似合理的错误说法。",
+                "en": "True or false: check whether you can reject a plausible false statement."
+              },
+              {
+                "zh": "填空：在不提供选项时回忆关键词或短语。",
+                "en": "Fill in the blank: recall a key word or phrase without choices."
+              },
+              {
+                "zh": "简答：自己组织解释，再对照参考要点判断答到了多少。",
+                "en": "Short answer: construct an explanation, then judge which reference points you covered."
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "text": {
+              "zh": "章节检测汇总一章的题目，练习回顾保留未答题；薄弱点重测只取最近没有答对的题，不是重新随机整章。",
+              "en": "A chapter test gathers a chapter's questions and its review keeps unanswered items. Weak-point retry selects only questions missed most recently, not a new random chapter quiz."
+            }
+          }
         ],
-        "sourceIds": ["src-2-c0"]
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "chapter-grow",
         "parentId": null,
-        "title": { "zh": "让课程和你一起成长", "en": "Let the course grow with you" },
-        "summary": { "zh": "复习由真实回忆驱动，模型问答有范围，课程内容也会随版本审慎更新。", "en": "Reviews follow actual recall, model questions have a scope, and course content changes carefully with versions." },
+        "title": {
+          "zh": "让课程和你一起成长",
+          "en": "Let the course grow with you"
+        },
+        "summary": {
+          "zh": "复习由真实回忆驱动，模型问答有范围，课程内容也会随版本审慎更新。",
+          "en": "Reviews follow actual recall, model questions have a scope, and course content changes carefully with versions."
+        },
         "explanation": [],
-        "sourceIds": ["src-3-c0"],
+        "sourceIds": [
+          "src-3-c0"
+        ],
         "order": 2
       },
       {
         "id": "node-review",
         "parentId": "chapter-grow",
-        "title": { "zh": "复习、目标与问搭子", "en": "Reviews, goals, and Ask Buddy" },
+        "title": {
+          "zh": "复习、目标与问搭子",
+          "en": "Reviews, goals, and Ask Buddy"
+        },
         "summary": {
           "zh": "FSRS 只按你的真实回忆评分排期；问搭子默认只发送当前知识点及关联原文。",
           "en": "FSRS schedules from your actual recall ratings; Ask Buddy sends only the current point and related sources by default."
@@ -263,20 +564,50 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "到期复习只处理现在到期的回忆卡。先尝试完整回忆，再显示答案，并从完全忘了、想起来但很费力、正常想起来、毫不费力中选择最接近真实感受的一项。", "en": "Due reviews handle recall cards available now. Try to recall fully, reveal the answer, then choose the rating closest to your experience: Forgot it, Recalled with effort, Recalled normally, or Easy." } },
-          { "type": "bullets", "title": { "zh": "几个边界", "en": "A few boundaries" }, "items": [
-            { "zh": "FSRS 下次到期时间来自真实的回忆评分，不由答题正确率或模型直接推进。", "en": "FSRS next due dates come from actual recall ratings, not directly from quiz accuracy or the model." },
-            { "zh": "每周学习目标可选 3、5 或 7 天，只是可见的目标，不设连续打卡惩罚或排行榜。", "en": "The weekly goal is 3, 5, or 7 days. It is a visible goal with no streak penalty or leaderboard." },
-            { "zh": "问搭子用段落编号标出依据；对话留在当前页面，不写入 DSH 会话日志。", "en": "Ask Buddy marks evidence with passage ids. The conversation stays on the page and is not written to the DSH session log." },
-            { "zh": "资料、自评、排期和统计保存在本机，不会自动同步到其他设备。", "en": "Sources, assessments, schedules, and statistics stay on this computer and are not synced automatically." }
-          ] }
+          {
+            "type": "text",
+            "text": {
+              "zh": "到期复习只处理现在到期的回忆卡。先尝试完整回忆，再显示答案，并从完全忘了、想起来但很费力、正常想起来、毫不费力中选择最接近真实感受的一项。",
+              "en": "Due reviews handle recall cards available now. Try to recall fully, reveal the answer, then choose the rating closest to your experience: Forgot it, Recalled with effort, Recalled normally, or Easy."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "几个边界",
+              "en": "A few boundaries"
+            },
+            "items": [
+              {
+                "zh": "FSRS 下次到期时间来自真实的回忆评分，不由答题正确率或模型直接推进。",
+                "en": "FSRS next due dates come from actual recall ratings, not directly from quiz accuracy or the model."
+              },
+              {
+                "zh": "每周学习目标可选 3、5 或 7 天，只是可见的目标，不设连续打卡惩罚或排行榜。",
+                "en": "The weekly goal is 3, 5, or 7 days. It is a visible goal with no streak penalty or leaderboard."
+              },
+              {
+                "zh": "问搭子用段落编号标出依据；对话留在当前页面，不写入 DSH 会话日志。",
+                "en": "Ask Buddy marks evidence with passage ids. The conversation stays on the page and is not written to the DSH session log."
+              },
+              {
+                "zh": "资料、自评、排期和统计保存在本机，不会自动同步到其他设备。",
+                "en": "Sources, assessments, schedules, and statistics stay on this computer and are not synced automatically."
+              }
+            ]
+          }
         ],
-        "sourceIds": ["src-3-c0"]
+        "sourceIds": [
+          "src-3-c0"
+        ]
       },
       {
         "id": "node-versions",
         "parentId": "chapter-grow",
-        "title": { "zh": "版本变化与记录继承", "en": "Version changes and preserving records" },
+        "title": {
+          "zh": "版本变化与记录继承",
+          "en": "Version changes and preserving records"
+        },
         "summary": {
           "zh": "内置课程可以更新，但普通文字修正不应重置学习；只有语义变化的题目或卡片才重新开始。",
           "en": "Built-in courses update, but wording fixes should not reset learning; only semantically changed questions or cards restart."
@@ -298,16 +629,49 @@
           }
         },
         "explanation": [
-          { "type": "text", "text": { "zh": "这门课是“内置课程”，随插件一起发布，不需要先生成。它不能像用户课程那样普通删除，但可以单独重置学习进度。", "en": "This is a built-in course shipped with the plugin and needs no generation. Unlike a user course it cannot be deleted normally, but its own learning progress can be reset." } },
-          { "type": "flow", "title": { "zh": "一次内置课程更新", "en": "One built-in course update" }, "items": [
-            { "zh": "新版本带来同一课程包的新修订", "en": "A new plugin version brings a new revision of the same pack" },
-            { "zh": "在原课程和原课程 ID 上更新内容", "en": "Content updates on the same course and course ID" },
-            { "zh": "文字修正保留相关学习记录", "en": "Wording fixes keep the related learning records" },
-            { "zh": "语义变化只让对应题目或卡片重新开始", "en": "Semantic changes restart only the affected question or card" }
-          ] },
-          { "type": "callout", "text": { "zh": "用户自己的课程不参与内置更新；“重置学习进度”只作用于当前内置课程，不应清掉你的个人课程。", "en": "Your own courses are not involved in built-in updates. Reset learning progress applies only to the built-in course and must not erase your personal courses." } }
+          {
+            "type": "text",
+            "text": {
+              "zh": "这门课是“内置课程”，随插件一起发布，不需要先生成。它不能像用户课程那样普通删除，但可以单独重置学习进度。",
+              "en": "This is a built-in course shipped with the plugin and needs no generation. Unlike a user course it cannot be deleted normally, but its own learning progress can be reset."
+            }
+          },
+          {
+            "type": "flow",
+            "title": {
+              "zh": "一次内置课程更新",
+              "en": "One built-in course update"
+            },
+            "items": [
+              {
+                "zh": "新版本带来同一课程包的新修订",
+                "en": "A new plugin version brings a new revision of the same pack"
+              },
+              {
+                "zh": "在原课程和原课程 ID 上更新内容",
+                "en": "Content updates on the same course and course ID"
+              },
+              {
+                "zh": "文字修正保留相关学习记录",
+                "en": "Wording fixes keep the related learning records"
+              },
+              {
+                "zh": "语义变化只让对应题目或卡片重新开始",
+                "en": "Semantic changes restart only the affected question or card"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "用户自己的课程不参与内置更新；“重置学习进度”只作用于当前内置课程，不应清掉你的个人课程。",
+              "en": "Your own courses are not involved in built-in updates. Reset learning progress applies only to the built-in course and must not erase your personal courses."
+            }
+          }
         ],
-        "sourceIds": ["src-3-c0"]
+        "sourceIds": [
+          "src-3-c0"
+        ]
       }
     ],
     "questions": [
@@ -317,16 +681,48 @@
         "type": "single",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "第一次打开学习搭子时，这门内置课程从哪里来？", "en": "Where does this built-in course come from the first time you open Study Buddy?" },
+        "prompt": {
+          "zh": "第一次打开学习搭子时，这门内置课程从哪里来？",
+          "en": "Where does this built-in course come from the first time you open Study Buddy?"
+        },
         "options": [
-          { "id": "a", "text": { "zh": "必须由我先导入资料并调用模型生成", "en": "I must import sources and call a model to generate it" } },
-          { "id": "b", "text": { "zh": "插件随包附带，不需要先调用模型", "en": "It ships with the plugin and needs no model call first" } },
-          { "id": "c", "text": { "zh": "每次打开时在线下载", "en": "It is downloaded online each time the page opens" } },
-          { "id": "d", "text": { "zh": "必须先在插件配置里输入 API Key", "en": "It requires an API key in the plugin settings first" } }
+          {
+            "id": "a",
+            "text": {
+              "zh": "必须由我先导入资料并调用模型生成",
+              "en": "I must import sources and call a model to generate it"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "插件随包附带，不需要先调用模型",
+              "en": "It ships with the plugin and needs no model call first"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "每次打开时在线下载",
+              "en": "It is downloaded online each time the page opens"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "必须先在插件配置里输入 API Key",
+              "en": "It requires an API key in the plugin settings first"
+            }
+          }
         ],
         "answer": "b",
-        "explanation": { "zh": "内置课程由插件提前编写并随包提供，不依赖生成或联网，也不使用你的资料额度。", "en": "The built-in course is authored ahead of time and bundled with the plugin. It needs no generation or network and does not use your source allowance." },
-        "sourceIds": ["src-1-c0"]
+        "explanation": {
+          "zh": "内置课程由插件提前编写并随包提供，不依赖生成或联网，也不使用你的资料额度。",
+          "en": "The built-in course is authored ahead of time and bundled with the plugin. It needs no generation or network and does not use your source allowance."
+        },
+        "sourceIds": [
+          "src-1-c0"
+        ]
       },
       {
         "id": "q-cycle-model",
@@ -334,10 +730,18 @@
         "type": "truefalse",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "已有课程时，模型暂时不可用，也会阻止你答题和复习。", "en": "An unavailable model also blocks answering and reviewing an existing course." },
+        "prompt": {
+          "zh": "已有课程时，模型暂时不可用，也会阻止你答题和复习。",
+          "en": "An unavailable model also blocks answering and reviewing an existing course."
+        },
         "answer": "false",
-        "explanation": { "zh": "答题判分、简答自评、FSRS 复习和进度都在本地工作；模型只参与主动触发的生成和问搭子。", "en": "Grading, short-answer self-assessment, FSRS reviews, and progress work locally. A model is used only for explicitly triggered generation and Ask Buddy." },
-        "sourceIds": ["src-1-c0"]
+        "explanation": {
+          "zh": "答题判分、简答自评、FSRS 复习和进度都在本地工作；模型只参与主动触发的生成和问搭子。",
+          "en": "Grading, short-answer self-assessment, FSRS reviews, and progress work locally. A model is used only for explicitly triggered generation and Ask Buddy."
+        },
+        "sourceIds": [
+          "src-1-c0"
+        ]
       },
       {
         "id": "q-evidence-two",
@@ -345,16 +749,51 @@
         "type": "multi",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "一个具体知识点要标为“已掌握”，需要同时满足哪些证据？", "en": "Which evidence must a concrete point satisfy together to be marked Mastered?" },
+        "prompt": {
+          "zh": "一个具体知识点要标为“已掌握”，需要同时满足哪些证据？",
+          "en": "Which evidence must a concrete point satisfy together to be marked Mastered?"
+        },
         "options": [
-          { "id": "a", "text": { "zh": "至少两个不同题目最近答对", "en": "At least two different questions were last answered correctly" } },
-          { "id": "b", "text": { "zh": "这个知识点最近一次作答是正确的", "en": "The latest answer recorded for this point is correct" } },
-          { "id": "c", "text": { "zh": "累计作答达到十次", "en": "Ten attempts have been recorded in total" } },
-          { "id": "d", "text": { "zh": "已经读过所有详解", "en": "All explanations have been read" } }
+          {
+            "id": "a",
+            "text": {
+              "zh": "至少两个不同题目最近答对",
+              "en": "At least two different questions were last answered correctly"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "这个知识点最近一次作答是正确的",
+              "en": "The latest answer recorded for this point is correct"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "累计作答达到十次",
+              "en": "Ten attempts have been recorded in total"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "已经读过所有详解",
+              "en": "All explanations have been read"
+            }
+          }
         ],
-        "answer": ["a", "b"],
-        "explanation": { "zh": "掌握只来自作答证据：两个不同题目最近答对，并且最近一次知识点作答也正确；读了多少或总共答了几次不是条件。", "en": "Mastery comes only from answer evidence: two distinct questions last correct and the latest point attempt correct. Reading time or a total attempt count is not the criterion." },
-        "sourceIds": ["src-1-c0"]
+        "answer": [
+          "a",
+          "b"
+        ],
+        "explanation": {
+          "zh": "掌握只来自作答证据：两个不同题目最近答对，并且最近一次知识点作答也正确；读了多少或总共答了几次不是条件。",
+          "en": "Mastery comes only from answer evidence: two distinct questions last correct and the latest point attempt correct. Reading time or a total attempt count is not the criterion."
+        },
+        "sourceIds": [
+          "src-1-c0"
+        ]
       },
       {
         "id": "q-evidence-fill",
@@ -362,10 +801,26 @@
         "type": "fill",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "小测答对一题，通常 ______ 让整个章节标为已掌握。", "en": "One correct quiz answer usually ______ turn an entire chapter into mastered content." },
-        "answer": ["不会", "不会自动", "不能", "does not", "doesn't", "will not", "won't"],
-        "explanation": { "zh": "章节由具体知识点汇总，单题只贡献该知识点的一次作答证据，不会自动把整章变成已掌握。", "en": "A chapter aggregates its concrete points. One question gives evidence for one point and never automatically masters the chapter." },
-        "sourceIds": ["src-1-c0"]
+        "prompt": {
+          "zh": "小测答对一题，通常 ______ 让整个章节标为已掌握。",
+          "en": "One correct quiz answer usually ______ turn an entire chapter into mastered content."
+        },
+        "answer": [
+          "不会",
+          "不会自动",
+          "不能",
+          "does not",
+          "doesn't",
+          "will not",
+          "won't"
+        ],
+        "explanation": {
+          "zh": "章节由具体知识点汇总，单题只贡献该知识点的一次作答证据，不会自动把整章变成已掌握。",
+          "en": "A chapter aggregates its concrete points. One question gives evidence for one point and never automatically masters the chapter."
+        },
+        "sourceIds": [
+          "src-1-c0"
+        ]
       },
       {
         "id": "q-sources-save",
@@ -373,16 +828,48 @@
         "type": "single",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "模型生成的用户课程草稿在什么时候进入课程库？", "en": "When does a model-drafted user course enter the library?" },
+        "prompt": {
+          "zh": "模型生成的用户课程草稿在什么时候进入课程库？",
+          "en": "When does a model-drafted user course enter the library?"
+        },
         "options": [
-          { "id": "a", "text": { "zh": "模型开始回答时", "en": "As soon as the model starts answering" } },
-          { "id": "b", "text": { "zh": "生成完成时自动保存", "en": "It is saved automatically when generation finishes" } },
-          { "id": "c", "text": { "zh": "我在预览中审核后点击保存时", "en": "When I review the preview and click Save" } },
-          { "id": "d", "text": { "zh": "关闭预览窗口时", "en": "When I close the preview panel" } }
+          {
+            "id": "a",
+            "text": {
+              "zh": "模型开始回答时",
+              "en": "As soon as the model starts answering"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "生成完成时自动保存",
+              "en": "It is saved automatically when generation finishes"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "我在预览中审核后点击保存时",
+              "en": "When I review the preview and click Save"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "关闭预览窗口时",
+              "en": "When I close the preview panel"
+            }
+          }
         ],
         "answer": "c",
-        "explanation": { "zh": "生成结果只是草稿，可能有错；你可移除知识点或取消，只有点击保存才入库。取消、断线或校验失败不留半份课程。", "en": "Generation yields a draft that may contain mistakes. You can remove points or cancel; only Save writes it. Cancelling, disconnecting, or failing validation leaves no partial course." },
-        "sourceIds": ["src-2-c0"]
+        "explanation": {
+          "zh": "生成结果只是草稿，可能有错；你可移除知识点或取消，只有点击保存才入库。取消、断线或校验失败不留半份课程。",
+          "en": "Generation yields a draft that may contain mistakes. You can remove points or cancel; only Save writes it. Cancelling, disconnecting, or failing validation leaves no partial course."
+        },
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "q-sources-short",
@@ -390,13 +877,21 @@
         "type": "short",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "用自己的话说明：为什么用户课程的每个知识点要能追溯到原文段落？", "en": "In your own words, why must each knowledge point in a user course trace back to a source passage?" },
+        "prompt": {
+          "zh": "用自己的话说明：为什么用户课程的每个知识点要能追溯到原文段落？",
+          "en": "In your own words, why must each knowledge point in a user course trace back to a source passage?"
+        },
         "answer": {
           "zh": "模型可能误解或编造内容，原文段落让学习者能核对依据、判断可信度并发现错误；无法对应真实段落的引用不能被保留。",
           "en": "A model can misunderstand or invent content. Source passages let the learner check the basis, judge reliability, and find mistakes; a citation that does not name a real passage cannot be kept."
         },
-        "explanation": { "zh": "参考答案看两点：原文是核对模型内容的依据；引用必须是真实存在的段落，而不是装饰性的占位编号。", "en": "The reference emphasizes two points: sources let you verify model content, and citations must name real passages rather than decorative identifiers." },
-        "sourceIds": ["src-2-c0"]
+        "explanation": {
+          "zh": "参考答案看两点：原文是核对模型内容的依据；引用必须是真实存在的段落，而不是装饰性的占位编号。",
+          "en": "The reference emphasizes two points: sources let you verify model content, and citations must name real passages rather than decorative identifiers."
+        },
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "q-practice-retrieve",
@@ -404,16 +899,52 @@
         "type": "multi",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "下面哪些做法是在尝试主动提取，而不只是重读？", "en": "Which activities try active retrieval rather than mere rereading?" },
+        "prompt": {
+          "zh": "下面哪些做法是在尝试主动提取，而不只是重读？",
+          "en": "Which activities try active retrieval rather than mere rereading?"
+        },
         "options": [
-          { "id": "a", "text": { "zh": "合上答案，先在心里或纸上回忆问题的答案", "en": "Hide the answer and recall it mentally or on paper first" } },
-          { "id": "b", "text": { "zh": "再高亮一遍已经读过的段落", "en": "Highlight the same paragraphs again" } },
-          { "id": "c", "text": { "zh": "不看参考，独立完成一道小测题", "en": "Answer a quiz question independently without looking at a reference" } },
-          { "id": "d", "text": { "zh": "翻回忆卡时先尝试说出答案再翻面", "en": "Try to state the answer before flipping a recall card" } }
+          {
+            "id": "a",
+            "text": {
+              "zh": "合上答案，先在心里或纸上回忆问题的答案",
+              "en": "Hide the answer and recall it mentally or on paper first"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "再高亮一遍已经读过的段落",
+              "en": "Highlight the same paragraphs again"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "不看参考，独立完成一道小测题",
+              "en": "Answer a quiz question independently without looking at a reference"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "翻回忆卡时先尝试说出答案再翻面",
+              "en": "Try to state the answer before flipping a recall card"
+            }
+          }
         ],
-        "answer": ["a", "c", "d"],
-        "explanation": { "zh": "主动提取要求先不看答案把内容调出来。重读和高亮可能帮助熟悉，但不能代替测试自己能否回忆。", "en": "Active retrieval means producing the content before looking. Rereading and highlighting may feel familiar but do not replace testing whether you can recall." },
-        "sourceIds": ["src-2-c0"]
+        "answer": [
+          "a",
+          "c",
+          "d"
+        ],
+        "explanation": {
+          "zh": "主动提取要求先不看答案把内容调出来。重读和高亮可能帮助熟悉，但不能代替测试自己能否回忆。",
+          "en": "Active retrieval means producing the content before looking. Rereading and highlighting may feel familiar but do not replace testing whether you can recall."
+        },
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "q-practice-short",
@@ -421,10 +952,18 @@
         "type": "truefalse",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "简答题一提交就会自动判为答对或答错。", "en": "A submitted short answer is automatically marked correct or incorrect immediately." },
+        "prompt": {
+          "zh": "简答题一提交就会自动判为答对或答错。",
+          "en": "A submitted short answer is automatically marked correct or incorrect immediately."
+        },
         "answer": "false",
-        "explanation": { "zh": "简答题先显示参考要点，由你自评答到了多少；未自评前状态为待自评，不会算作正确。", "en": "A short answer first shows reference points for your self-assessment. Before you assess it, it remains pending and does not count as correct." },
-        "sourceIds": ["src-2-c0"]
+        "explanation": {
+          "zh": "简答题先显示参考要点，由你自评答到了多少；未自评前状态为待自评，不会算作正确。",
+          "en": "A short answer first shows reference points for your self-assessment. Before you assess it, it remains pending and does not count as correct."
+        },
+        "sourceIds": [
+          "src-2-c0"
+        ]
       },
       {
         "id": "q-review-fsrs",
@@ -432,10 +971,23 @@
         "type": "fill",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "FSRS 依靠你给出的 ______ 评分来安排下一次到期时间。", "en": "FSRS uses your ______ ratings to schedule the next due time." },
-        "answer": ["真实回忆", "回忆", "actual recall", "recall"],
-        "explanation": { "zh": "你在 Again、Hard、Good、Easy 中选择的真实回忆难易评分会推进排期；答题准确率不会直接替代它。", "en": "Your honest Again, Hard, Good, or Easy rating of actual recall advances the schedule; quiz accuracy does not replace it automatically." },
-        "sourceIds": ["src-3-c0"]
+        "prompt": {
+          "zh": "FSRS 依靠你给出的 ______ 评分来安排下一次到期时间。",
+          "en": "FSRS uses your ______ ratings to schedule the next due time."
+        },
+        "answer": [
+          "真实回忆",
+          "回忆",
+          "actual recall",
+          "recall"
+        ],
+        "explanation": {
+          "zh": "你在 Again、Hard、Good、Easy 中选择的真实回忆难易评分会推进排期；答题准确率不会直接替代它。",
+          "en": "Your honest Again, Hard, Good, or Easy rating of actual recall advances the schedule; quiz accuracy does not replace it automatically."
+        },
+        "sourceIds": [
+          "src-3-c0"
+        ]
       },
       {
         "id": "q-review-scope",
@@ -443,16 +995,48 @@
         "type": "single",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "第一次打开问搭子时，默认的回答范围是什么？", "en": "When you first open Ask Buddy, what answer scope is used by default?" },
+        "prompt": {
+          "zh": "第一次打开问搭子时，默认的回答范围是什么？",
+          "en": "When you first open Ask Buddy, what answer scope is used by default?"
+        },
         "options": [
-          { "id": "a", "text": { "zh": "当前知识点及关联原文", "en": "The current knowledge point and related source passages" } },
-          { "id": "b", "text": { "zh": "整门课程", "en": "The entire course" } },
-          { "id": "c", "text": { "zh": "全部 DSH 会话日志", "en": "All DSH session logs" } },
-          { "id": "d", "text": { "zh": "这台电脑上的所有文件", "en": "Every file on this computer" } }
+          {
+            "id": "a",
+            "text": {
+              "zh": "当前知识点及关联原文",
+              "en": "The current knowledge point and related source passages"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "整门课程",
+              "en": "The entire course"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "全部 DSH 会话日志",
+              "en": "All DSH session logs"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "这台电脑上的所有文件",
+              "en": "Every file on this computer"
+            }
+          }
         ],
         "answer": "a",
-        "explanation": { "zh": "默认只发送当前知识点及关联原文，你可以明确切换到整门课程；只有点击提问后才会发送。", "en": "By default only the current point and related source passages are sent. You can explicitly switch to the whole course, and nothing is sent until you click Ask." },
-        "sourceIds": ["src-3-c0"]
+        "explanation": {
+          "zh": "默认只发送当前知识点及关联原文，你可以明确切换到整门课程；只有点击提问后才会发送。",
+          "en": "By default only the current point and related source passages are sent. You can explicitly switch to the whole course, and nothing is sent until you click Ask."
+        },
+        "sourceIds": [
+          "src-3-c0"
+        ]
       },
       {
         "id": "q-versions-true",
@@ -460,10 +1044,18 @@
         "type": "truefalse",
         "order": 0,
         "semanticVersion": 1,
-        "prompt": { "zh": "升级插件时，内置课程会重建，并且所有个人课程与全部学习记录都会被清空。", "en": "A plugin upgrade rebuilds the built-in course and clears every personal course and all learning records." },
+        "prompt": {
+          "zh": "升级插件时，内置课程会重建，并且所有个人课程与全部学习记录都会被清空。",
+          "en": "A plugin upgrade rebuilds the built-in course and clears every personal course and all learning records."
+        },
         "answer": "false",
-        "explanation": { "zh": "内置课程在可比对的课程 ID 上更新，用户课程不参与。普通文字修正保留学习记录；只有标记为语义变化的题目或卡片才重置对应进度。", "en": "Built-in content updates on a comparable course ID; user courses are not involved. Wording fixes keep records, and only questions or cards marked as semantically changed reset their affected progress." },
-        "sourceIds": ["src-3-c0"]
+        "explanation": {
+          "zh": "内置课程在可比对的课程 ID 上更新，用户课程不参与。普通文字修正保留学习记录；只有标记为语义变化的题目或卡片才重置对应进度。",
+          "en": "Built-in content updates on a comparable course ID; user courses are not involved. Wording fixes keep records, and only questions or cards marked as semantically changed reset their affected progress."
+        },
+        "sourceIds": [
+          "src-3-c0"
+        ]
       },
       {
         "id": "q-versions-short",
@@ -471,13 +1063,92 @@
         "type": "short",
         "order": 1,
         "semanticVersion": 1,
-        "prompt": { "zh": "用自己的话解释：为什么内置课程更新时，普通错别字修正和题目语义变化要用不同的进度处理？", "en": "Explain in your own words why a built-in update treats an ordinary typo fix differently from a semantic change to a question." },
+        "prompt": {
+          "zh": "用自己的话解释：为什么内置课程更新时，普通错别字修正和题目语义变化要用不同的进度处理？",
+          "en": "Explain in your own words why a built-in update treats an ordinary typo fix differently from a semantic change to a question."
+        },
         "answer": {
           "zh": "错别字修正没有改变要学的内容或正确答案，清掉掌握和复习排期会惩罚学习者，所以保留记录；题意或答案实质变化后，旧作答不再证明掌握了新题，所以对应题目或卡片重新开始，旧记录仍留作历史。",
           "en": "A typo fix does not change what must be learned or the correct answer, so erasing mastery and review schedules would hurt the learner; those records should remain. If meaning or answer changes materially, old answers no longer prove mastery of the new question, so that item restarts while old records stay as history."
         },
-        "explanation": { "zh": "参考要点：修正不影响语义应保留记录；语义变化使旧证据失效，仅重置对应项目；两类记录都不能被无差别清空。", "en": "Reference points: harmless wording fixes should keep records; semantic changes invalidate old evidence for that item only; neither case should wipe unrelated progress." },
-        "sourceIds": ["src-3-c0"]
+        "explanation": {
+          "zh": "参考要点：修正不影响语义应保留记录；语义变化使旧证据失效，仅重置对应项目；两类记录都不能被无差别清空。",
+          "en": "Reference points: harmless wording fixes should keep records; semantic changes invalidate old evidence for that item only; neither case should wipe unrelated progress."
+        },
+        "sourceIds": [
+          "src-3-c0"
+        ]
+      },
+      {
+        "id": "q-retell-first",
+        "nodeId": "node-retell",
+        "type": "single",
+        "order": 0,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "第一次反讲提交前，界面和流程应该怎样安排？",
+          "en": "What should happen before the first retell answer is submitted?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "zh": "先显示概述、详解和原文，让学习者照着组织答案",
+              "en": "Show the overview, explanation, and sources first so the learner can organise the answer from them"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "只给标题和任务提示，学习者先用自己的话讲出来",
+              "en": "Give only the title and task cue; the learner first explains it in their own words"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "先展示旧回答和标准答案，帮助回忆",
+              "en": "Show previous answers and the model answer first as memory cues"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "让模型直接替学习者写第一版解释",
+              "en": "Let the model write the first explanation for the learner"
+            }
+          }
+        ],
+        "answer": "b",
+        "explanation": {
+          "zh": "反讲要先取得无提示的回答。首屏不展示答案、详解、原文或旧回答；提交后，考官反馈才依据资料出现。",
+          "en": "Retelling needs an unaided first answer. The opening screen shows no answer, explanation, source, or previous reply; examiner feedback appears only after submission."
+        },
+        "sourceIds": [
+          "src-4-c0"
+        ]
+      },
+      {
+        "id": "q-retell-followup",
+        "nodeId": "node-retell",
+        "type": "short",
+        "order": 1,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "考官指出一个缺口后，谁决定是否把它记入误解记录？谁决定下一次何时重讲？分别依据什么？",
+          "en": "After the examiner identifies a gap, who decides whether it enters the misconception record, and who decides when to retell next? What is each based on?"
+        },
+        "answer": {
+          "zh": "是否记入由学习者核对反馈后决定：同意的才记入，不同意的可以忽略。下一次重讲由学习者按自己的掌握感自评安排，不由考官判定；这个排期独立于题目掌握度和闪卡排期。",
+          "en": "The learner decides whether to record a gap after checking the feedback: only accepted gaps are recorded, and others can be dismissed. The learner also rates their own explanation to schedule the next retell, not the examiner. That schedule is independent of question mastery and recall-card scheduling."
+        },
+        "explanation": {
+          "zh": "考官只提供待核实的反馈；记录由学习者确认，重讲排期来自学习者自评，两者都不让模型直接改动掌握状态。",
+          "en": "The examiner only supplies feedback to verify. The learner confirms what is recorded and schedules from self-rating; neither lets the model directly change mastery."
+        },
+        "sourceIds": [
+          "src-4-c0"
+        ]
       }
     ]
   }

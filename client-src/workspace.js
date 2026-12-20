@@ -13,7 +13,7 @@
     function Workspace({ course, t, language, onBack, onSnapshot, onDelete, onResetBuiltin }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
-      const [tab, setTab] = useState('learn')
+      const [tab, setTab] = useState('retell')
       const firstPoint = course.nodes.find(node => course.questions.some(question => question.nodeId === node.id && question.active)) || course.nodes[0]
       const [selectedNodeId, setSelectedNodeId] = useState(firstPoint?.id ?? null)
       const [selectedChunkId, setSelectedChunkId] = useState(firstPoint?.sourceIds?.[0] ?? course.chunks[0]?.id ?? null)
@@ -120,6 +120,7 @@
       const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz, onAsk:openTutor })
       const sourcePane = h(SourcePane, { course, selectedChunkId, onCite:cite, t })
       const tabDefs = [
+        ['retell', t('tabs.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
         ['learn', t('tabs.learn'), null],
         ['practice', t('tabs.practice'), null],
         ['review', t('tabs.review'), course.stats.due],
@@ -131,12 +132,14 @@
             h(Btn, { variant:'ghost', iconOnly:true, onClick:onBack, 'aria-label':t('common.back') }, h(ArrowIcon, { direction:'left' })),
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
-            mode === 'narrow' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
-            mode !== 'wide' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null,
-            h(Btn, { small:true, variant:'primary', onClick:() => openTutor('', selectedNodeId) }, `✦ ${t('workspace.ask')}`))),
+            mode === 'narrow' && tab !== 'retell' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
+            mode !== 'wide' && tab !== 'retell' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null,
+            tab !== 'retell' ? h(Btn, { small:true, variant:'primary', onClick:() => openTutor('', selectedNodeId) }, `✦ ${t('workspace.ask')}`) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
           h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active'), onClick:() => setTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
         h('div', { className:'sb-workspaceBody' },
+          h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h('div', { className:'sb-paneGrid', style:{ gridTemplateColumns:gridColumns } },
               mode !== 'narrow' ? h(React.Fragment, null, h('div', { className:'sb-pane sb-mapPane', style:{ padding:'14px 12px' } }, mapPane), h(Separator, { side:'left' })) : null,
