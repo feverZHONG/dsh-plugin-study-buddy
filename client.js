@@ -16,6 +16,10 @@ const API_BASE = '/study-buddy'
 const FORMAT = 'study-buddy.v1'
 const DOMAIN_NAME = 'study_buddy'
 const STATE_KEY = 'state'
+const ARCHIVE_FORMAT = 'study-buddy.archive'
+const ARCHIVE_FORMAT_VERSION = 1
+const ARCHIVE_MAX_BYTES = 64 * 1024 * 1024
+const ARCHIVE_FILE_EXTENSION = '.json'
 
 const LIMITS = Object.freeze({
   maxSources: 10,
@@ -64,6 +68,7 @@ function round1(value) {
         'tutor.title':'问搭子', 'tutor.scope':'回答范围', 'tutor.node':'当前知识点', 'tutor.course':'整门课程', 'tutor.clear':'清空对话', 'tutor.placeholder':'哪里没想通？可以问概念、区别或一道题…', 'tutor.send':'提问', 'tutor.stop':'停止生成', 'tutor.thinking':'正在读原文并组织回答…', 'tutor.intro':'我会优先结合原文回答，并用 [段落编号] 标出依据。这个范围只在你点击提问时发送给模型。', 'tutor.failed':'回答没有完成。可以重试；已输入的问题会留在这里。', 'tutor.citations':'点击引用可回看原文', 'tutor.noNode':'选择知识点后可使用“当前知识点”范围，也可以直接问整门课程。',
         'misconceptions.title':'误解本', 'misconceptions.tagline':'只有你确认过的缺口才会留在这里。考官说“补上了”不是结案。', 'misconceptions.intro':'待修补的记录可以直接带提示练习，也可以再脱稿讲一次。只有确认之后、不显示误解提示的新一轮反讲，才能作为你亲自确认补上的依据。', 'misconceptions.needsWork':'待修补', 'misconceptions.awaiting':'待你核对', 'misconceptions.verified':'已确认补上', 'misconceptions.needsWorkHint':'这些是你认可、还没有独立脱稿复验证据的误解。', 'misconceptions.awaitingHint':'后来有一次脱稿反讲留下了回答，考官意见只是参考；由你看过之后决定是否确认补上。', 'misconceptions.verifiedHint':'你曾亲自确认补上。记录保留供以后回看，也可以撤销。', 'misconceptions.emptyTitle':'还没有确认的误解', 'misconceptions.emptyBody':'在反讲反馈里把确实漏了或说错的点记下来，它们就会出现在这里。', 'misconceptions.emptyPending':'现在没有待处理的误解。已确认补上的记录在下面。', 'misconceptions.noVerified':'还没有已确认补上的记录。', 'misconceptions.examinerStillOpen':'考官仍认为这里有问题', 'misconceptions.examinerResolved':'考官认为这次补上了', 'misconceptions.originAnswer':'你当时的回答', 'misconceptions.acceptedAt':'确认于 {date}', 'misconceptions.verifiedAt':'你于 {date} 确认补上', 'misconceptions.evidenceTitle':'可用来核对的脱稿回答', 'misconceptions.evidenceAnswer':'这次你怎么讲', 'misconceptions.evidenceMissing':'还没有可用的独立复验：需要在确认这条误解之后，重新开始一轮不展示提示的反讲并拿到考官反馈。', 'misconceptions.evidenceReady':'这次反讲没有展示这条误解。下面的回答和考官意见由你核对。', 'misconceptions.confirm':'我确认已补上', 'misconceptions.confirmHint':'确认会记录你的判断和所依据的回答，不是让考官替你决定；你可以随时撤销。', 'misconceptions.confirmOpenHint':'考官仍认为需修补。你看过上面的新回答后，仍可由自己确认已补上；也可以继续修补。', 'misconceptions.repairOne':'针对这个点修补', 'misconceptions.repairAll':'修补这个节点的全部误解（{n}）', 'misconceptions.rechallenge':'再脱稿复验', 'misconceptions.undoVerify':'撤销确认', 'misconceptions.stopTracking':'不再追踪', 'misconceptions.removeConfirm':'不再追踪这条误解？原始回答、考官反馈和引用仍会留在本轮历史里。', 'misconceptions.pendingCount':'待处理 {n}', 'misconceptions.sourcesNote':'点击引用核对原文。', 'misconceptions.targetedPracticeNote':'定向修补带提示，只用于练习，不算独立复验。', 'misconceptions.finishActive':'还有一轮反讲没有结束。先完成或放弃当前轮，再从误解本开始新的练习或复验。', 'misconceptions.counts':'待修补 {needs} · 待核对 {awaiting} · 已确认 {verified}', 'misconceptions.noNode':'这个知识点已不在当前版本。', 'misconceptions.noEvidenceBadge':'还缺脱稿复验', 'misconceptions.evidenceBadge':'已有脱稿证据', 'misconceptions.targetedNote':'带提示练习', 'misconceptions.verifiedCount':'已确认补上 {n}', 'toast.saved':'设置已保存', 'toast.deleted':'课程已删除', 'toast.savedCourse':'课程已保存', 'toast.builtinReset':'内置课程的学习进度已重置', 'error.conflict':'这门课程在另一个标签页更新过，已经为你刷新，请再试一次。', 'error.ai-unavailable':'没有可用模型。请先在 DSH 配置默认模型或选择其他模型。', 'error.ai-cancelled':'已停止，本次结果没有保存。', 'error.ai-invalid-output':'模型输出未通过校验，本次没有保存。可以重试或换一个模型。', 'error.ai-rate-limited':'模型服务暂时限流或额度不足，请稍后再试。', 'error.ai-timeout':'模型服务报告超时，本次没有保存。', 'error.ai-truncated':'模型输出在完成前被截断，本次没有保存。请减少资料或换用输出更长的模型。', 'error.unauthorized':'当前不是 DSH 的所有者会话，无法读取学习资料。', 'error.network':'无法连接 DSH 服务，请确认应用仍在运行。', 'error.fallback':'操作没有完成。原有数据和课程没有被覆盖。', 'error.builtin-course-readonly':'内置课程内容随插件版本更新，不能在这里改名、停用题目或删除；可以调整每周目标或重置学习进度。', 'error.not-builtin-course':'只有内置课程可以使用这个重置操作。',
         'retell.heading':'反讲教练', 'retell.targetedTitle':'定向修补（带提示）', 'retell.targetedHint':'这一轮会展示你确认过的误解和引用，只用于练习，不算脱稿复验证据。', 'retell.verifiedGap':'你已确认补上', 'retell.awaitingCheckGap':'考官认为补上了 · 待你脱稿核对', 'retell.targetedBadge':'带提示练习', 'retell.tagline':'合上资料，先讲给一个没学过的人听。', 'retell.intro':'反讲不展示概述、详解、答案或原文。先凭自己的理解讲出来，再请考官对照资料追问。', 'retell.closedBook':'关卷提示', 'retell.dueTitle':'今天到期重讲', 'retell.allPoints':'其他可反讲的知识点', 'retell.dueBadge':'今天重讲', 'retell.newBadge':'还没反讲', 'retell.start':'开始反讲', 'retell.continue':'继续这一轮', 'retell.chooseHint':'选择具体知识点；上级章节会通过其中内容一起被检验。', 'retell.empty':'这门课程暂时没有具体知识点可反讲。', 'retell.promptLabel':'这次要讲清', 'retell.promptTitle':'如果你对面坐着一个完全没学过它的人，你会怎么讲？', 'retell.promptBody':'说清它是什么、为什么成立或重要、怎样用，以及容易误解的边界。不要照读原文，也不要先找答案。', 'retell.placeholder':'合上资料，用你自己的话讲出来…', 'retell.charCount':'{n} / {max} 字', 'retell.submit':'请考官看看', 'retell.saving':'正在保存你的回答…', 'retell.evaluating':'考官正在对照资料，想一个追问…', 'retell.retry':'重试考官', 'retell.waiting':'回答已保存在本机。考官还没有反馈。', 'retell.failed':'这次没有拿到考官反馈；你的回答已经保存，可以重试。', 'retell.selfRate':'不等反馈，直接自评', 'retell.openReference':'去看参考资料', 'retell.returnToRetell':'回到反讲', 'retell.referenceNote':'现在看资料属于准备，不会让刚才的回答变成开卷证据。', 'retell.evidenceNote':'考官反馈只供参考，不是掌握判定，也不会直接改变题目掌握度或闪卡排期。只有你确认的缺口才记入自己的误解记录。', 'retell.turns':'本轮第 {n} / {max} 次回答', 'retell.answerN':'第 {n} 次回答', 'retell.yourExplanation':'你的回答', 'retell.verdict.clear':'考官参考：讲得较完整', 'retell.verdict.partial':'考官参考：主干有了，还缺一些关键处', 'retell.verdict.unclear':'考官参考：还需要重新组织', 'retell.strengths':'你讲到的', 'retell.gaps':'考官想再听清的', 'retell.noGaps':'考官没有标出具体缺口。', 'retell.followUp':'考官追问', 'retell.followUpHint':'只追一个问题。可以接着写，不必先逐条接受反馈。', 'retell.followUpPlaceholder':'接着回答这个追问…', 'retell.sendFollowUp':'提交追问回答', 'retell.rateTitle':'下次什么时候再脱稿重讲？', 'retell.rateHint':'下一次排期只根据你自己的掌握感，不按考官的判断。','retell.rateAgain':'仍要从头讲', 'retell.rateHard':'能讲但总卡住', 'retell.rateGood':'基本能脱稿讲清', 'retell.rateEasy':'能讲给别人并举例子', 'retell.endRound':'这轮先到这里', 'retell.rateNow':'选择掌握感并安排下次', 'retell.rateLater':'先继续看反馈，暂不排期', 'retell.roundDone':'这轮反讲已记录', 'retell.roundDoneBody':'下一次重讲已按你的自评安排。这里保存的是表述练习，不会把考官意见写进客观题掌握度。', 'retell.nextDue':'下次重讲：{date}', 'retell.newRound':'再开一轮', 'retell.chooseAnother':'选择其他知识点', 'retell.viewRound':'查看这轮回答与反馈', 'retell.recentRounds':'已经结束的反讲', 'retell.historyTitle':'本轮回答与反馈', 'retell.historyEmpty':'提交后会保留每次回答、考官反馈和你的确认。', 'retell.abandon':'放弃本轮', 'retell.abandonConfirm':'放弃本轮？已经获得考官反馈的回答会保留为历史；尚未提交的草稿和还没有成功评价的回答会移除。已有重讲排期不会被清空。', 'retell.accept':'确实如此，记下', 'retell.dismiss':'我不同意，忽略', 'retell.accepted':'已记入误解记录', 'retell.dismissed':'已忽略这条意见', 'retell.undo':'重新判断', 'retell.resolved':'考官认为这次补上了', 'retell.stillOpen':'考官认为还没补上', 'retell.unreviewed':'待你核对', 'retell.kind.missing':'遗漏', 'retell.kind.misconception':'误解', 'retell.kind.imprecise':'不够准确', 'retell.kind.unsupported':'资料不支持', 'retell.noFeedback':'这轮没有保存考官反馈', 'retell.savedAt':'保存于 {date}', 'retell.sourcesNote':'点击段落编号可核对原文。', 'retell.error.savedOnly':'回答已经保存在本地；考官反馈失败不会丢失你的作答。', 'retell.draftNote':'未提交的草稿只留在当前页面或浏览器本地。', 'retell.finishedNote':'这轮已结束，不会在首屏显示旧答案。', 'retell.chooseAgain':'从下面选一个点，重新开始不看资料的反讲。', 'retell.acceptedCount':'待处理误解：{n}', 'retell.practicedCount':'已留下 {n} 个点的反讲记录', 'retell.noSchedule':'还没有重讲排期记录。', 'retell.error.retell-in-progress':'还有一轮反讲没有结束。先完成或放弃它，再选其他知识点。', 'retell.error.retell-closed':'这一轮已经结束。可以回到反讲首页重新开始。', 'retell.error.retell-awaiting-feedback':'上一条回答还在等考官反馈；先等待或重试。', 'retell.error.retell-round-full':'本轮已有三次回答。先结束并自评，再开新一轮。', 'retell.error.retell-evaluation-pending':'考官还没有完成这一条回答。请等待、重试，或放弃本轮。', 'retell.error.retell-answer-required':'先写下你的解释，再请考官看。', 'retell.error.retell-answer-too-long':'单次回答太长了。请压缩到 {max} 字以内，讲清主干和关键边界即可。', 'retell.error.retell-already-assessed':'这条回答已经有考官反馈。重试不会重复生成。', 'retell.error.node-not-found':'这个知识点已经不在当前课程里。', 'retell.error.retell-node-missing':'这一轮对应的知识点已不可用，可以放弃本轮后重新选择。', 'retell.sourceMissing':'这条反馈没有可用的原文引用。', 'retell.error.retell-focus-invalid':'只能选择这个知识点下已确认且未结案的误解。', 'retell.error.retell-gap-not-accepted':'只有你确认过的误解才能标记为已补上。', 'retell.error.retell-verification-unavailable':'还没有可用的独立证据。先完成一轮不展示提示的脱稿反讲，再自己确认。', 'retell.error.retell-gap-not-found':'这条误解记录已经不存在，可能在其他页面更新过。', 'retell.error.retell-gap-mismatch':'考官反馈指向了无法匹配的旧误解，本次没有保存。请重试。', 'retell.error.retell-point-only':'请选择带问题的具体知识点。', 'retell.error.retell-session-not-found':'没有找到这一轮反讲，请回到反讲首页重新开始。', 'retell.error.retell-attempt-not-found':'没有找到这条已保存的回答。',
+        'library.archive':'学习档案', 'archive.title':'学习档案', 'archive.subtitle':'把课程、资料、回答、误解与复验证据、复习安排带到一个本机文件；需要时可以完整恢复。', 'archive.privacy':'导出只在本机写入受管档案目录，不弹出文件选择器、不上传、不调用模型。恢复只读取你明确选择的本地文件。', 'archive.localOnly':'这一页处理的是你的完整学习记录。', 'archive.exportTitle':'保存一份完整档案', 'archive.exportBody':'在本机档案目录生成一个带格式版本与完整性校验的 JSON 文件，不覆盖之前导出的文件。建议在迁移、重装或清理前保留它。', 'archive.exportContents':'包含自己的课程与内置课程、原文、题目作答、卡片排期、反讲回答与考官反馈、误解确认和复验证据。文件未加密，含私人回答与学习弱点，请妥善保管。', 'archive.export':'保存完整档案到本机', 'archive.exporting':'正在保存…', 'archive.exported':'已在本机档案目录保存约 {size} KB。文件未加密，请把下面路径中的文件复制到你信任的存储位置。', 'archive.copyPath':'复制路径', 'archive.pathCopied':'档案路径已复制', 'archive.copyFailed':'复制路径失败；可以选择文字后手动复制。', 'archive.importTitle':'从档案恢复', 'archive.importBody':'先选择本地文件并核对内容，确认前不会改动任何现有记录。', 'archive.chooseFile':'选择档案并预览', 'archive.reading':'正在校验…', 'archive.fileHint':'仅接受本插件保存的学习档案 JSON。它不是原始资料文件、CSV 或系统备份；文件选择框由系统提供。', 'archive.restoreTitle':'确认恢复', 'archive.checked':'校验通过', 'archive.createdBy':'由 v{version} 导出', 'archive.exportedAt':'导出时间：{date}', 'archive.current':'当前本机', 'archive.incoming':'档案内容', 'archive.courseCount':'{n} 门课程', 'archive.userBuiltin':'自建 {user} · 内置 {builtin}', 'archive.supportCourseLabel':'自建课程', 'archive.points':'{n} 个知识点', 'archive.questions':'{n} 道题', 'archive.answers':'{n} 条作答', 'archive.retellAnswers':'{n} 条反讲回答', 'archive.pending':'{n} 条误解待处理', 'archive.verified':'{n} 条已确认补上', 'archive.courseMeta':'{questions} 道题 · {answers} 条作答 · {retell} 条反讲 · {pending} 待处理 · {verified} 已确认', 'archive.replaceHint':'恢复会用档案整份替换当前本机记录，不合并。当前课程、原文、回答、误解确认、复验证据与排期都会被档案内容替代。', 'archive.activeWarning':'档案中有 {practice} 个未结束练习和 {retell} 轮未结束反讲。恢复后它们仍是未结束状态，不会被当成已评价证据。', 'archive.confirmRestore':'确认用档案替换当前记录', 'archive.restoring':'正在恢复…', 'archive.restored':'已恢复 {courses} 门课程、{answers} 条作答与 {retell} 条反讲回答。', 'archive.restoredAt':'恢复时间：{date}', 'archive.restoredToast':'学习档案已恢复', 'archive.undoTitle':'上次恢复前的记录', 'archive.undoHint':'恢复前状态已在本机另存。只要之后没有修改或重置记录，可以一键退回。另存时间：', 'archive.undoUnavailable':'恢复之后记录已经变化，无法安全自动退回恢复前状态；当时导出的档案仍可再次导入。', 'archive.undo':'撤销这次恢复', 'archive.undoing':'正在退回…', 'archive.undone':'已撤销刚才的恢复。课程、回答、误解与排期已回到恢复前的状态。', 'archive.undoToast':'已撤销档案恢复', 'archive.closeHint':'恢复后可继续在“我的学习”查看。', 'archive.backToLibrary':'返回我的学习', 'archive.error.tooLarge':'这个文件超过 64 MB 本机上限，没有读取或上传。', 'error.invalid-archive':'这不是有效的学习档案，或内容已经损坏。当前记录没有改动。', 'error.unsupported-archive-version':'这份档案由不支持的格式版本生成，当前插件无法恢复。请更新或重新安装插件后再试。', 'error.archive-integrity-failed':'档案完整性校验失败：文件可能被损坏或导出后被编辑。当前记录没有改动。', 'error.archive-too-large':'档案超过本机导入导出上限。当前记录没有改动。', 'error.archive-export-failed':'本机记录未能打包成档案；现有数据没有改动。', 'error.archive-export-write-failed':'档案没能写入本机导出目录，现有记录没有改动。请检查 DSH 主目录的写入权限或磁盘空间。', 'error.archive-preview-invalid':'恢复预览已过期或已经使用。请重新选择档案并核对。', 'error.archive-state-changed':'预览后本机记录发生了变化。请重新选择档案并核对后再恢复。', 'error.archive-restore-failed':'档案没有写入成功，当前记录没有被替换。请检查本机存储后重试。', 'error.archive-undo-missing':'这台电脑上没有可用的恢复前暂存。', 'error.archive-undo-unavailable':'恢复后记录已经变化，不能自动退回恢复前状态。', 'error.archive-undo-failed':'暂存状态写回失败，请重试或继续使用当前记录。',
       },
       en: {
         'app.name':'Study buddy', 'app.tagline':'You explain first. The examiner follows up.', 'app.local':'Local records · your model · retell first',
@@ -82,6 +87,7 @@ function round1(value) {
         'tutor.title':'Ask your buddy', 'tutor.scope':'Answer scope', 'tutor.node':'Current point', 'tutor.course':'Entire course', 'tutor.clear':'Clear conversation', 'tutor.placeholder':'What is still unclear? Ask about a concept, a distinction, or a question…', 'tutor.send':'Ask', 'tutor.stop':'Stop generating', 'tutor.thinking':'Reading the sources and preparing an answer…', 'tutor.intro':'I will ground the answer in your sources and mark evidence like [passage id]. Only this selected scope is sent to the model when you click Ask.', 'tutor.failed':'The answer did not finish. You can retry; your question is still here.', 'tutor.citations':'Click a citation to view its passage', 'tutor.noNode':'Choose a knowledge point to use the current-point scope, or ask about the entire course.',
         'misconceptions.title':'Misconceptions', 'misconceptions.tagline':'Only gaps you confirm stay here. An examiner saying “addressed” is not closure.', 'misconceptions.intro':'You can practise a pending gap with hints, or retell again from memory. Only a new cold round after confirmation, with no gap cues shown, can support your own decision to mark it resolved.', 'misconceptions.needsWork':'Needs repair', 'misconceptions.awaiting':'Awaiting your check', 'misconceptions.verified':'Confirmed resolved', 'misconceptions.needsWorkHint':'These are gaps you accepted without later independent retell evidence.', 'misconceptions.awaitingHint':'A later cold retell left an answer. Examiner feedback is advisory; review it and decide whether to confirm this as resolved.', 'misconceptions.verifiedHint':'You personally confirmed this as resolved. The record remains for review and can be undone.', 'misconceptions.emptyTitle':'No confirmed misconceptions yet', 'misconceptions.emptyBody':'When you record a gap that was genuinely missing or wrong in retell feedback, it will appear here.', 'misconceptions.emptyPending':'Nothing is pending. Confirmed resolved records are below.', 'misconceptions.noVerified':'No confirmed resolved records yet.', 'misconceptions.examinerStillOpen':'Examiner still sees a problem', 'misconceptions.examinerResolved':'Examiner thinks this was addressed', 'misconceptions.originAnswer':'Your answer at the time', 'misconceptions.acceptedAt':'Confirmed {date}', 'misconceptions.verifiedAt':'You confirmed this resolved on {date}', 'misconceptions.evidenceTitle':'Cold retell answer available for your check', 'misconceptions.evidenceAnswer':'How you explained it this time', 'misconceptions.evidenceMissing':'No independent evidence yet: after confirming this gap, start a new retell with no hints and receive examiner feedback.', 'misconceptions.evidenceReady':'This retell did not show the gap cue. Compare the answer and examiner opinion below yourself.', 'misconceptions.confirm':'I confirm this is resolved', 'misconceptions.confirmHint':'Confirming records your judgement and the answer you relied on; the examiner does not decide for you. You can undo it.', 'misconceptions.confirmOpenHint':'The examiner still sees a problem. After reading the new answer above, you may still confirm it yourself or keep working on it.', 'misconceptions.repairOne':'Repair this gap with hints', 'misconceptions.repairAll':'Repair all gaps for this point ({n})', 'misconceptions.rechallenge':'Retell cold again', 'misconceptions.undoVerify':'Undo confirmation', 'misconceptions.stopTracking':'Stop tracking', 'misconceptions.removeConfirm':'Stop tracking this gap? The original answer, examiner feedback, and citations stay in the round history.', 'misconceptions.pendingCount':'{n} pending', 'misconceptions.sourcesNote':'Click a citation to check the source.', 'misconceptions.targetedPracticeNote':'Targeted repair uses hints. It is practice, not independent verification.', 'misconceptions.finishActive':'A retell round is still open. Finish or abandon it before starting new practice or verification from this notebook.', 'misconceptions.counts':'{needs} need repair · {awaiting} await your check · {verified} confirmed', 'misconceptions.noNode':'This point is no longer in the current version.', 'misconceptions.noEvidenceBadge':'Needs a cold retell', 'misconceptions.evidenceBadge':'Cold-retell evidence available', 'misconceptions.targetedNote':'Practice with hints', 'misconceptions.verifiedCount':'{n} confirmed resolved', 'toast.saved':'Settings saved', 'toast.deleted':'Course deleted', 'toast.savedCourse':'Course saved', 'toast.builtinReset':'Learning progress for the built-in course was reset', 'error.conflict':'This course changed in another tab. Your view was refreshed; try once more.', 'error.ai-unavailable':'No model is available. Configure a DSH default model first or choose another model.', 'error.ai-cancelled':'Stopped. This result was not saved.', 'error.ai-invalid-output':'The model response did not pass validation and nothing was saved. Try again or switch models.', 'error.ai-rate-limited':'The model service is rate-limited or out of quota. Try again later.', 'error.ai-timeout':'The model service reported a timeout. Nothing was saved.', 'error.ai-truncated':'The model stopped before its response was complete. Nothing was saved. Try fewer sources or a model with more output room.', 'error.unauthorized':'This is not an owner DSH session, so study data cannot be read.', 'error.network':'Could not reach the DSH service. Check that the app is still running.', 'error.fallback':'The action did not finish. Your existing courses and data were not overwritten.', 'error.builtin-course-readonly':'Built-in course content changes with plugin versions and cannot be renamed, disabled, or deleted here. Adjust the weekly goal or reset learning progress instead.', 'error.not-builtin-course':'Only a built-in course can use this reset action.',
         'retell.heading':'Retell coach', 'retell.targetedTitle':'Targeted repair (with hints)', 'retell.targetedHint':'This round shows the gaps and citations you confirmed. It is practice, not independent retell evidence.', 'retell.verifiedGap':'You confirmed this is resolved', 'retell.awaitingCheckGap':'Examiner says addressed · awaiting your check after a cold retell', 'retell.targetedBadge':'Practice with hints', 'retell.tagline':'Close the notes. Explain it to someone who has not learned it.', 'retell.intro':'Retelling hides the overview, explanations, answers, and sources. Explain from memory first, then ask the examiner to follow up against the material.', 'retell.closedBook':'Closed-book cue', 'retell.dueTitle':'Due to retell today', 'retell.allPoints':'Other points you can retell', 'retell.dueBadge':'Due today', 'retell.newBadge':'Not retold yet', 'retell.start':'Start retelling', 'retell.continue':'Continue this round', 'retell.chooseHint':'Choose a concrete knowledge point; higher chapters are checked through their contents.', 'retell.empty':'This course has no concrete knowledge points to retell yet.', 'retell.promptLabel':'Explain this from memory', 'retell.promptTitle':'If someone who has never studied this were sitting across from you, how would you explain it?', 'retell.promptBody':'Say what it is, why it holds or matters, how to use it, and where it is easy to misunderstand. Do not read the source or look for the answer first.', 'retell.placeholder':'Close the notes and explain it in your own words…', 'retell.charCount':'{n} / {max} characters', 'retell.submit':'Ask the examiner', 'retell.saving':'Saving your explanation…', 'retell.evaluating':'The examiner is checking the material and thinking of a follow-up…', 'retell.retry':'Retry the examiner', 'retell.waiting':'Your explanation is saved on this computer. There is no examiner feedback yet.', 'retell.failed':'The examiner did not return feedback this time. Your explanation is saved and you can retry.', 'retell.selfRate':'Self-rate without feedback', 'retell.openReference':'Open the reference', 'retell.returnToRetell':'Back to retell', 'retell.referenceNote':'Looking at the material now is preparation; it does not turn the previous answer into open-book evidence.', 'retell.evidenceNote':'Examiner feedback is advisory, not a mastery verdict, and never directly changes question mastery or recall-card schedules. Only gaps you confirm enter your misconception record.', 'retell.turns':'Answer {n} of {max} this round', 'retell.answerN':'Answer {n}', 'retell.yourExplanation':'Your explanation', 'retell.verdict.clear':'Examiner reference: fairly complete', 'retell.verdict.partial':'Examiner reference: the core is there, with key gaps', 'retell.verdict.unclear':'Examiner reference: needs to be reorganised', 'retell.strengths':'What you explained', 'retell.gaps':'What the examiner wants to hear more clearly', 'retell.noGaps':'The examiner did not identify a specific gap.', 'retell.followUp':'Examiner follow-up', 'retell.followUpHint':'One question only. You can answer it without first accepting each feedback item.', 'retell.followUpPlaceholder':'Answer this follow-up…', 'retell.sendFollowUp':'Send follow-up', 'retell.rateTitle':'When will you retell this from memory next?', 'retell.rateHint':'The next schedule uses only your own sense of how well you explained it, not the examiner’s verdict.', 'retell.rateAgain':'I still need to start over', 'retell.rateHard':'I can explain it, but keep getting stuck', 'retell.rateGood':'I can mostly explain it from memory', 'retell.rateEasy':'I can teach it and give examples', 'retell.endRound':'End this round', 'retell.rateNow':'Choose a rating and schedule next time', 'retell.rateLater':'Review the feedback first, do not schedule yet', 'retell.roundDone':'This retell round is saved', 'retell.roundDoneBody':'Your next retell is scheduled from your own rating. This is explanation practice; examiner opinions do not change objective question mastery.', 'retell.nextDue':'Next retell: {date}', 'retell.newRound':'Start another round', 'retell.chooseAnother':'Choose another point', 'retell.viewRound':'View this round’s answers and feedback', 'retell.recentRounds':'Completed retell rounds', 'retell.historyTitle':'Answers and feedback from this round', 'retell.historyEmpty':'Answers, examiner feedback, and your confirmations will be kept after submission.', 'retell.abandon':'Abandon this round', 'retell.abandonConfirm':'Abandon this round? Answers that received examiner feedback remain in history; unsent drafts and answers without successful feedback are removed. Existing retell schedules stay.', 'retell.accept':'That is accurate, record it', 'retell.dismiss':'I disagree, dismiss it', 'retell.accepted':'Recorded as a gap to work on', 'retell.dismissed':'This feedback was dismissed', 'retell.undo':'Change my decision', 'retell.resolved':'The examiner thinks you addressed this', 'retell.stillOpen':'The examiner thinks this is still open', 'retell.unreviewed':'Waiting for your check', 'retell.kind.missing':'Missing', 'retell.kind.misconception':'Misconception', 'retell.kind.imprecise':'Imprecise', 'retell.kind.unsupported':'Not supported by the material', 'retell.noFeedback':'No examiner feedback was saved for this round', 'retell.savedAt':'Saved {date}', 'retell.sourcesNote':'Click a passage id to check the source.', 'retell.error.savedOnly':'Your explanation is saved locally; failed examiner feedback never discards what you wrote.', 'retell.draftNote':'Unsent drafts stay only in this page or local browser storage.', 'retell.finishedNote':'This round is over. Old answers are not shown on the opening screen.', 'retell.chooseAgain':'Choose a point below for a new closed-book retell.', 'retell.acceptedCount':'Misconceptions to work on: {n}', 'retell.practicedCount':'Retell records from {n} points', 'retell.noSchedule':'No retell schedule yet.', 'retell.error.retell-in-progress':'Another retell round is still open. Finish or abandon it before choosing a different point.', 'retell.error.retell-closed':'This round has ended. Go back to the retell home and start again.', 'retell.error.retell-awaiting-feedback':'The previous answer is still waiting for the examiner. Wait or retry first.', 'retell.error.retell-round-full':'This round already has three answers. End it with a self-rating, then start another round.', 'retell.error.retell-evaluation-pending':'The examiner has not finished this answer. Wait or retry; if needed, abandon the round.', 'retell.error.retell-answer-required':'Write your explanation before asking the examiner to read it.', 'retell.error.retell-answer-too-long':'This answer is too long. Keep it within {max} characters and focus on the main idea and key limits.', 'retell.error.retell-already-assessed':'This answer already has examiner feedback. Retrying will not generate it twice.', 'retell.error.node-not-found':'This knowledge point is no longer in the current course.', 'retell.error.retell-node-missing':'The point for this round is no longer available. Abandon the round and choose another.', 'retell.sourceMissing':'No usable source passage was cited for this item.', 'retell.error.retell-focus-invalid':'Choose confirmed unresolved gaps for this knowledge point.', 'retell.error.retell-gap-not-accepted':'Only a gap you confirmed can be marked as resolved.', 'retell.error.retell-verification-unavailable':'There is no independent evidence yet. Finish a cold retell with no hints, then confirm it yourself.', 'retell.error.retell-gap-not-found':'This misconception record no longer exists; it may have changed in another tab.', 'retell.error.retell-gap-mismatch':'The examiner feedback referred to a gap that could not be matched, so nothing was saved. Try again.', 'retell.error.retell-point-only':'Choose a concrete knowledge point with questions.', 'retell.error.retell-session-not-found':'That retell round was not found. Return to the retell home and start again.', 'retell.error.retell-attempt-not-found':'The saved answer was not found.',
+        'library.archive':'Study archive', 'archive.title':'Study archive', 'archive.subtitle':'Put your courses, sources, answers, misconception and verification evidence, and review schedule into one local file; restore the full record when needed.', 'archive.privacy':'Export writes only to the local managed archive folder: no file picker, upload, or model call. Restore reads only the local file you explicitly choose.', 'archive.localOnly':'This page handles your complete learning record.', 'archive.exportTitle':'Save a complete archive', 'archive.exportBody':'Create a JSON file with a format version and integrity check in the local archive folder without overwriting earlier exports. Keep it before migrating, reinstalling, or cleaning up this computer.', 'archive.exportContents':'Includes your courses and the built-in course, sources, practice answers, card schedule, retell answers and examiner feedback, learner decisions, and verification evidence. The file is not encrypted; it contains private answers and weaknesses, so store it carefully.', 'archive.export':'Save complete archive locally', 'archive.exporting':'Saving…', 'archive.exported':'Saved about {size} KB in the local archive folder. The file is not encrypted; copy the file at the path below to a trusted storage location.', 'archive.copyPath':'Copy path', 'archive.pathCopied':'Archive path copied', 'archive.copyFailed':'Could not copy the path; select the text and copy it manually.', 'archive.importTitle':'Restore from an archive', 'archive.importBody':'Choose a local file and review what it contains first. Nothing changes until you confirm.', 'archive.chooseFile':'Choose an archive and preview', 'archive.reading':'Checking…', 'archive.fileHint':'Only a learning archive JSON saved by this plugin is accepted. It is not a source document, CSV, or system backup; the file picker is provided by your system.', 'archive.restoreTitle':'Confirm restore', 'archive.checked':'Checks passed', 'archive.createdBy':'Exported by v{version}', 'archive.exportedAt':'Exported: {date}', 'archive.current':'This computer now', 'archive.incoming':'Archive contents', 'archive.courseCount':'{n} courses', 'archive.userBuiltin':'{user} yours · {builtin} built-in', 'archive.supportCourseLabel':'Your course', 'archive.points':'{n} points', 'archive.questions':'{n} questions', 'archive.answers':'{n} answers', 'archive.retellAnswers':'{n} retell answers', 'archive.pending':'{n} pending misconceptions', 'archive.verified':'{n} confirmed resolved', 'archive.courseMeta':'{questions} questions · {answers} answers · {retell} retell answers · {pending} pending · {verified} confirmed', 'archive.replaceHint':'Restore replaces the complete local record with the archive. It does not merge. Its courses, sources, answers, learner decisions, evidence, and schedules will replace what is here now.', 'archive.activeWarning':'The archive contains {practice} unfinished practice session(s) and {retell} unfinished retell round(s). They remain unfinished after restore and will not count as assessed evidence.', 'archive.confirmRestore':'Replace current records with this archive', 'archive.restoring':'Restoring…', 'archive.restored':'Restored {courses} course(s), {answers} answer(s), and {retell} retell answer(s).', 'archive.restoredAt':'Restored: {date}', 'archive.restoredToast':'Study archive restored', 'archive.undoTitle':'Records before the last restore', 'archive.undoHint':'The pre-restore state was saved on this computer. While no later edits or resets have changed the records, you can return to it in one step. Saved:', 'archive.undoUnavailable':'Records changed after the restore, so the pre-restore state cannot be applied automatically. The archive file can still be imported again.', 'archive.undo':'Undo this restore', 'archive.undoing':'Returning…', 'archive.undone':'The restore was undone. Courses, answers, misconceptions, and schedules are back to their pre-restore state.', 'archive.undoToast':'Archive restore undone', 'archive.closeHint':'After restoring, continue in My learning.', 'archive.backToLibrary':'Back to My learning', 'archive.error.tooLarge':'This file exceeds the local 64 MB limit. It was not read or uploaded.', 'error.invalid-archive':'This is not a valid study archive or its contents are damaged. Current records were not changed.', 'error.unsupported-archive-version':'This archive uses an unsupported format version. Update or reinstall the plugin and try again. Current records were not changed.', 'error.archive-integrity-failed':'The archive integrity check failed: the file may be damaged or edited after export. Current records were not changed.', 'error.archive-too-large':'The archive exceeds the local import/export size limit. Current records were not changed.', 'error.archive-export-failed':'The local record could not be packed into an archive. Existing data was not changed.', 'error.archive-export-write-failed':'The archive could not be written to the local export folder. Existing records were not changed; check write permission and disk space for the DSH home directory.', 'error.archive-preview-invalid':'This restore preview expired or was already used. Choose the archive again and review it.', 'error.archive-state-changed':'Local records changed after the preview. Choose the archive again and review before restoring.', 'error.archive-restore-failed':'The archive was not written; current records were not replaced. Check local storage and try again.', 'error.archive-undo-missing':'There is no pre-restore copy available on this computer.', 'error.archive-undo-unavailable':'Records changed after restore, so the pre-restore state cannot be restored automatically.', 'error.archive-undo-failed':'The saved state could not be written back. Try again or keep the current records.',
       },
     }
 
@@ -199,6 +205,11 @@ function round1(value) {
 
     const studyApi = {
       state: () => apiRequest('/state'),
+      archiveExportFile: () => apiRequest('/archive/export-file', { method:'POST', body:{} }),
+      archivePreview: text => apiRequest('/archive/preview', { method:'POST', raw:text, headers:{ 'content-type':'application/json' } }),
+      archiveRestore: body => apiRequest('/archive/restore', { method:'POST', body }),
+      archiveStatus: () => apiRequest('/archive/status'),
+      archiveUndo: body => apiRequest('/archive/undo', { method:'POST', body }),
       syncBuiltin: locale => apiRequest('/builtin/sync', { method:'POST', body:{ locale } }),
       resetBuiltin: body => apiRequest('/builtin/reset', { method:'POST', body }),
       models: () => apiRequest('/models'),
@@ -542,6 +553,54 @@ function round1(value) {
   .sb-misGroup { padding:12px; }
   .sb-misCard { padding:12px; }
 }
+.sb-heroActions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.sb-emptyActions { justify-content:center; }
+.sb-archiveOverlay { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(4,10,24,.74); backdrop-filter:blur(5px); }
+.sb-archiveModal { display:flex; flex-direction:column; width:min(900px,100%); max-height:calc(100vh - 36px); min-height:0; overflow:hidden; border:1px solid var(--dsw-alias-border-l2); border-radius:18px; background:var(--dsw-alias-bg-base); box-shadow:0 24px 80px rgba(0,0,0,.4); }
+.sb-archiveHead { flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 22px 15px; border-bottom:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); }
+.sb-archiveHead h2 { margin:0; font-size:clamp(22px,2.5vw,29px); line-height:1.25; }
+.sb-archiveHead .sb-kicker { margin-bottom:4px; }
+.sb-archiveSubtitle { margin:6px 0 0; max-width:70ch; color:var(--dsw-alias-label-secondary); }
+.sb-archiveBody { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:18px 22px; display:flex; flex-direction:column; gap:14px; }
+.sb-archiveNotice { display:flex; flex-direction:column; gap:2px; padding:11px 13px; border-left:3px solid var(--dsw-alias-brand-primary); border-radius:0 10px 10px 0; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-layer-1)); font-size:13px; }
+.sb-archiveNotice span { color:var(--dsw-alias-label-secondary); }
+.sb-archiveSuccess { padding:11px 13px; border:1px solid color-mix(in srgb, var(--dsw-alias-state-success-primary, var(--dsw-alias-brand-primary)) 45%, var(--dsw-alias-border-l1)); border-radius:10px; background:color-mix(in srgb, var(--dsw-alias-state-success-primary, var(--dsw-alias-brand-primary)) 8%, var(--dsw-alias-bg-layer-1)); }
+.sb-archivePathRow { display:flex; align-items:flex-start; gap:9px; margin-top:8px; flex-wrap:wrap; }
+.sb-archivePath { flex:1; min-width:min(100%,240px); padding:6px 8px; border-radius:6px; background:var(--dsw-alias-bg-base); font-size:12px; overflow-wrap:anywhere; user-select:all; }
+.sb-archiveGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.sb-archiveCard { display:flex; flex-direction:column; gap:9px; padding:15px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-layer-1); }
+.sb-archiveCard h3, .sb-archivePreview h3, .sb-archiveUndo h3 { margin:0; font-size:15px; }
+.sb-archiveCard p { margin:0; color:var(--dsw-alias-label-secondary); }
+.sb-archiveCardActions { margin-top:auto; padding-top:5px; display:flex; flex-wrap:wrap; gap:8px; }
+.sb-archiveFine { line-height:1.6; }
+.sb-archivePreview { display:flex; flex-direction:column; gap:13px; padding:16px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 42%, var(--dsw-alias-border-l1)); border-radius:14px; background:var(--dsw-alias-bg-layer-1); }
+.sb-archivePreviewHead { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.sb-archivePreviewHead p { margin:4px 0 0; overflow-wrap:anywhere; }
+.sb-archiveCompare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.sb-archiveSide { min-width:0; padding:12px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-base); }
+.sb-archiveSide h4 { margin:0 0 8px; font-size:13px; }
+.sb-archiveIncoming { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, var(--dsw-alias-border-l1)); }
+.sb-archiveStats { display:flex; flex-wrap:wrap; gap:6px; }
+.sb-archiveCourses { display:flex; flex-direction:column; gap:7px; margin-top:10px; }
+.sb-archiveCourse { padding-top:7px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-archiveCourseName { display:flex; align-items:flex-start; justify-content:space-between; gap:7px; font-size:13px; overflow-wrap:anywhere; }
+.sb-archiveCourseMeta { margin-top:3px; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
+.sb-archiveWarning { margin:0; padding:9px 11px; border-radius:9px; background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, transparent); color:var(--dsw-alias-state-warn-primary); font-size:13px; }
+.sb-archiveConfirmActions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.sb-archiveUndo { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 16px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-layer-1); }
+.sb-archiveUndo > div { flex:1; min-width:min(100%,260px); }
+.sb-archiveUndo p { margin:4px 0 0; }
+.sb-archiveFoot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 22px; border-top:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); }
+@media (max-width: 620px) {
+  .sb-hero { flex-wrap:wrap; gap:14px; }
+  .sb-heroActions { justify-content:flex-start; }
+  .sb-archiveOverlay { padding:8px; }
+  .sb-archiveModal { max-height:calc(100vh - 16px); border-radius:14px; }
+  .sb-archiveHead { padding:15px 14px 12px; }
+  .sb-archiveBody { padding:13px 14px; }
+  .sb-archiveGrid, .sb-archiveCompare { grid-template-columns:minmax(0,1fr); }
+  .sb-archiveFoot { padding:10px 14px; flex-wrap:wrap; }
+}
 `
 
     function classNames(...values) {
@@ -627,7 +686,7 @@ function round1(value) {
       return apiErrorText(t, error)
     }
 
-    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, builtinNotice, onDismissBuiltinNotice }) {
+    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, onArchive, builtinNotice, onDismissBuiltinNotice }) {
       if (courses.length === 0) {
         return h('div', { className:'sb-page' },
           builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
@@ -636,7 +695,9 @@ function round1(value) {
               h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
               h('h2', null, t('library.emptyTitle')),
               h('p', null, t('library.emptyBody')),
-              h(Btn, { variant:'primary', onClick:onImport }, t('library.import')))))
+              h('div', { className:'sb-row sb-emptyActions' },
+                h(Btn, { variant:'primary', onClick:onImport }, t('library.import')),
+                h(Btn, { onClick:onArchive }, t('library.archive'))))))
       }
       const cards = courses.map(course => {
         const stats = course.stats
@@ -675,7 +736,9 @@ function round1(value) {
               h('p', { className:'sb-kicker' }, t('app.local')),
               h('h1', { className:'sb-title' }, t('library.title')),
               h('p', { className:'sb-subtitle' }, `${t('library.courseCount', { n:courses.length })} · ${t('app.tagline')}`)),
-            h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`)),
+            h('div', { className:'sb-heroActions' },
+              h(Btn, { onClick:onArchive }, t('library.archive')),
+              h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`))),
           builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
           h('div', { className:'sb-courseGrid' }, cards)))
     }
@@ -2103,6 +2166,187 @@ function round1(value) {
               h('div', { className:'sb-misCards' }, verified.map(gapCard))) : null))
     }
 
+    function archiveTime(value, language) {
+      if (!value) return ''
+      try { return new Date(value).toLocaleString(language === 'zh' ? 'zh-CN' : 'en-US', { dateStyle:'medium', timeStyle:'short' }) } catch { return value }
+    }
+
+    function ArchiveSummary({ value, t, language }) {
+      const totals = value?.totals ?? {}
+      return h('div', { className:'sb-archiveSummary' },
+        h('div', { className:'sb-archiveStats' },
+          h('span', { className:'sb-pill' }, t('archive.courseCount', { n:totals.courses ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.userBuiltin', { user:totals.userCourses ?? 0, builtin:totals.builtinCourses ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.points', { n:totals.points ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.questions', { n:totals.questions ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.answers', { n:totals.answers ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.retellAnswers', { n:totals.retellAnswers ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.pending', { n:totals.pendingMisconceptions ?? 0 })),
+          h('span', { className:'sb-pill' }, t('archive.verified', { n:totals.verifiedMisconceptions ?? 0 }))),
+        h('div', { className:'sb-archiveCourses' },
+          (value?.courses ?? []).map(course => h('div', { key:course.id, className:'sb-archiveCourse' },
+            h('div', { className:'sb-archiveCourseName' },
+              h('strong', null, course.title),
+              h('span', { className:`sb-pill${course.origin === 'builtin' ? ' sb-builtinBadge' : ''}` }, t(course.origin === 'builtin' ? 'library.builtinBadge' : 'archive.supportCourseLabel'))),
+            h('div', { className:'sb-archiveCourseMeta' },
+              t('archive.courseMeta', { questions:course.questions, answers:course.answers, retell:course.retellAnswers, pending:course.pendingMisconceptions, verified:course.verifiedMisconceptions }))))))
+    }
+
+    function ArchivePanel({ t, language, onClose, onSnapshot, onNotify }) {
+      const [status, setStatus] = useState(null)
+      const [busy, setBusy] = useState('')
+      const [error, setError] = useState('')
+      const [success, setSuccess] = useState('')
+      const [exportedPath, setExportedPath] = useState('')
+      const [preview, setPreview] = useState(null)
+      const fileRef = useRef(null)
+
+      async function refreshStatus() {
+        try { setStatus(await studyApi.archiveStatus()) } catch (err) { setError(studyError(t, err)) }
+      }
+      useEffect(() => { void refreshStatus() }, [])
+      useEffect(() => {
+        function onKey(event) { if (event.key === 'Escape' && !busy) onClose() }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+      }, [busy, onClose])
+
+      async function exportNow() {
+        setBusy('export')
+        setError('')
+        setSuccess('')
+        setExportedPath('')
+        try {
+          const file = await studyApi.archiveExportFile()
+          const size = Math.max(0.1, file.bytes / 1024).toFixed(1)
+          setExportedPath(file.path)
+          setSuccess(t('archive.exported', { size }))
+        } catch (err) { setError(studyError(t, err)) } finally { setBusy('') }
+      }
+
+      async function copyPath() {
+        try {
+          await navigator.clipboard.writeText(exportedPath)
+          onNotify?.(t('archive.pathCopied'))
+        } catch { setError(t('archive.copyFailed')) }
+      }
+
+      async function readFile(event) {
+        const file = event.target?.files?.[0]
+        if (event.target) event.target.value = ''
+        if (!file) return
+        setSuccess('')
+        setError('')
+        if (file.size > ARCHIVE_MAX_BYTES) { setPreview(null); setError(t('archive.error.tooLarge')); return }
+        setBusy('preview')
+        try {
+          const text = await file.text()
+          const data = await studyApi.archivePreview(text)
+          setPreview({ ...data, fileName:file.name, bytes:file.size })
+        } catch (err) {
+          setPreview(null)
+          setError(studyError(t, err))
+        } finally { setBusy('') }
+      }
+
+      async function restoreNow() {
+        if (!preview) return
+        setBusy('restore')
+        setError('')
+        setSuccess('')
+        try {
+          const data = await studyApi.archiveRestore({ token:preview.token })
+          onSnapshot?.(data)
+          const restored = data.archiveRestore
+          setPreview(null)
+          const totals = restored.summary.totals
+          setSuccess(`${t('archive.restored', { courses:totals.courses, answers:totals.answers, retell:totals.retellAnswers })} ${t('archive.restoredAt', { date:archiveTime(restored.restoredAt, language) })}`)
+          await refreshStatus()
+          onNotify?.(t('archive.restoredToast'))
+        } catch (err) {
+          setError(studyError(t, err))
+          if (['archive-state-changed', 'archive-preview-invalid'].includes(err.code)) setPreview(null)
+          await refreshStatus()
+        } finally { setBusy('') }
+      }
+
+      async function undoNow() {
+        setBusy('undo')
+        setError('')
+        setSuccess('')
+        try {
+          const latest = await studyApi.archiveStatus()
+          const data = await studyApi.archiveUndo({ expectedStateFingerprint:latest.stateFingerprint })
+          onSnapshot?.(data)
+          setSuccess(t('archive.undone'))
+          await refreshStatus()
+          onNotify?.(t('archive.undoToast'))
+        } catch (err) {
+          setError(studyError(t, err))
+          await refreshStatus()
+        } finally { setBusy('') }
+      }
+
+      const undoAvailable = status?.undo?.available === true
+      const undoUnavailable = status?.undo && !status.undo.available
+
+      return h('div', { className:'sb-archiveOverlay', onMouseDown:event => { if (event.target === event.currentTarget && !busy) onClose() } },
+        h('section', { className:'sb-archiveModal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'sb-archive-title' },
+          h('header', { className:'sb-archiveHead' },
+            h('div', null,
+              h('p', { className:'sb-kicker' }, t('app.local')),
+              h('h2', { id:'sb-archive-title' }, t('archive.title')),
+              h('p', { className:'sb-archiveSubtitle' }, t('archive.subtitle'))),
+            h('button', { type:'button', className:'sb-closeX', onClick:onClose, disabled:!!busy, 'aria-label':t('common.close') }, '×')),
+          h('div', { className:'sb-archiveBody' },
+            h('div', { className:'sb-archiveNotice' },
+              h('strong', null, t('archive.localOnly')),
+              h('span', null, t('archive.privacy'))),
+            error ? h(Banner, { tone:'error' }, error) : null,
+            success ? h('div', { className:'sb-archiveSuccess', role:'status' },
+              h('div', null, success),
+              exportedPath ? h('div', { className:'sb-archivePathRow' },
+                h('code', { className:'sb-archivePath' }, exportedPath),
+                h(Btn, { small:true, onClick:copyPath }, t('archive.copyPath'))) : null) : null,
+            h('div', { className:'sb-archiveGrid' },
+              h('section', { className:'sb-archiveCard' },
+                h('h3', null, t('archive.exportTitle')),
+                h('p', null, t('archive.exportBody')),
+                h('div', { className:'sb-archiveCardActions' },
+                  h(Btn, { variant:'primary', onClick:exportNow, disabled:!!busy }, busy === 'export' ? t('archive.exporting') : t('archive.export'))),
+                h('p', { className:'sb-small sb-muted sb-archiveFine' }, t('archive.exportContents'))),
+              h('section', { className:'sb-archiveCard' },
+                h('h3', null, t('archive.importTitle')),
+                h('p', null, t('archive.importBody')),
+                h('div', { className:'sb-archiveCardActions' },
+                  h('input', { ref:fileRef, type:'file', accept:'.json,application/json', onChange:readFile, style:{ display:'none' }, tabIndex:-1, 'aria-hidden':'true' }),
+                  h(Btn, { onClick:() => fileRef.current?.click(), disabled:!!busy }, busy === 'preview' ? t('archive.reading') : t('archive.chooseFile'))),
+                h('p', { className:'sb-small sb-muted sb-archiveFine' }, t('archive.fileHint')))),
+            preview ? h('section', { className:'sb-archivePreview', 'aria-label':t('archive.restoreTitle') },
+              h('div', { className:'sb-archivePreviewHead' },
+                h('div', null,
+                  h('h3', null, t('archive.restoreTitle')),
+                  h('p', { className:'sb-small sb-muted' }, `${preview.fileName} · ${Math.max(0.1, preview.bytes / 1024).toFixed(1)} KB · ${t('archive.createdBy', { version:preview.createdBy.version })} · ${t('archive.exportedAt', { date:archiveTime(preview.createdAt, language) })}`)),
+                h('span', { className:'sb-pill' }, t('archive.checked'))),
+              h('div', { className:'sb-archiveCompare' },
+                h('div', { className:'sb-archiveSide' }, h('h4', null, t('archive.current')), h(ArchiveSummary, { value:preview.current, t, language })),
+                h('div', { className:'sb-archiveSide sb-archiveIncoming' }, h('h4', null, t('archive.incoming')), h(ArchiveSummary, { value:preview.summary, t, language }))),
+              h('p', { className:'sb-archiveWarning' }, t('archive.replaceHint')),
+              ((preview.summary.totals.activePractice ?? 0) > 0 || (preview.summary.totals.activeRetell ?? 0) > 0)
+                ? h('p', { className:'sb-warn' }, t('archive.activeWarning', { practice:preview.summary.totals.activePractice ?? 0, retell:preview.summary.totals.activeRetell ?? 0 })) : null,
+              h('div', { className:'sb-archiveConfirmActions' },
+                h(Btn, { onClick:() => setPreview(null), disabled:!!busy }, t('common.cancel')),
+                h(Btn, { variant:'danger', onClick:restoreNow, disabled:!!busy }, busy === 'restore' ? t('archive.restoring') : t('archive.confirmRestore')))) : null,
+            undoAvailable || undoUnavailable ? h('section', { className:'sb-archiveUndo' },
+              h('div', null,
+                h('h3', null, t('archive.undoTitle')),
+                h('p', { className:'sb-small sb-muted' }, undoAvailable ? `${t('archive.undoHint')} ${archiveTime(status.undo.savedAt, language)}` : t('archive.undoUnavailable'))),
+              undoAvailable ? h(Btn, { onClick:undoNow, disabled:!!busy }, busy === 'undo' ? t('archive.undoing') : t('archive.undo')) : null) : null),
+          h('footer', { className:'sb-archiveFoot' },
+            h('span', { className:'sb-small sb-muted' }, t('archive.closeHint')),
+            h(Btn, { onClick:onClose, disabled:!!busy }, t('archive.backToLibrary')))))
+    }
+
     function clamp(value, min, max) {
       return Math.min(max, Math.max(min, value))
     }
@@ -2279,6 +2523,7 @@ function round1(value) {
       const [loading, setLoading] = useState(true)
       const [fatal, setFatal] = useState(null)
       const [importing, setImporting] = useState(false)
+      const [archiveOpen, setArchiveOpen] = useState(false)
       const [activeCourseId, setActiveCourseId] = useState(null)
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
@@ -2385,11 +2630,12 @@ function round1(value) {
               h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
               h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
             h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
-          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
+          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
       }
       return h('div', { className:'sb-host' },
         h('style', null, CSS),
         content,
+        archiveOpen ? h(ArchivePanel, { t, language, onClose:() => setArchiveOpen(false), onSnapshot:accept, onNotify:notify }) : null,
         toast ? h('div', { className:'sb-toast', role:'status', 'aria-live':'polite' }, toast) : null)
     }
 

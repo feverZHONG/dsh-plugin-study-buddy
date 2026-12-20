@@ -82,6 +82,11 @@
 
     const studyApi = {
       state: () => apiRequest('/state'),
+      archiveExportFile: () => apiRequest('/archive/export-file', { method:'POST', body:{} }),
+      archivePreview: text => apiRequest('/archive/preview', { method:'POST', raw:text, headers:{ 'content-type':'application/json' } }),
+      archiveRestore: body => apiRequest('/archive/restore', { method:'POST', body }),
+      archiveStatus: () => apiRequest('/archive/status'),
+      archiveUndo: body => apiRequest('/archive/undo', { method:'POST', body }),
       syncBuiltin: locale => apiRequest('/builtin/sync', { method:'POST', body:{ locale } }),
       resetBuiltin: body => apiRequest('/builtin/reset', { method:'POST', body }),
       models: () => apiRequest('/models'),

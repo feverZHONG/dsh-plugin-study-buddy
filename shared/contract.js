@@ -7,6 +7,10 @@ export const API_BASE = '/study-buddy'
 export const FORMAT = 'study-buddy.v1'
 export const DOMAIN_NAME = 'study_buddy'
 export const STATE_KEY = 'state'
+export const ARCHIVE_FORMAT = 'study-buddy.archive'
+export const ARCHIVE_FORMAT_VERSION = 1
+export const ARCHIVE_MAX_BYTES = 64 * 1024 * 1024
+export const ARCHIVE_FILE_EXTENSION = '.json'
 
 export const LIMITS = Object.freeze({
   maxSources: 10,

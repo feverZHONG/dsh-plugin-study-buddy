@@ -1,4 +1,4 @@
-    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, builtinNotice, onDismissBuiltinNotice }) {
+    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, onArchive, builtinNotice, onDismissBuiltinNotice }) {
       if (courses.length === 0) {
         return h('div', { className:'sb-page' },
           builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
@@ -7,7 +7,9 @@
               h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
               h('h2', null, t('library.emptyTitle')),
               h('p', null, t('library.emptyBody')),
-              h(Btn, { variant:'primary', onClick:onImport }, t('library.import')))))
+              h('div', { className:'sb-row sb-emptyActions' },
+                h(Btn, { variant:'primary', onClick:onImport }, t('library.import')),
+                h(Btn, { onClick:onArchive }, t('library.archive'))))))
       }
       const cards = courses.map(course => {
         const stats = course.stats
@@ -46,7 +48,9 @@
               h('p', { className:'sb-kicker' }, t('app.local')),
               h('h1', { className:'sb-title' }, t('library.title')),
               h('p', { className:'sb-subtitle' }, `${t('library.courseCount', { n:courses.length })} · ${t('app.tagline')}`)),
-            h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`)),
+            h('div', { className:'sb-heroActions' },
+              h(Btn, { onClick:onArchive }, t('library.archive')),
+              h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`))),
           builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
           h('div', { className:'sb-courseGrid' }, cards)))
     }

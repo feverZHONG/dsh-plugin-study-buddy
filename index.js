@@ -3,7 +3,7 @@ import { isOwner, parseJsonBody, readBoundedBody, readBoundedBytes, sendJson, se
 import { extractSource } from './lib/extract.js'
 import { openStudyStore } from './lib/store.js'
 import { examineRetell, generateCourse, listModels, tutor } from './lib/ai.js'
-import { API_BASE, LIMITS } from './shared/contract.js'
+import { API_BASE, ARCHIVE_MAX_BYTES, LIMITS } from './shared/contract.js'
 
 export const name = 'study-buddy'
 export const inject = ['webServer', 'storageDomain']
@@ -83,6 +83,11 @@ export async function apply(ctx) {
   }
 
   register('/state', 'GET', async () => store.snapshot())
+  register('/archive/export-file', 'POST', async () => store.writeArchiveFile())
+  register('/archive/preview', 'POST', async (bytes) => store.previewArchive(bytes), { raw: true, limit: ARCHIVE_MAX_BYTES })
+  register('/archive/restore', 'POST', async body => store.restoreArchive(body))
+  register('/archive/status', 'GET', async () => store.archiveStatus())
+  register('/archive/undo', 'POST', async body => store.undoArchiveRestore(body))
   register('/builtin/sync', 'POST', async body => store.syncBuiltin(body))
   register('/builtin/reset', 'POST', async body => store.resetBuiltin(body))
   register('/models', 'GET', async () => listModels(ctx))

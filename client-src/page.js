@@ -7,6 +7,7 @@
       const [loading, setLoading] = useState(true)
       const [fatal, setFatal] = useState(null)
       const [importing, setImporting] = useState(false)
+      const [archiveOpen, setArchiveOpen] = useState(false)
       const [activeCourseId, setActiveCourseId] = useState(null)
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
@@ -113,10 +114,11 @@
               h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
               h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
             h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
-          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
+          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
       }
       return h('div', { className:'sb-host' },
         h('style', null, CSS),
         content,
+        archiveOpen ? h(ArchivePanel, { t, language, onClose:() => setArchiveOpen(false), onSnapshot:accept, onNotify:notify }) : null,
         toast ? h('div', { className:'sb-toast', role:'status', 'aria-live':'polite' }, toast) : null)
     }

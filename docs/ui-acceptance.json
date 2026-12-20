@@ -1,10 +1,80 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-20T22:56:00+08:00",
+  "checkedAt": "2026-12-20T23:48:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "Captured in DSH 0.3.0-rc.4 on Windows with the study-buddy v0.4.0 build and real default-model responses on built-in node-cycle. The v0.4 surfaces show one deliberately incomplete first explanation, a learner-confirmed gap, hinted targeted repair, a later cold retell and the learner confirmation/undo loop. Examiner wording is observed model output, not an endorsed answer key. wide-cold-evidence-confirm was captured after undoing a prior confirmation; wide-confirmed-archive shows the restored confirmation in the collapsed-history detail opened for inspection. Built-in verification records were reset through Reset learning progress afterward; the user course was not edited. Existing wide-library/narrow-library and retell surfaces are retained v0.3 evidence (pack r2; all functionality they depict remained); v0.1 reference-tab surfaces remain valid. Width and height are actual final PNG dimensions at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are observations from saved images and live interaction, not automated pixel assertions.",
+  "notes": "v0.5.0 evidence: saved, previewed, restored and undid on the real DSH UI against the unmodified user course and built-in course. Initial export of the real pre-existing state wrote a new study-buddy archive JSON to the DSH home managed exports folder; the saved preview screenshot shows both sides with 2 courses, 13 points, 34 questions, 3 practice answers and 0 retell answers, with incoming warning for 0 unfinished practice and 1 unfinished retell. Both sides matched at that first preview. Built-in progress was then reset to create a controlled difference (user course was not modified); the archive was selected again through the system Open dialog, restored (success shows 2 courses, 3 answers) and undone. A post-undo export got a distinct timestamped filename and 63,646 bytes versus first 63,881; its metadata showed built-in activeRetell 0, user course still 3 answers. Test-created export files and download artifacts were removed after validation. Export was intentionally changed from a browser blob download to Host-written files in a managed folder because the browser path surfaced a separate download interaction; the final screenshots show the working managed-folder flow. Existing v0.4/v0.3/v0.1 surfaces are retained historical evidence for unchanged features; some library screenshots still show older pack/version labels. Checks below are observations from the saved PNGs and live interaction, not automated pixel assertions.",
   "surfaces": [
+    {
+      "id": "wide-archive-export",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Study archive dialog after saving the complete local archive in v0.5.0",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-archive-export.png",
+      "checks": [
+        "Two clear choices: save a complete archive locally or restore from an archive; the privacy notice says export writes only locally and uses no file download dialog, upload, or model call.",
+        "A success notice shows about 62.4 KB and that the file is unencrypted; the full managed path under the DSH home study-buddy exports folder is visible with a Copy path action.",
+        "File path, buttons, explanatory copy, and footer fit inside the wide modal without overlap."
+      ]
+    },
+    {
+      "id": "wide-archive-preview",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Validated archive preview scrolled to the comparison and replacement confirmation",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-archive-preview.png",
+      "checks": [
+        "Checks passed is shown for the archive produced by the real plugin; filename, 62.4 KB, exporter v0.5.0, and exported time are visible.",
+        "Current and incoming columns show real Host-derived counts: 2 courses, 1 user and 1 built-in, 13 points, 34 questions, 3 answers, 0 pending and 0 verified misconceptions on both sides at this first preview.",
+        "The dialog warns that restore replaces rather than merges, warns that the incoming archive contains 0 unfinished practice sessions and 1 unfinished retell round that remains unfinished and is not evidence, and provides Cancel and explicit destructive confirm controls."
+      ]
+    },
+    {
+      "id": "wide-archive-restored",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "After resetting only built-in progress and restoring the saved archive through the real confirmation",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-archive-restored.png",
+      "checks": [
+        "Success reports restoring 2 courses, 3 practice answers and 0 retell answers, with restore time.",
+        "The dialog shows the saved pre-restore record section with saved time and an explicit Undo this restore button.",
+        "The action remains inside the archive dialog; no cloud or model call is involved."
+      ]
+    },
+    {
+      "id": "wide-archive-undone",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "After undoing the restore; the one undo slot is cleared",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-archive-undone.png",
+      "checks": [
+        "Success states the restore was undone and courses, answers, misconceptions and schedules are back to pre-restore state.",
+        "The previous-restore undo section and button are gone, so undo cannot be replayed as a stale operation.",
+        "A subsequent real export produced a new file with different digest and no active built-in retell; the user course retained its 3 practice answers."
+      ]
+    },
+    {
+      "id": "narrow-archive",
+      "width": 884,
+      "height": 892,
+      "pixelRatio": 1,
+      "state": "Narrow collapsed-sidebar window showing archive export success and path in v0.5.0",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-archive.png",
+      "checks": [
+        "Archive title, privacy notice, success notice, full path and Copy path action fit a single narrow column with the long path wrapping inside its code block.",
+        "Save and restore cards remain readable side by side at 884px with no horizontal page scroll; a vertical scrollbar shows the dialog body can continue to lower content.",
+        "The fixed footer remains visible and the footer button and body do not overlap the success path in this observed frame."
+      ]
+    },
     {
       "id": "wide-misconceptions-pending",
       "width": 1478,
