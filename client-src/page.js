@@ -1,0 +1,83 @@
+    function StudyBuddyPage(props) {
+      const localeState = useSyncExternalStore(props.subscribeLocale, props.getLocaleSnapshot, props.getLocaleSnapshot)
+      const language = languageOf(localeState)
+      const t = makeT(language)
+      const [snapshot, setSnapshot] = useState(null)
+      const [models, setModels] = useState(null)
+      const [loading, setLoading] = useState(true)
+      const [fatal, setFatal] = useState(null)
+      const [importing, setImporting] = useState(false)
+      const [activeCourseId, setActiveCourseId] = useState(null)
+      const [toast, setToast] = useState('')
+      const toastTimer = useRef(null)
+
+      function notify(text) {
+        setToast(text)
+        if (toastTimer.current) clearTimeout(toastTimer.current)
+        toastTimer.current = setTimeout(() => setToast(''), 2600)
+      }
+      useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current) }, [])
+
+      async function loadAll() {
+        setLoading(true)
+        setFatal(null)
+        try {
+          const data = await studyApi.state()
+          setSnapshot(data)
+        } catch (err) {
+          setFatal(studyError(t, err))
+        } finally { setLoading(false) }
+        try { setModels(await studyApi.models()) } catch { setModels({ providers:[], defaultSelection:null }) }
+      }
+
+      useEffect(() => { void loadAll() }, [])
+
+      function accept(data) {
+        if (!data || !Array.isArray(data.courses)) return
+        setSnapshot(previous => ({ ...(previous ?? {}), ...data }))
+      }
+
+      async function deleteCourse(course, confirmed = false) {
+        if (!confirmed && !window.confirm(t('library.deleteConfirm', { title:course.title }))) return
+        try {
+          const data = await studyApi.deleteCourse({ courseId:course.id, expectedRevision:course.revision })
+          accept(data)
+          if (activeCourseId === course.id) setActiveCourseId(null)
+          notify(t('toast.deleted'))
+        } catch (err) {
+          notify(studyError(t, err))
+          if (err.code === 'conflict') { try { accept(await studyApi.state()) } catch { /* keep old view */ } }
+        }
+      }
+
+      const courses = snapshot?.courses ?? []
+      const activeCourse = activeCourseId ? courses.find(course => course.id === activeCourseId) : null
+      let content
+      if (loading) {
+        content = h('div', { className:'sb-root' }, h('div', { className:'sb-loading' }, h('span', { className:'sb-spinner', 'aria-hidden':'true' }), t('common.loading')))
+      } else if (fatal) {
+        content = h('div', { className:'sb-root' },
+          h('div', { className:'sb-empty' }, h('div', { className:'sb-emptyInner' },
+            h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
+            h('h2', null, t('common.error')),
+            h('p', { role:'alert' }, fatal),
+            h(Btn, { variant:'primary', onClick:loadAll }, t('common.retry')))))
+      } else if (importing) {
+        content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
+      } else if (activeCourse) {
+        content = h('div', { className:'sb-root' },
+          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept, onDelete:course => deleteCourse(course, true) }))
+      } else {
+        content = h('div', { className:'sb-root' },
+          h('header', { className:'sb-topbar' },
+            h('div', { className:'sb-brand' },
+              h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
+              h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
+            h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
+          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course) }))
+      }
+      return h('div', { className:'sb-host' },
+        h('style', null, CSS),
+        content,
+        toast ? h('div', { className:'sb-toast', role:'status', 'aria-live':'polite' }, toast) : null)
+    }

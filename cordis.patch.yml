@@ -1,0 +1,4 @@
+- insert:
+    - id: study-buddy
+      name: '@feverZHONG/dsh-plugin-study-buddy'
+      config: {}

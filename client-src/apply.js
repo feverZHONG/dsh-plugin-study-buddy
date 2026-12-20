@@ -1,0 +1,36 @@
+    function StudyPanelIcon({ size }) {
+      return h(StudyGlyph, { size })
+    }
+
+    function apply(ctx) {
+      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'study-buddy: dictionaries')
+      const t = ctx.locale.bind(NS)
+      ctx.effect(() => () => {
+        try { if (ctx.layout.panelInfo.getSnapshot().activePanelId === PANEL_ID) ctx.layout.selectPanel(null) } catch { /* layout may be disposing */ }
+      }, 'study-buddy: leave panel on dispose')
+      ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+        name:'sidebar.panellist', id:PANEL_ID, order:40, locale:NS,
+        label:() => t('app.name'),
+      }, StudyPanelIcon))
+      ctx.slots.inject('main', () => ctx.slots.register({
+        name:'main', key:PANEL_ID, locale:NS,
+        inject: () => ({
+          getLocaleSnapshot: () => ctx.locale.getSnapshot(),
+          subscribeLocale: listener => ctx.locale.subscribe(listener),
+        }),
+      }, StudyBuddyPage))
+    }
+
+    return {
+      inject: ['slots', 'locale', 'layout'],
+      apply,
+      __test: {
+        languages: { zh, en },
+        languageOf, makeT, interpolate, apiErrorText,
+        classNames, answerForDisplay, chunkTitle,
+        descendantIds: nodeDescendants, nodePath,
+        LIMITS,
+      },
+    }
+  },
+})

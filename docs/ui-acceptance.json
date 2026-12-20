@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "plugin": "@feverZHONG/dsh-plugin-study-buddy",
+  "checkedAt": "2026-12-20T21:55:00+08:00",
+  "dshVersion": "0.3.0-rc.4",
+  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows after installing the local plugin and saving a real model-generated course. Width and height describe the PNG evidence file itself at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations made against the saved images and live interaction, not automated pixel assertions.",
+  "surfaces": [
+    {
+      "id": "wide-workspace",
+      "width": 1478,
+      "height": 913,
+      "pixelRatio": 1,
+      "state": "Saved course, study map tab, populated content, dark theme, Simplified Chinese",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-workspace.png",
+      "checks": [
+        "The plugin pane fills its allocated main area from the app bar to the bottom edge without blank outer gutters or a page-level horizontal scrollbar.",
+        "Knowledge map, study card, and source pane are simultaneously visible; text wraps inside each column and each pane can scroll independently.",
+        "The selected leaf, mastery counts, AI explanation table, source passage [src-1-c0], and toolbar controls are readable and not overlapping at 1478x913."
+      ]
+    },
+    {
+      "id": "wide-practice-feedback",
+      "width": 1478,
+      "height": 913,
+      "pixelRatio": 1,
+      "state": "Point quiz after an incorrect single-choice answer, corrective explanation and citation visible",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-practice-feedback.png",
+      "checks": [
+        "The practice question, chosen option, verdict, correct answer, explanation, and citation remain inside the full-width practice column.",
+        "The feedback panel is expanded below the choices without horizontal clipping at the wide dimension.",
+        "The end-practice control stays reachable at the top right."
+      ]
+    },
+    {
+      "id": "regular-workspace",
+      "width": 1136,
+      "height": 922,
+      "pixelRatio": 1,
+      "state": "Narrower desktop window (1484px full window), two-pane layout with sources moved behind a top-bar control",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/regular-workspace.png",
+      "checks": [
+        "The knowledge map and study card fill the pane without the former third column leaving an empty region.",
+        "The 原文 control is visible in the course bar and no text or table cell is clipped at 1136 CSS pixels of plugin width.",
+        "The card retains a readable line length and internal scrolling rather than forcing page-level horizontal overflow."
+      ]
+    },
+    {
+      "id": "regular-source-drawer",
+      "width": 1136,
+      "height": 922,
+      "pixelRatio": 1,
+      "state": "Sources panel opened at regular width",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/regular-source-drawer.png",
+      "checks": [
+        "The 原文 button opens a full-pane sources view with a visible close control.",
+        "Source heading and body text fit within the overlay at 1136px; the passage content wraps instead of extending beyond the right edge.",
+        "Closing the sources view returns to the persisted two-pane workspace."
+      ]
+    },
+    {
+      "id": "narrow-study",
+      "width": 744,
+      "height": 832,
+      "pixelRatio": 1,
+      "state": "744px-wide desktop window, single-column study card with map and sources behind top-bar controls",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-study.png",
+      "checks": [
+        "Only the study card occupies the body; 地图, 原文, and 问搭子 controls remain visible in the course bar.",
+        "Title, status, summary box, guided explanation, comparison table, and action text wrap inside the 744px window without horizontal scrolling.",
+        "Touch targets and text remain readable; the layout is not a squeezed three-column grid."
+      ]
+    },
+    {
+      "id": "narrow-map-drawer",
+      "width": 744,
+      "height": 832,
+      "pixelRatio": 1,
+      "state": "Knowledge map overlay opened from the narrow top bar",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-map-drawer.png",
+      "checks": [
+        "The map drawer fills the available width and height and has a clear close control.",
+        "Hierarchy, status dots, and long Chinese titles stay readable with wrapping at 744px.",
+        "The drawer is an overlay rather than an additional fixed column, so the underlying study card is not compressed."
+      ]
+    }
+  ]
+}

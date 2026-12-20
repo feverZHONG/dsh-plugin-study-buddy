@@ -1,0 +1,111 @@
+import { ApiError } from './lib/errors.js'
+import { isOwner, parseJsonBody, readBoundedBody, readBoundedBytes, sendJson, sendMethodNotAllowed } from './lib/http.js'
+import { extractSource } from './lib/extract.js'
+import { openStudyStore } from './lib/store.js'
+import { generateCourse, listModels, tutor } from './lib/ai.js'
+import { API_BASE, LIMITS } from './shared/contract.js'
+
+export const name = 'study-buddy'
+export const inject = ['webServer', 'storageDomain']
+
+export async function apply(ctx) {
+  const store = await openStudyStore(ctx)
+  const prefix = API_BASE
+
+  function register(path, method, handler, options = {}) {
+    ctx.effect(() => ctx.webServer.register({
+      kind: 'exact',
+      auth: 'required',
+      path: `${prefix}${path}`,
+      handler: async (req, res, peer) => {
+        if (!isOwner(peer)) {
+          sendJson(res, 403, { code: 'forbidden', message: 'Owner access required.' })
+          return
+        }
+        if (req.method !== method) {
+          sendMethodNotAllowed(res, method)
+          return
+        }
+        const controller = new AbortController()
+        const abort = () => { if (!res.writableEnded) controller.abort() }
+        res.on('close', abort)
+        const streaming = options.ndjson === true
+          && String(req.headers.accept ?? '').toLowerCase().includes('application/x-ndjson')
+        const emit = (event) => {
+          if (!res.writableEnded) res.write(`${JSON.stringify(event)}\n`)
+        }
+        try {
+          let input = null
+          if (method === 'POST') {
+            if (options.raw === true) {
+              input = await readBoundedBytes(req, options.limit ?? LIMITS.maxFileBytes)
+              if (input === null) throw new ApiError(413, 'payload-too-large', 'The uploaded file is too large.')
+            } else {
+              const essence = String(req.headers['content-type'] ?? '').split(';', 1)[0]?.trim().toLowerCase()
+              if (essence !== 'application/json') throw new ApiError(415, 'unsupported-media-type', 'Content-Type must be application/json.')
+              const text = await readBoundedBody(req, options.limit ?? LIMITS.jsonBodyBytes)
+              if (text === null) throw new ApiError(413, 'payload-too-large', 'The request is too large.')
+              input = parseJsonBody(text)
+            }
+          }
+          if (streaming) {
+            res.statusCode = 200
+            res.setHeader('content-type', 'application/x-ndjson; charset=utf-8')
+            res.setHeader('cache-control', 'no-store')
+            res.setHeader('x-accel-buffering', 'no')
+            res.flushHeaders?.()
+            const result = await handler(input, controller.signal, emit, req)
+            if (!controller.signal.aborted) emit({ type: 'result', ...result })
+            res.end()
+          } else {
+            const result = await handler(input, controller.signal, emit, req)
+            if (!controller.signal.aborted) sendJson(res, 200, result)
+          }
+        } catch (error) {
+          if (controller.signal.aborted || res.writableEnded) return
+          if (error instanceof ApiError) {
+            if (streaming) {
+              emit({ type: 'error', code: error.code, message: error.message, status: error.status })
+              res.end()
+            } else sendJson(res, error.status, { code: error.code, message: error.message })
+            return
+          }
+          console.error('study-buddy route failed:', error)
+          if (streaming) {
+            emit({ type: 'error', code: 'internal', message: 'Unexpected server error.' })
+            res.end()
+          } else sendJson(res, 500, { code: 'internal', message: 'Unexpected server error.' })
+        } finally {
+          res.off('close', abort)
+        }
+      },
+    }), `study-buddy: ${method} ${prefix}${path}`)
+  }
+
+  register('/state', 'GET', async () => store.snapshot())
+  register('/models', 'GET', async () => listModels(ctx))
+  register('/extract', 'POST', async (bytes, signal, emit, req) => {
+    const extracted = await extractSource(bytes, req.headers['x-study-filename'] ?? 'notes.txt')
+    return { source: extracted }
+  }, { raw: true, limit: LIMITS.maxFileBytes })
+  register('/generate', 'POST', async (body, signal, emit) => {
+    const draft = await generateCourse(ctx, body, signal, progress => emit({ type: 'progress', ...progress }))
+    return { draft }
+  }, { ndjson: true })
+  register('/courses', 'POST', async body => store.createCourse(body.draft))
+  register('/course/update', 'POST', async body => store.updateCourse(body))
+  register('/course/delete', 'POST', async body => store.deleteCourse(body))
+  register('/question/active', 'POST', async body => store.setQuestionActive(body))
+  register('/session/start', 'POST', async body => store.startSession(body))
+  register('/session/answer', 'POST', async body => store.answer(body))
+  register('/session/self-assess', 'POST', async body => store.selfAssess(body))
+  register('/session/end', 'POST', async body => store.endSession(body))
+  register('/session/result', 'POST', async body => ({ result: store.sessionResult(body) }))
+  register('/review', 'POST', async body => store.review(body))
+  register('/tutor', 'POST', async (body, signal, emit) => {
+    const text = await tutor(ctx, store, body, signal,
+      delta => emit({ type: 'delta', text: delta }),
+      stage => emit({ type: 'progress', stage }))
+    return { text }
+  }, { ndjson: true })
+}

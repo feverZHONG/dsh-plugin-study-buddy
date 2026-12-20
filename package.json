@@ -1,0 +1,63 @@
+{
+  "name": "@feverZHONG/dsh-plugin-study-buddy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH code plugin: a local-first study workbench that turns your own notes into a sourced knowledge map, explanatory cards, quizzes, and spaced review.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "study",
+    "learning",
+    "flashcards",
+    "fsrs"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/build-client.mjs --check"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "shared",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "LICENSE-DOCS"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "mammoth": "^1.11.0",
+    "pdfjs-dist": "^5.4.624",
+    "ts-fsrs": "^5.2.3"
+  }
+}
