@@ -253,14 +253,15 @@
           h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
       const due = points.filter(node => schedules[node.id]?.due && schedules[node.id].due <= nowIso)
       const rest = points.filter(node => !due.some(item => item.id === node.id))
       const active = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
-      const [selectedNodeId, setSelectedNodeId] = useState((due[0] ?? rest[0])?.id ?? null)
+      const initialPoint = points.find(node => node.id === initialNodeId)
+      const [selectedNodeId, setSelectedNodeId] = useState((initialPoint ?? due[0] ?? rest[0])?.id ?? null)
       const [busy, setBusy] = useState(false)
       const [error, setError] = useState(null)
       const [finished, setFinished] = useState(null)
@@ -270,6 +271,10 @@
         .slice().sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))).slice(0, 6)
       const selectedHistory = historyId ? (course.retellSessions ?? []).find(session => session.id === historyId) : null
       const selectedAttempts = selectedHistory ? (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === selectedHistory.id).sort((a, b) => a.index - b.index) : []
+      useEffect(() => {
+        if (active || !initialNodeId) return
+        if (points.some(node => node.id === initialNodeId)) setSelectedNodeId(initialNodeId)
+      }, [initialNodeId, course.id])
 
       async function start(nodeId) {
         setBusy(true)

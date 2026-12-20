@@ -114,4 +114,6 @@
       verifyDelayedRetellGap: body => apiRequest('/retell/verify-delayed', { method: 'POST', body }),
       rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
+      companionChat: (body, signal) => apiRequest('/role/companion', { method: 'POST', body, signal }),
+      mentorChat: (body, signal) => apiRequest('/role/mentor', { method: 'POST', body, signal }),
     }

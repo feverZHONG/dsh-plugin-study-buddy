@@ -10,17 +10,22 @@
       return { left:286, right:334 }
     }
 
-    function Workspace({ course, t, language, onBack, onSnapshot }) {
+    function Workspace({ course, t, language, onBack, onSnapshot, roles, onOpenRoles }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
-      const [tab, setTab] = useState('retell')
+      const activeRound = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
+      const [tab, setTab] = useState(activeRound ? 'retell' : 'story')
       const firstPoint = course.nodes.find(node => course.questions.some(question => question.nodeId === node.id && question.active)) || course.nodes[0]
-      const [selectedNodeId, setSelectedNodeId] = useState(firstPoint?.id ?? null)
+      const [selectedNodeId, setSelectedNodeId] = useState(storyLastNodeId(course) ?? firstPoint?.id ?? null)
       const [selectedChunkId, setSelectedChunkId] = useState(firstPoint?.sourceIds?.[0] ?? course.chunks[0]?.id ?? null)
       const [widths, setWidths] = useState(loadPaneWidths)
       const [sourceOpen, setSourceOpen] = useState(false)
       const [mapOpen, setMapOpen] = useState(false)
       const [practiceRequest, setPracticeRequest] = useState(null)
+      const [companionOpen, setCompanionOpen] = useState(false)
+      const [mentorOpen, setMentorOpen] = useState(false)
+      const [storyBusy, setStoryBusy] = useState(false)
+      const [storyError, setStoryError] = useState(null)
       const nonceRef = useRef(0)
       const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
 
@@ -42,9 +47,16 @@
           setSelectedChunkId(fallback?.sourceIds?.[0] ?? course.chunks[0]?.id ?? null)
         }
       }, [course.id])
+      useEffect(() => {
+        if (tab !== 'story') setCompanionOpen(false)
+      }, [tab])
+      useEffect(() => {
+        if (activeRound) setMentorOpen(false)
+      }, [activeRound?.id])
 
       function selectNode(id) {
         setSelectedNodeId(id)
+        setStoryError(null)
         const node = course.nodes.find(item => item.id === id)
         if (node?.sourceIds?.[0]) setSelectedChunkId(node.sourceIds[0])
         if (mode === 'narrow') setMapOpen(false)
@@ -52,20 +64,48 @@
 
       function cite(chunkId) {
         setSelectedChunkId(chunkId)
-        if (mode !== 'wide') setSourceOpen(true)
+        if (tab === 'story' || mode !== 'wide') setSourceOpen(true)
         else setTab('learn')
+      }
+
+      function goTab(next) {
+        setTab(next)
+        setMapOpen(false)
+        setSourceOpen(false)
+        setStoryError(null)
+        if (next !== 'story') setCompanionOpen(false)
+      }
+
+      function openStoryNode(nodeId) {
+        selectNode(nodeId)
+        goTab('story')
+      }
+
+      async function startStoryRetell(nodeId) {
+        setStoryBusy(true)
+        setStoryError(null)
+        try {
+          const data = await studyApi.startRetell({ courseId:course.id, nodeId })
+          onSnapshot(data)
+          setSelectedNodeId(nodeId)
+          setCompanionOpen(false)
+          setSourceOpen(false)
+          setTab('retell')
+        } catch (err) {
+          setStoryError(studyError(t, err))
+        } finally { setStoryBusy(false) }
       }
 
       function startQuiz(modeName, nodeId) {
         setSelectedNodeId(nodeId)
         setPracticeRequest({ mode:modeName, nodeId, nonce:++nonceRef.current })
-        setTab('practice')
+        goTab('practice')
         setMapOpen(false)
       }
 
       function openNode(nodeId) {
         selectNode(nodeId)
-        setTab('learn')
+        goTab('learn')
         setSourceOpen(false)
         setMapOpen(false)
       }
@@ -112,11 +152,13 @@
       const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz })
       const sourcePane = h(SourcePane, { course, selectedChunkId, onCite:cite, t })
       const tabDefs = [
-        ['retell', t('tabs.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
-        ['misconceptions', t('tabs.misconceptions'), course.stats.misconceptionsPending > 0 ? course.stats.misconceptionsPending : null],
-        ['learn', t('tabs.learn'), null],
-        ['practice', t('tabs.practice'), null],
-        ['review', t('tabs.review'), course.stats.due],
+        ['story', t('story.nav.story'), null],
+        ['retell', t('story.nav.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
+        ['misconceptions', t('story.nav.notes'), course.stats.misconceptionsPending > 0 ? course.stats.misconceptionsPending : null],
+        ['journey', t('story.nav.journey'), null],
+        ['learn', t('story.nav.map'), null],
+        ['practice', t('story.nav.practice'), null],
+        ['review', t('story.nav.review'), course.stats.due],
       ]
       return h('div', { ref:rootRef, className:'sb-workspace' },
         h('div', { className:'sb-courseBar' },
@@ -124,30 +166,38 @@
             h(Btn, { variant:'ghost', iconOnly:true, onClick:onBack, 'aria-label':t('common.back') }, h(ArrowIcon, { direction:'left' })),
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
-            mode === 'narrow' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
-            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
+            roleButtonLabel(roles, t) ? h(Btn, { small:true, onClick:onOpenRoles }, roleButtonLabel(roles, t)) : null,
+            !activeRound ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
+            tab === 'learn' && mode === 'narrow' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
+            tab === 'learn' && mode !== 'wide' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
-          h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active'), onClick:() => setTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
+          h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active', ['learn', 'practice', 'review'].includes(id) && 'sb-storyToolTab'), onClick:() => goTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
         h('div', { className:'sb-workspaceBody' },
+          h('div', { style:{ display:tab === 'story' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
+            h(StoryReading, { course, nodeId:selectedNodeId, t, language, companion:roles?.companion ?? null, busy:storyBusy, error:storyError, onSelectNode:selectNode, onStartRetell:startStoryRetell, onCite:cite, onOpenCompanion:() => { setCompanionOpen(true); setMentorOpen(false) } })),
+          h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
+            h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => setTab('retell') })),
+            h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h('div', { className:'sb-paneGrid', style:{ gridTemplateColumns:gridColumns } },
               mode !== 'narrow' ? h(React.Fragment, null, h('div', { className:'sb-pane sb-mapPane', style:{ padding:'14px 12px' } }, mapPane), h(Separator, { side:'left' })) : null,
               h('div', { className:'sb-pane sb-centerPane' }, cardPane),
               mode === 'wide' ? h(React.Fragment, null, h(Separator, { side:'right' }), h('div', { className:'sb-pane sb-sourcePane' }, sourcePane)) : null)),
           h('div', { style:{ display:tab === 'practice' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => setTab('learn'), onOpenNode:openNode })),
+            h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => goTab('learn'), onOpenNode:openNode })),
           h('div', { style:{ display:tab === 'review' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode }))),
-        mode !== 'wide' && sourceOpen ? h('div', { className:'sb-overlay' },
+        (mode !== 'wide' || tab === 'story') && sourceOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.sources')), h('button', { type:'button', className:'sb-closeX', onClick:() => setSourceOpen(false), 'aria-label':t('common.close') }, '×')),
             h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'15px 17px' } }, h(SourcePane, { course, selectedChunkId, onCite:cite, t, onClose:null })))) : null,
         mode === 'narrow' && mapOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
-            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null)
+            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
+        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, t, onClose:() => setCompanionOpen(false) }) : null,
+        mentorOpen && !activeRound ? h(MentorDock, { course, persona:roles?.mentor ?? null, t, language, onClose:() => setMentorOpen(false) }) : null)
     }

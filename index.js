@@ -3,6 +3,7 @@ import { isOwner, parseJsonBody, readBoundedBody, readBoundedBytes, sendJson, se
 import { extractSource } from './lib/extract.js'
 import { openStudyStore } from './lib/store.js'
 import { examineRetell, generateCourse, listModels } from './lib/ai.js'
+import { companionReply, mentorReply } from './lib/roles.js'
 import { API_BASE, ARCHIVE_MAX_BYTES, LIMITS } from './shared/contract.js'
 
 export const name = 'study-buddy'
@@ -115,6 +116,8 @@ export async function apply(ctx) {
   register('/retell/verify-delayed', 'POST', async body => store.verifyDelayedRetellGap(body))
   register('/retell/rate', 'POST', async body => store.rateRetell(body))
   register('/retell/abandon', 'POST', async body => store.abandonRetell(body))
+  register('/role/companion', 'POST', async (body, signal) => companionReply(ctx, store.snapshot(), body, signal))
+  register('/role/mentor', 'POST', async (body, signal) => mentorReply(ctx, store.snapshot(), body, signal))
   register('/retell/evaluate', 'POST', async (body, signal) => {
     try {
       const assessed = await examineRetell(ctx, store, body, signal)

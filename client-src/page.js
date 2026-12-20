@@ -11,8 +11,25 @@
       const [activeCourseId, setActiveCourseId] = useState(null)
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
+      const [rolesOpen, setRolesOpen] = useState(false)
+      const [roleBindings, setRoleBindings] = useState(loadRoleBindings)
+      const [personaDirectory, setPersonaDirectory] = useState({ status:'loading', reason:'', personas:[] })
       const toastTimer = useRef(null)
       const syncedLanguageRef = useRef(null)
+
+      async function refreshPersonas() {
+        setPersonaDirectory(current => ({ ...current, status:current.personas.length > 0 ? 'ready' : 'loading' }))
+        const result = await loadPersonaDirectory()
+        setPersonaDirectory(result.available
+          ? { status:'ready', reason:'', personas:result.personas }
+          : { status:'error', reason:result.reason, personas:[] })
+      }
+
+      function setRoleBinding(slot, value) {
+        const next = { ...roleBindings, [slot]:value }
+        setRoleBindings(next)
+        saveRoleBindings(next)
+      }
 
       function notify(text) {
         setToast(text)
@@ -46,6 +63,7 @@
       }
 
       useEffect(() => { void loadAll() }, [])
+      useEffect(() => { void refreshPersonas() }, [])
       useEffect(() => {
         if (loading || syncedLanguageRef.current === null || syncedLanguageRef.current === language) return
         let alive = true
@@ -92,6 +110,14 @@
 
       const courses = snapshot?.courses ?? []
       const activeCourse = activeCourseId ? courses.find(course => course.id === activeCourseId) : null
+      const roles = {
+        bindings:roleBindings,
+        directory:personaDirectory,
+        companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
+        mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
+        setBinding:setRoleBinding,
+        refresh:refreshPersonas,
+      }
       let content
       if (loading) {
         content = h('div', { className:'sb-root' }, h('div', { className:'sb-loading' }, h('span', { className:'sb-spinner', 'aria-hidden':'true' }), t('common.loading')))
@@ -106,7 +132,7 @@
         content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
-          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
+          h(Workspace, { course:activeCourse, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
       } else {
         content = h('div', { className:'sb-root' },
           h('header', { className:'sb-topbar' },
@@ -114,11 +140,12 @@
               h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
               h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
             h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
-          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
+          h(StoryLibraryView, { courses, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
       }
       return h('div', { className:'sb-host' },
-        h('style', null, CSS),
+        h('style', null, CSS + '\n' + STORY_CSS),
         content,
         archiveOpen ? h(ArchivePanel, { t, language, onClose:() => setArchiveOpen(false), onSnapshot:accept, onNotify:notify }) : null,
+        rolesOpen ? h(RoleSettingsPanel, { roles, t, onClose:() => setRolesOpen(false) }) : null,
         toast ? h('div', { className:'sb-toast', role:'status', 'aria-live':'polite' }, toast) : null)
     }

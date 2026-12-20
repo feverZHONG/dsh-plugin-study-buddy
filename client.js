@@ -119,6 +119,536 @@ function round1(value) {
     const zh = DICTIONARY.zh
     const en = DICTIONARY.en
 
+    Object.assign(DICTIONARY.zh, {
+      'role.open':'角色',
+      'role.clear':'清空对话',
+      'role.clearConfirm':'清空这段本机对话记录？这不影响课程、回答、误解或证据。',
+      'error.role-review-not-ready':'导师复盘只在本轮结束并自评后开放；轮次进行中请先完成或放弃这一轮。',
+      'error.role-review-empty':'这一轮还没有可复盘的考官参考。',
+      'error.role-message-too-long':'消息太长，请缩短后再发送。',
+      'error.role-message-required':'先写一句想说的话。',
+      'role.title':'角色与两套对话',
+      'role.kicker':'可选 · 默认中性',
+      'role.lead':'同行者陪你读，导师在轮次结束后帮你复盘。两种角色可以分别选择，也可以复用同一个人设。',
+      'role.boundary':'角色能自定义外观、称呼与有限语气；评价规则、引用要求、证据与确认不能由角色改写。两套对话各自独立，不读对方的记录。',
+      'role.loading':'正在读取角色人设…',
+      'role.unavailableTitle':'没有读到角色人设插件',
+      'role.unavailable':'角色人设是可选联动。未安装、未启用或暂时读不到时，学习搭子仍完整可用；同行者保持关闭，导师保持中性。',
+      'role.empty':'角色人设里还没有角色。可以先去“角色人设”新建，再回来分配。',
+      'role.optional':'角色来自 persona-workbench（可选）',
+      'role.savedLocally':'角色分配只保存在此浏览器，不写入课程或学习档案',
+      'role.refresh':'重新读取',
+      'role.companionTitle':'谁陪我读',
+      'role.companionDesc':'仅在阅读与章间出现；聊感受与联想，不总结、不答题、不判对错。合卷时退场。',
+      'role.companionPick':'同行者',
+      'role.companionOff':'不启用同行者（默认）',
+      'role.companionChosen':'同行者：{name}。只读当前显示章节与这段对话。',
+      'role.companionNone':'同行者关闭；书页阅读不受影响。',
+      'role.companionBadge':'同行者',
+      'role.companionNeutral':'同行者',
+      'role.mentorTitle':'谁帮我复盘',
+      'role.mentorDesc':'固定考官先给出参考；本轮结束并自评后，导师才能解释参考与原文。不改判，不确认。',
+      'role.mentorPick':'导师',
+      'role.mentorNeutral':'中性导师（默认）',
+      'role.mentorChosen':'导师：{name}。只呈现姓名与有限口吻，不读取角色背景或关系设定。',
+      'role.mentorDefault':'中性导师；仍可进行轮后复盘。',
+      'role.mentorBadge':'导师',
+      'role.you':'你',
+      'role.send':'发送',
+      'role.localDraft':'对话只保存在此浏览器；未写入证据或档案。',
+      'companion.title':'同行者 · {name}',
+      'companion.scope':'只在这段阅读陪你：不读取考官反馈、误解或排期；不总结、不答题、不给提示。合卷时这里会收起。',
+      'companion.intro':'{name} 在这里陪你读。想说说这一段让你想到什么，或者先停一会儿吗？',
+      'companion.introHint':'可以聊感受、画面与联想；问题和“帮我讲”留给合卷后的复盘。',
+      'companion.thinking':'同行者正在听…',
+      'companion.thinkingShort':'正在听…',
+      'companion.placeholder':'说说这一段让你想到什么…',
+      'mentor.title':'导师复盘',
+      'mentor.scope':'只在本轮结束并自评后开放。只看冻结的回答、考官参考与必要原文；不改判、不确认、不改排期。',
+      'mentor.empty':'还没有结束的轮次可以复盘。',
+      'mentor.emptyHint':'先完成一轮合卷，读反馈并完成自评；结束后的轮次才会出现在这里。轮次进行中不能与导师自由聊天。',
+      'mentor.pickRound':'要复盘哪一轮',
+      'mentor.mode':'本轮类型：{mode}。对话不会改变这轮的任何结论。',
+      'mentor.mode.cold':'冷复验',
+      'mentor.mode.targeted':'带提示定向练习',
+      'mentor.mode.variant':'延迟变式复验',
+      'mentor.intro':'你可以问这条旁批为什么成立、原文哪一句支持它，或者该回去重读哪一段。',
+      'mentor.introHint':'导师只解释这一轮已经冻结的参考；最终接受、确认与撤销仍由你决定。',
+      'mentor.thinking':'导师正在看这一轮…',
+      'mentor.thinkingShort':'正在看…',
+      'mentor.placeholder':'问问这条旁批或原文…',
+      'mentor.localDraft':'复盘记录只保存在此浏览器；不写入证据或档案。',
+    })
+
+    Object.assign(DICTIONARY.en, {
+      'role.open':'Roles',
+      'role.clear':'Clear thread',
+      'role.clearConfirm':'Clear this local conversation? Courses, answers, misconceptions, and evidence are unchanged.',
+      'error.role-review-not-ready':'Mentor review opens only after the round ends and is rated. Finish or abandon the active round first.',
+      'error.role-review-empty':'This round has no assessed examiner reference to review yet.',
+      'error.role-message-too-long':'That message is too long. Shorten it and try again.',
+      'error.role-message-required':'Write a message first.',
+      'role.title':'Roles and two separate dialogues',
+      'role.kicker':'Optional · neutral by default',
+      'role.lead':'A companion reads with you; a mentor helps you review after a round has ended. Choose two roles independently, or reuse one persona for both.',
+      'role.boundary':'Roles may customize appearance, forms of address, and a limited tone. They cannot change evaluation rules, citation requirements, evidence, or confirmation. Each dialogue is isolated from the other.',
+      'role.loading':'Reading persona-workbench…',
+      'role.unavailableTitle':'Role plugin not available',
+      'role.unavailable':'The persona plugin is an optional bridge. Without it, Study Buddy still works fully: the companion stays off and the mentor stays neutral.',
+      'role.empty':'There are no personas yet. Create one in Persona Workbench, then come back to assign it.',
+      'role.optional':'Roles come from persona-workbench (optional)',
+      'role.savedLocally':'Role assignments stay in this browser only; they are not saved to courses or the study archive',
+      'role.refresh':'Read again',
+      'role.companionTitle':'Who reads with me',
+      'role.companionDesc':'Appears only while reading and between chapters. Chats about feelings and associations; never summarizes, answers questions, or judges. Steps away for a retell.',
+      'role.companionPick':'Companion',
+      'role.companionOff':'No companion (default)',
+      'role.companionChosen':'Companion: {name}. Reads only the visible chapter and this conversation.',
+      'role.companionNone':'Companion off; reading is unchanged.',
+      'role.companionBadge':'Companion',
+      'role.companionNeutral':'Companion',
+      'role.mentorTitle':'Who helps me review',
+      'role.mentorDesc':'The fixed examiner first gives a reference. Only after the round ends and is rated may the mentor explain that reference and the original text. No re-grading or confirming.',
+      'role.mentorPick':'Mentor',
+      'role.mentorNeutral':'Neutral mentor (default)',
+      'role.mentorChosen':'Mentor: {name}. Uses only name and a limited presentation tone; does not receive persona background or relationships.',
+      'role.mentorDefault':'Neutral mentor; post-round review is still available.',
+      'role.mentorBadge':'Mentor',
+      'role.you':'You',
+      'role.send':'Send',
+      'role.localDraft':'This conversation stays in this browser and never enters evidence or the archive.',
+      'companion.title':'Companion · {name}',
+      'companion.scope':'Here only while reading: does not read examiner feedback, misconceptions, or scheduling; never summarizes, answers, or hints. This panel closes for a retell.',
+      'companion.intro':'{name} is here while you read. Want to share what this part reminds you of, or take a pause?',
+      'companion.introHint':'You can talk about feelings, images, and associations. Questions and “help me explain” wait for review after the round.',
+      'companion.thinking':'Companion is listening…',
+      'companion.thinkingShort':'Listening…',
+      'companion.placeholder':'What does this part make you think of?',
+      'mentor.title':'Mentor review',
+      'mentor.scope':'Opens only after the round ends and is rated. Uses only frozen answers, the examiner reference, and cited original passages. No re-grading, confirming, or scheduling changes.',
+      'mentor.empty':'No finished round is ready to review yet.',
+      'mentor.emptyHint':'Finish a retell, read the feedback, and complete your self-rating. Finished rounds will appear here. You cannot chat freely with the mentor while a round is in progress.',
+      'mentor.pickRound':'Which round',
+      'mentor.mode':'Round type: {mode}. This conversation does not change any conclusion from the round.',
+      'mentor.mode.cold':'cold retell',
+      'mentor.mode.targeted':'hinted targeted practice',
+      'mentor.mode.variant':'delayed variant retest',
+      'mentor.intro':'Ask why a note appears in the reference, which sentence supports it, or what to reread.',
+      'mentor.introHint':'The mentor only explains the frozen reference for this round; accepting, confirming, and undoing remain your decisions.',
+      'mentor.thinking':'Mentor is reading the round…',
+      'mentor.thinkingShort':'Reading…',
+      'mentor.placeholder':'Ask about a note or a passage…',
+      'mentor.localDraft':'Review history stays in this browser only; it never enters evidence or the archive.',
+    })
+
+    Object.assign(DICTIONARY.zh, {
+      'story.currentBook':'正在读的这一本',
+      'story.book':'一本书',
+      'story.personalBook':'我的书',
+      'story.chapterCount':'{n} 个章节',
+      'story.roundOpen':'合卷进行中',
+      'story.practiced':'已合卷 {n} 个点',
+      'story.due':'{n} 个点待回讲',
+      'story.pending':'{n} 条旁批待处理',
+      'story.withCompanion':'{name} 同行',
+      'story.continueRound':'继续合卷',
+      'story.openBook':'翻开这本书',
+      'story.emptyTitle':'书架空着，先放一本书进来',
+      'story.emptyBody':'可以导入笔记、文档或一段短篇故事；也可以先看看内置课程。读到一个停点，再合上书讲一遍。',
+      'story.shelfKicker':'书架 · 读到这里',
+      'story.shelfTitle':'先读一页，再讲给一个人听。',
+      'story.shelfLead':'书页给你一个停点，合卷给你一段自己的话。进度是书签，不是分数。',
+      'story.shelfFoot':'不累计连续打卡，不欠进度。读到哪里，就从哪里继续。',
+      'story.otherBooks':'书架上的其他书',
+      'story.readingKicker':'阅读舞台 · 按原章节呈现',
+      'story.hideNotes':'收起小黑板',
+      'story.showNotes':'展开小黑板',
+      'story.companionOpen':'和 {name} 聊聊',
+      'story.chapters':'章节',
+      'story.pageNo':'第 {n} 页 / 共 {total} 页',
+      'story.paperNote':'读到自然停点再合卷',
+      'story.noExplanation':'这部分只有概述。可以读读原文，再决定要不要合卷讲一遍。',
+      'story.think':'停一停，想一想',
+      'story.closeBookHint':'读到停点再合卷，不用每段都测验。',
+      'story.closeBook':'读到停点 · 合上书写复述',
+      'story.starting':'正在合上这一页…',
+      'story.notesTitle':'小黑板',
+      'story.notesHint':'只是读的时候扶你一把；合卷后不会出现。',
+      'story.notesPrivacy':'这些是你已打开的内容与原文引用，不调用模型生成。',
+      'story.journeyKicker':'旅途手账 · 不是分数榜',
+      'story.journeyTitle':'你走过的一小程',
+      'story.journeyLead':'阅读位置、证据和支线练习各走各的路；它们不会互相盖章。',
+      'story.journeyPracticed':'练过 {n} 个点',
+      'story.journeyCompleted':'完成 {n} 轮',
+      'story.chapterTrail':'章节停点',
+      'story.status.due':'待回访',
+      'story.status.retold':'合卷过 · 仍待核对',
+      'story.status.new':'还没合卷',
+      'story.todayTitle':'今天的小步，想怎么走？',
+      'story.todayHint':'这是可改的小选择；不完成也没有红字，明天仍可从这里继续。',
+      'story.step.read':'读一节',
+      'story.step.retell':'合卷讲一次',
+      'story.step.notes':'只看看旁注',
+      'story.goPractice':'打开支线小测',
+      'story.goReview':'打开回忆卡',
+      'story.goMisconceptions':'打开旁批册',
+      'story.evidenceKicker':'另一条轨',
+      'story.evidenceTitle':'证据不由读书量决定',
+      'story.evidencePending':'{n} 条旁批待处理',
+      'story.evidenceNote':'只有之后不显示资料的合卷，加上你亲自确认，才可能进入已确认；读书、徽章、支线都不加分。',
+      'story.sideTitle':'支线小剧场',
+      'story.sideHint':'愿意多练一点时才来，随时可以离开。',
+      'story.sideBadge':'支线练习 · 不计入证据',
+      'story.questPractice':'小测',
+      'story.questPracticeHint':'即时本地判分，边练边看解析。',
+      'story.questReview':'回忆卡',
+      'story.questReviewHint':'按真实回忆自评，FSRS 只排练习。',
+      'story.questRepair':'定向修补',
+      'story.questRepairHint':'带提示再练；独立复验要另外合卷。',
+      'story.nav.story':'书页',
+      'story.nav.retell':'合卷',
+      'story.nav.notes':'旁批',
+      'story.nav.journey':'旅程',
+      'story.nav.map':'知识地图',
+      'story.nav.practice':'练习',
+      'story.nav.review':'复习',
+      'story.mentorOpen':'导师复盘',
+      'story.noRetellPoint':'这里只有章节概述或总览；请选一个具体知识点再合卷。',
+    })
+
+    Object.assign(DICTIONARY.en, {
+      'story.currentBook':'The book you are reading',
+      'story.book':'A book',
+      'story.personalBook':'My book',
+      'story.chapterCount':'{n} chapters',
+      'story.roundOpen':'Retell in progress',
+      'story.practiced':'{n} points retold',
+      'story.due':'{n} points to revisit',
+      'story.pending':'{n} notes to review',
+      'story.withCompanion':'With {name}',
+      'story.continueRound':'Continue retell',
+      'story.openBook':'Open this book',
+      'story.emptyTitle':'The shelf is empty. Add one book first',
+      'story.emptyBody':'Import notes, a document, or a short story; or try the bundled course. When you reach a resting point, close the book and tell it in your own words.',
+      'story.shelfKicker':'Shelf · read up to here',
+      'story.shelfTitle':'Read one page, then tell someone.',
+      'story.shelfLead':'The page gives you a stopping point; closing the book gives you your own words. Progress is a bookmark, not a score.',
+      'story.shelfFoot':'No streak debt. Start again from wherever you stopped.',
+      'story.otherBooks':'Other books on the shelf',
+      'story.readingKicker':'Reading stage · chapters kept as they are',
+      'story.hideNotes':'Hide margin board',
+      'story.showNotes':'Show margin board',
+      'story.companionOpen':'Talk with {name}',
+      'story.chapters':'Chapters',
+      'story.pageNo':'Page {n} of {total}',
+      'story.paperNote':'Pause at a natural resting point',
+      'story.noExplanation':'This part has only an overview. Read the source, then decide whether to retell it.',
+      'story.think':'Pause and think',
+      'story.closeBookHint':'Close the book at a resting point; no quiz after every paragraph.',
+      'story.closeBook':'Reached a stop · close the book and retell',
+      'story.starting':'Closing the page…',
+      'story.notesTitle':'Margin board',
+      'story.notesHint':'A small support while reading; it disappears for the retell.',
+      'story.notesPrivacy':'Only content you opened and cited passages; no generated text.',
+      'story.journeyKicker':'Travel journal · not a leaderboard',
+      'story.journeyTitle':'A small journey you have walked',
+      'story.journeyLead':'Reading position, evidence, and side practice travel separately. They do not stamp each other.',
+      'story.journeyPracticed':'{n} points practised',
+      'story.journeyCompleted':'{n} rounds finished',
+      'story.chapterTrail':'Chapter stops',
+      'story.status.due':'Time to revisit',
+      'story.status.retold':'Retold · still awaiting your check',
+      'story.status.new':'Not retold yet',
+      'story.todayTitle':'How would you like to take today’s small step?',
+      'story.todayHint':'A small, changeable choice. Skipping it carries no red mark; you can continue tomorrow.',
+      'story.step.read':'Read one part',
+      'story.step.retell':'Close the book and retell once',
+      'story.step.notes':'Just browse the notes',
+      'story.goPractice':'Open side quiz',
+      'story.goReview':'Open recall cards',
+      'story.goMisconceptions':'Open notes book',
+      'story.evidenceKicker':'The other track',
+      'story.evidenceTitle':'Evidence is not decided by pages read',
+      'story.evidencePending':'{n} notes awaiting review',
+      'story.evidenceNote':'Only a later closed-book retell, plus your own confirmation, can lead to confirmed evidence. Reading, badges, and side practice add nothing.',
+      'story.sideTitle':'Side theatre',
+      'story.sideHint':'Come only if you feel like extra practice; you may leave at any time.',
+      'story.sideBadge':'Side practice · not evidence',
+      'story.questPractice':'Quiz',
+      'story.questPracticeHint':'Immediate local feedback with explanations.',
+      'story.questReview':'Recall cards',
+      'story.questReviewHint':'Rate your actual recall; FSRS only schedules practice.',
+      'story.questRepair':'Targeted repair',
+      'story.questRepairHint':'Practice with hints; independent retell is separate.',
+      'story.nav.story':'Pages',
+      'story.nav.retell':'Retell',
+      'story.nav.notes':'Notes',
+      'story.nav.journey':'Journey',
+      'story.nav.map':'Knowledge map',
+      'story.nav.practice':'Practice',
+      'story.nav.review':'Review',
+      'story.mentorOpen':'Mentor review',
+      'story.noRetellPoint':'This is a chapter overview or grouping. Choose a concrete point to retell.',
+    })
+
+    const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v1'
+    const ROLE_THREAD_LIMIT = 36
+    const ROLE_MESSAGE_LIMIT = 2400
+
+    function cleanRoleText(value, max = 320) {
+      return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ').trim().slice(0, max)
+    }
+
+    function loadRoleBindings() {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(ROLE_BINDINGS_KEY) || 'null')
+        return {
+          companionId: typeof raw?.companionId === 'string' ? raw.companionId : null,
+          mentorId: typeof raw?.mentorId === 'string' ? raw.mentorId : null,
+        }
+      } catch {
+        return { companionId:null, mentorId:null }
+      }
+    }
+
+    function saveRoleBindings(bindings) {
+      try { window.localStorage.setItem(ROLE_BINDINGS_KEY, JSON.stringify(bindings)) } catch { /* optional local preference */ }
+    }
+
+    async function loadPersonaDirectory() {
+      try {
+        const response = await fetch('persona-workbench/state', { credentials:'same-origin', cache:'no-store', headers:{ accept:'application/json' } })
+        if (!response.ok) return { available:false, reason:response.status === 404 ? 'not-installed' : 'http', personas:[] }
+        const payload = await response.json()
+        const personas = Array.isArray(payload?.personas) ? payload.personas.filter(item => item && typeof item.id === 'string').map(persona => ({
+          id:persona.id,
+          name:cleanRoleText(persona.name, 120) || '—',
+          origin:cleanRoleText(persona.origin, 160),
+          avatar:typeof persona.avatar === 'string' && /^data:image\/(?:png|jpeg|webp|gif);/i.test(persona.avatar) ? persona.avatar : '',
+          userAddress:cleanRoleText(persona.userAddress, 80),
+          selfAddress:cleanRoleText(persona.selfAddress, 80),
+          identity:cleanRoleText(persona.identity, 320),
+          relationship:cleanRoleText(persona.relationship, 320),
+          personalitySurface:cleanRoleText(persona.personalitySurface, 320),
+          speechStyle:cleanRoleText(persona.speechStyle, 600),
+          catchphrases:cleanRoleText(persona.catchphrases, 320),
+        })) : []
+        return { available:true, reason:'', personas }
+      } catch {
+        return { available:false, reason:'network', personas:[] }
+      }
+    }
+
+    function projectRolePersona(persona, kind) {
+      if (!persona) return null
+      const fields = kind === 'mentor'
+        ? ['name', 'userAddress', 'selfAddress', 'speechStyle']
+        : ['name', 'userAddress', 'selfAddress', 'identity', 'relationship', 'personalitySurface', 'speechStyle', 'catchphrases']
+      const result = {}
+      for (const field of fields) {
+        const value = cleanRoleText(persona[field], field === 'speechStyle' ? 600 : 320)
+        if (value) result[field] = value
+      }
+      return Object.keys(result).length > 0 ? result : null
+    }
+
+    function findRolePersona(personas, id) {
+      if (!id || !Array.isArray(personas)) return null
+      return personas.find(persona => persona.id === id) ?? null
+    }
+
+    function roleThreadKey(courseId, role, sessionId = '') {
+      return role === 'companion'
+        ? `dsh.study-buddy.companion.v1.${courseId}`
+        : `dsh.study-buddy.mentor.v1.${courseId}.${sessionId}`
+    }
+
+    function loadRoleThread(key) {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(key) || '[]')
+        if (!Array.isArray(raw)) return []
+        return raw.filter(item => item && (item.role === 'user' || item.role === 'assistant') && typeof item.text === 'string')
+          .slice(-ROLE_THREAD_LIMIT)
+      } catch { return [] }
+    }
+
+    function saveRoleThread(key, messages) {
+      try {
+        const trimmed = messages.slice(-ROLE_THREAD_LIMIT)
+        if (trimmed.length === 0) window.localStorage.removeItem(key)
+        else window.localStorage.setItem(key, JSON.stringify(trimmed))
+      } catch { /* conversation history is optional */ }
+    }
+
+    function PersonaAvatar({ persona, name, size = 32 }) {
+      if (persona?.avatar) return h('img', { className:'sb-roleAvatar', src:persona.avatar, alt:'', width:size, height:size, style:{ width:size, height:size } })
+      const label = (name || persona?.name || '·').trim().slice(0, 1) || '·'
+      return h('span', { className:'sb-roleAvatar sb-roleAvatarFallback', style:{ width:size, height:size, fontSize:Math.max(12, Math.round(size * .42)) }, 'aria-hidden':'true' }, label)
+    }
+
+    function RoleSettingsPanel({ roles, t, onClose }) {
+      const { bindings, directory, setBinding, refresh } = roles
+      const loading = directory.status === 'loading'
+      const unavailable = directory.status === 'error'
+      const available = directory.status === 'ready'
+      const optionLabel = persona => persona.origin ? `${persona.name} · ${persona.origin}` : persona.name
+      const companion = findRolePersona(directory.personas, bindings.companionId)
+      const mentor = findRolePersona(directory.personas, bindings.mentorId)
+      return h('div', { className:'sb-roleOverlay', role:'dialog', 'aria-modal':'true', 'aria-label':t('role.title') },
+        h('div', { className:'sb-roleModal' },
+          h('header', { className:'sb-roleHead' },
+            h('div', null, h('div', { className:'sb-kicker' }, t('role.kicker')), h('h2', null, t('role.title')), h('p', { className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, t('role.lead'))),
+            h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×')),
+          h('div', { className:'sb-roleBody' },
+            h('div', { className:'sb-roleBoundary' }, t('role.boundary')),
+            loading ? h(Spinner, { label:t('role.loading') }) : null,
+            unavailable ? h('div', { className:'sb-roleNotice' },
+              h('strong', null, t('role.unavailableTitle')),
+              h('p', null, t('role.unavailable')),
+              h('div', { className:'sb-row' }, h(Btn, { small:true, onClick:() => void refresh() }, t('common.retry')))) : null,
+            available ? h(React.Fragment, null,
+              !directory.personas.length ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.empty'))) : null,
+              h('div', { className:'sb-roleGrid' },
+                h('section', { className:'sb-roleSlot' },
+                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:companion, name:t('role.companionNeutral'), size:40 }), h('div', null, h('h3', null, t('role.companionTitle')), h('p', { className:'sb-small sb-muted' }, t('role.companionDesc')))),
+                  h('label', { className:'sb-field' }, h('span', null, t('role.companionPick')),
+                    h('select', { className:'sb-select', value:bindings.companionId ?? '', onChange:event => setBinding('companionId', event.target.value || null) },
+                      h('option', { value:'' }, t('role.companionOff')),
+                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
+                  companion ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionChosen', { name:companion.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionNone'))),
+                h('section', { className:'sb-roleSlot' },
+                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:mentor, name:t('role.mentorNeutral'), size:40 }), h('div', null, h('h3', null, t('role.mentorTitle')), h('p', { className:'sb-small sb-muted' }, t('role.mentorDesc')))),
+                  h('label', { className:'sb-field' }, h('span', null, t('role.mentorPick')),
+                    h('select', { className:'sb-select', value:bindings.mentorId ?? '', onChange:event => setBinding('mentorId', event.target.value || null) },
+                      h('option', { value:'' }, t('role.mentorNeutral')),
+                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
+                  mentor ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorChosen', { name:mentor.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorDefault')))))
+            : null),
+          h('footer', { className:'sb-roleFoot' },
+            h('span', { className:'sb-small sb-muted' }, available ? t('role.savedLocally') : t('role.optional')),
+            h('div', { className:'sb-row' }, h(Btn, { small:true, onClick:() => void refresh() }, t('role.refresh')), h(Btn, { variant:'primary', onClick:onClose }, t('common.close'))))))
+    }
+
+    function RoleIdentity({ persona, fallbackName, roleLabel, size = 28 }) {
+      return h('div', { className:'sb-roleIdentity' },
+        h(PersonaAvatar, { persona, name:fallbackName, size }),
+        h('div', { style:{ minWidth:0 } }, h('span', { className:'sb-small sb-muted' }, roleLabel), h('strong', null, persona?.name || fallbackName)))
+    }
+
+    function CompanionDock({ course, nodeId, persona, t, onClose }) {
+      const key = roleThreadKey(course.id, 'companion')
+      const [messages, setMessages] = useState(() => loadRoleThread(key))
+      const [draft, setDraft] = useState('')
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState(null)
+      const endRef = useRef(null)
+      useEffect(() => { setMessages(loadRoleThread(key)); setDraft(''); setError(null) }, [key])
+      useEffect(() => { endRef.current?.scrollIntoView({ block:'nearest' }) }, [messages.length, busy])
+      async function send() {
+        const text = draft.trim()
+        if (!text || busy) return
+        const next = [...messages, { role:'user', text }]
+        setMessages(next)
+        setDraft('')
+        setBusy(true)
+        setError(null)
+        try {
+          const data = await studyApi.companionChat({ courseId:course.id, nodeId, messages:next, persona:projectRolePersona(persona, 'companion') })
+          const all = [...next, { role:'assistant', text:data.reply }]
+          setMessages(all)
+          saveRoleThread(key, all)
+        } catch (err) {
+          setError(studyError(t, err))
+          setMessages(messages)
+          setDraft(text)
+        } finally { setBusy(false) }
+      }
+      return h('aside', { className:'sb-roleDock sb-companionDock', 'aria-label':t('companion.title', { name:persona.name }) },
+        h('header', { className:'sb-roleDockHead' },
+          h(RoleIdentity, { persona, fallbackName:t('role.companionNeutral'), roleLabel:t('role.companionBadge') }),
+          h('div', { className:'sb-roleDockActions' },
+            messages.length > 0 ? h('button', { type:'button', className:'sb-roleClear', onClick:() => { if (window.confirm(t('role.clearConfirm'))) { setMessages([]); saveRoleThread(key, []); setError(null) } } }, t('role.clear')) : null,
+            h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×'))),
+        h('p', { className:'sb-roleDockNote' }, t('companion.scope')),
+        h('div', { className:'sb-roleThread', role:'log', 'aria-live':'polite' },
+          messages.length === 0 ? h('div', { className:'sb-roleIntro' }, h(PersonaAvatar, { persona, size:46 }), h('p', null, t('companion.intro', { name:persona.name })), h('p', { className:'sb-small sb-muted' }, t('companion.introHint'))) : null,
+          messages.map((message, index) => h('div', { key:index, className:classNames('sb-roleMsg', message.role === 'user' && 'sb-roleMsgUser') },
+            message.role === 'assistant' ? h(PersonaAvatar, { persona, name:persona.name, size:24 }) : null,
+            h('div', { className:'sb-roleBubble' }, h('span', { className:'sb-small sb-muted' }, message.role === 'user' ? t('role.you') : persona.name), h('p', null, message.text)))),
+          busy ? h(Spinner, { label:t('companion.thinking') }) : null,
+          h('div', { ref:endRef })),
+        error ? h('div', { className:'sb-roleError', role:'alert' }, error) : null,
+        h('div', { className:'sb-roleCompose' },
+          h('textarea', { className:'sb-textarea', rows:2, maxLength:ROLE_MESSAGE_LIMIT, placeholder:t('companion.placeholder'), value:draft, disabled:busy, onChange:event => { setDraft(event.target.value); if (error) setError(null) }, onKeyDown:event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void send() } } }),
+          h('div', { className:'sb-row', style:{ justifyContent:'space-between' } }, h('span', { className:'sb-small sb-muted' }, t('role.localDraft')), h(Btn, { variant:'primary', small:true, disabled:busy || !draft.trim(), onClick:() => void send() }, busy ? t('companion.thinkingShort') : t('role.send')))))
+    }
+
+    function completedMentorSessions(course) {
+      const attempts = course.retellAttempts ?? []
+      return (course.retellSessions ?? []).filter(session => session.status === 'completed'
+        && attempts.some(attempt => attempt.sessionId === session.id && attempt.status === 'assessed' && attempt.evaluation))
+        .slice().sort((a, b) => String(b.endedAt || b.startedAt).localeCompare(String(a.endedAt || a.startedAt)))
+    }
+
+    function MentorDock({ course, persona, t, language, onClose }) {
+      const sessions = completedMentorSessions(course)
+      const [sessionId, setSessionId] = useState(sessions[0]?.id ?? null)
+      const key = roleThreadKey(course.id, 'mentor', sessionId ?? 'none')
+      const [messages, setMessages] = useState(() => loadRoleThread(key))
+      const [draft, setDraft] = useState('')
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState(null)
+      const endRef = useRef(null)
+      useEffect(() => {
+        if (!sessions.some(session => session.id === sessionId)) setSessionId(sessions[0]?.id ?? null)
+      }, [course.id, course.revision])
+      useEffect(() => { setMessages(loadRoleThread(key)); setDraft(''); setError(null) }, [key])
+      useEffect(() => { endRef.current?.scrollIntoView({ block:'nearest' }) }, [messages.length, busy])
+      async function send() {
+        const text = draft.trim()
+        if (!text || busy || !sessionId) return
+        const next = [...messages, { role:'user', text }]
+        setMessages(next)
+        setDraft('')
+        setBusy(true)
+        setError(null)
+        try {
+          const data = await studyApi.mentorChat({ courseId:course.id, sessionId, messages:next, persona:projectRolePersona(persona, 'mentor') })
+          const all = [...next, { role:'assistant', text:data.reply }]
+          setMessages(all)
+          saveRoleThread(key, all)
+        } catch (err) {
+          setError(studyError(t, err))
+          setMessages(messages)
+          setDraft(text)
+        } finally { setBusy(false) }
+      }
+      const current = sessions.find(session => session.id === sessionId)
+      return h('aside', { className:'sb-roleDock sb-mentorDock', 'aria-label':t('mentor.title') },
+        h('header', { className:'sb-roleDockHead' },
+          h(RoleIdentity, { persona, fallbackName:t('role.mentorNeutral'), roleLabel:t('role.mentorBadge') }),
+          h('div', { className:'sb-roleDockActions' },
+            messages.length > 0 ? h('button', { type:'button', className:'sb-roleClear', onClick:() => { if (window.confirm(t('role.clearConfirm'))) { setMessages([]); saveRoleThread(key, []); setError(null) } } }, t('role.clear')) : null,
+            h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×'))),
+        h('p', { className:'sb-roleDockNote' }, t('mentor.scope')),
+        sessions.length === 0 ? h('div', { className:'sb-roleIntro' }, h('p', null, t('mentor.empty')), h('p', { className:'sb-small sb-muted' }, t('mentor.emptyHint'))) :
+          h(React.Fragment, null,
+            h('label', { className:'sb-field sb-mentorPick' }, h('span', null, t('mentor.pickRound')),
+              h('select', { className:'sb-select', value:sessionId ?? '', onChange:event => setSessionId(event.target.value) }, sessions.map(session => h('option', { key:session.id, value:session.id }, `${course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt} · ${retellDate(session.endedAt || session.startedAt, language)}`)))),
+            current ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('mentor.mode', { mode:t(`mentor.mode.${current.mode === 'variant' ? 'variant' : current.mode === 'targeted' ? 'targeted' : 'cold'}`) })) : null,
+            h('div', { className:'sb-roleThread', role:'log', 'aria-live':'polite' },
+              messages.length === 0 ? h('div', { className:'sb-roleIntro' }, h(PersonaAvatar, { persona, size:46 }), h('p', null, t('mentor.intro')), h('p', { className:'sb-small sb-muted' }, t('mentor.introHint'))) : null,
+              messages.map((message, index) => h('div', { key:index, className:classNames('sb-roleMsg', message.role === 'user' && 'sb-roleMsgUser') },
+                message.role === 'assistant' ? h(PersonaAvatar, { persona, name:persona?.name || t('role.mentorNeutral'), size:24 }) : null,
+                h('div', { className:'sb-roleBubble' }, h('span', { className:'sb-small sb-muted' }, message.role === 'user' ? t('role.you') : (persona?.name || t('role.mentorNeutral'))), h('p', null, message.text)))),
+              busy ? h(Spinner, { label:t('mentor.thinking') }) : null,
+              h('div', { ref:endRef }))),
+        error ? h('div', { className:'sb-roleError', role:'alert' }, error) : null,
+        sessions.length > 0 ? h('div', { className:'sb-roleCompose' },
+          h('textarea', { className:'sb-textarea', rows:2, maxLength:ROLE_MESSAGE_LIMIT, placeholder:t('mentor.placeholder'), value:draft, disabled:busy, onChange:event => { setDraft(event.target.value); if (error) setError(null) }, onKeyDown:event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void send() } } }),
+          h('div', { className:'sb-row', style:{ justifyContent:'space-between' } }, h('span', { className:'sb-small sb-muted' }, t('mentor.localDraft')), h(Btn, { variant:'primary', small:true, disabled:busy || !draft.trim(), onClick:() => void send() }, busy ? t('mentor.thinkingShort') : t('role.send')))) : null)
+    }
+
     class StudyApiError extends Error {
       constructor(code, message, status) {
         super(message || code || 'request-failed')
@@ -235,6 +765,8 @@ function round1(value) {
       verifyDelayedRetellGap: body => apiRequest('/retell/verify-delayed', { method: 'POST', body }),
       rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
+      companionChat: (body, signal) => apiRequest('/role/companion', { method: 'POST', body, signal }),
+      mentorChat: (body, signal) => apiRequest('/role/mentor', { method: 'POST', body, signal }),
     }
 
     const CSS = `
@@ -582,6 +1114,184 @@ function round1(value) {
   .sb-archiveBody { padding:13px 14px; }
   .sb-archiveGrid, .sb-archiveCompare { grid-template-columns:minmax(0,1fr); }
   .sb-archiveFoot { padding:10px 14px; flex-wrap:wrap; }
+}
+`
+
+    const STORY_CSS = `
+.sb-host { position:relative; }
+.sb-workspace { position:relative; }
+.sb-storyShelf { background:radial-gradient(1100px 480px at 12% -8%, color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent), transparent 68%), var(--dsw-alias-bg-base); }
+.sb-storyShelfInner { width:min(1180px,100%); margin:0 auto; }
+.sb-storyShelfHead { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; flex-wrap:wrap; margin-bottom:24px; }
+.sb-storyShelfTitle, .sb-storyBookTitle, .sb-storyReadingTitle, .sb-storyPaperTitle, .sb-storyJourneyHead h2 { font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif; letter-spacing:-.025em; }
+.sb-storyShelfTitle { margin:0; font-size:clamp(30px,4.2vw,52px); line-height:1.12; font-weight:650; }
+.sb-storyShelfLead { margin:10px 0 0; max-width:62ch; color:var(--dsw-alias-label-secondary); }
+.sb-storyShelfTools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.sb-storyBook { display:grid; grid-template-columns:minmax(170px,240px) minmax(0,1fr); gap:clamp(22px,4vw,56px); align-items:center; padding:clamp(20px,3vw,36px); border:1px solid var(--dsw-alias-border-l1); border-radius:22px; background:linear-gradient(125deg, var(--dsw-alias-bg-layer-1), color-mix(in srgb, var(--dsw-alias-bg-layer-2) 68%, var(--dsw-alias-bg-layer-1))); box-shadow:0 18px 44px color-mix(in srgb, var(--dsw-alias-label-primary) 9%, transparent); }
+.sb-storyBookMain { margin-bottom:12px; }
+.sb-storyCover { position:relative; display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:.72; width:min(230px,100%); justify-self:center; padding:19px 17px; border-radius:6px 15px 15px 6px; color:#f5ecd9; background:radial-gradient(circle at 82% 12%, rgba(205,162,90,.26), transparent 31%), linear-gradient(155deg, #294254, #172b3a 63%, #101c26); box-shadow:9px 14px 24px rgba(3,10,18,.35); overflow:hidden; }
+.sb-storyCover::before { content:""; position:absolute; inset:7px auto 7px 7px; width:5px; border-radius:3px; background:rgba(0,0,0,.2); box-shadow:5px 0 0 rgba(255,255,255,.1); }
+.sb-storyCover::after { content:""; position:absolute; right:18px; bottom:44px; width:2px; height:35%; background:linear-gradient(var(--dsw-alias-brand-primary), transparent); opacity:.7; }
+.sb-storyCoverKicker { font-size:10px; letter-spacing:.16em; opacity:.82; }
+.sb-storyCoverLetter { font-family:"Songti SC","STSong","SimSun",serif; font-size:64px; line-height:1; opacity:.25; }
+.sb-storyCoverTitle { font-family:"Songti SC","STSong","SimSun",serif; font-size:clamp(20px,2.2vw,28px); line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.sb-storyCoverFoot { font-size:10px; letter-spacing:.12em; opacity:.74; }
+.sb-storyBookBody { min-width:0; display:flex; flex-direction:column; gap:10px; }
+.sb-storyBookMeta { display:flex; flex-wrap:wrap; gap:8px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-storyBadge { display:inline-flex; align-items:center; padding:2px 8px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l1)); border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent); font-size:11px; }
+.sb-storyBookTitle { margin:0; font-size:clamp(26px,3.4vw,42px); line-height:1.15; }
+.sb-storyBookDesc { margin:0; max-width:66ch; color:var(--dsw-alias-label-secondary); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.sb-storyBookStats { display:flex; flex-wrap:wrap; gap:8px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-storyBookStats span { padding:2px 8px; border-radius:99px; background:var(--dsw-alias-bg-layer-2); }
+.sb-storyCompanion { display:inline-flex; align-items:center; gap:7px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-storyBookActions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:5px; }
+.sb-storyShelfFoot { margin:12px 4px 0; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-storyOther { margin-top:28px; }
+.sb-storyOther h2 { margin:0 0 12px; font-size:14px; color:var(--dsw-alias-label-secondary); }
+.sb-storyOtherGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:16px; }
+.sb-storyOther .sb-storyBook { grid-template-columns:100px minmax(0,1fr); gap:17px; padding:15px; border-radius:16px; box-shadow:none; }
+.sb-storyOther .sb-storyCover { width:100px; padding:10px; border-radius:4px 9px 9px 4px; }
+.sb-storyOther .sb-storyCoverLetter { font-size:26px; }
+.sb-storyOther .sb-storyCoverTitle { font-size:13px; }
+.sb-storyOther .sb-storyCoverKicker, .sb-storyOther .sb-storyCoverFoot { display:none; }
+.sb-storyOther .sb-storyBookTitle { font-size:19px; }
+.sb-storyOther .sb-storyBookDesc { font-size:12px; -webkit-line-clamp:2; }
+
+.sb-storyReading { flex:1; min-height:0; overflow:auto; padding:24px clamp(15px,3vw,38px) 42px; background:radial-gradient(900px 440px at 50% -10%, color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent), transparent 72%), var(--dsw-alias-bg-base); }
+.sb-storyReadingHead { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; width:min(1200px,100%); margin:0 auto 18px; }
+.sb-storyReadingTitle { margin:0; font-size:clamp(23px,2.8vw,34px); line-height:1.2; }
+.sb-storyReadingTools { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.sb-storyReadingGrid { display:grid; grid-template-columns:minmax(125px,170px) minmax(0,760px) minmax(200px,270px); justify-content:center; align-items:start; gap:clamp(14px,2.5vw,30px); width:100%; }
+.sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(125px,170px) minmax(0,760px); }
+.sb-storySpine { display:flex; flex-direction:column; gap:3px; position:sticky; top:0; }
+.sb-storySpineLabel { margin:0 0 6px; color:var(--dsw-alias-label-secondary); font-size:10px; letter-spacing:.13em; }
+.sb-storySpineItem { display:flex; align-items:flex-start; gap:8px; width:100%; padding:7px 8px; border:0; border-left:2px solid transparent; border-radius:0 8px 8px 0; background:transparent; color:var(--dsw-alias-label-secondary); cursor:pointer; text-align:left; font-size:12px; line-height:1.45; }
+.sb-storySpineItem:hover { background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); }
+.sb-storySpineItem.active { border-left-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent); font-weight:650; }
+.sb-storySpineNo { flex:none; font-variant-numeric:tabular-nums; opacity:.7; }
+.sb-storyPaper { min-width:0; padding:clamp(23px,3.8vw,46px); border:1px solid var(--dsw-alias-border-l1); border-radius:4px 16px 16px 4px; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-layer-1) 94%, var(--dsw-alias-brand-primary) 6%), var(--dsw-alias-bg-layer-1) 45%); box-shadow:0 18px 46px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent); }
+.sb-storyPaperHead { display:flex; align-items:center; justify-content:space-between; gap:9px; flex-wrap:wrap; margin-bottom:8px; }
+.sb-storyPageNo { color:var(--dsw-alias-brand-primary); font-size:11px; letter-spacing:.09em; }
+.sb-storyPaperTitle { margin:0 0 10px; font-size:clamp(26px,3.3vw,40px); line-height:1.17; }
+.sb-storyPaperSummary { margin:0 0 19px; color:var(--dsw-alias-label-secondary); font-size:15px; }
+.sb-storyBlocks { font-size:15px; line-height:1.9; }
+.sb-storyBlocks .sb-prose { font-size:15px; line-height:1.9; }
+.sb-storyThink { margin-top:21px; padding:12px 14px; border-left:2px solid var(--dsw-alias-brand-primary); border-radius:0 10px 10px 0; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-base)); }
+.sb-storyThink strong { display:block; margin-bottom:2px; font-size:12px; color:var(--dsw-alias-brand-primary); }
+.sb-storyThink p { margin:0; font-family:"Songti SC","STSong","SimSun",serif; line-height:1.75; }
+.sb-storyPaperFoot { display:flex; align-items:center; justify-content:space-between; gap:11px; flex-wrap:wrap; margin-top:24px; padding-top:15px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-storyNotes { position:sticky; top:0; padding:15px; border:1px solid var(--dsw-alias-border-l1); border-radius:14px; background:var(--dsw-alias-bg-layer-1); }
+.sb-storyNotesHead { display:flex; align-items:flex-start; gap:9px; margin-bottom:9px; }
+.sb-storyNotesGlyph { display:grid; place-items:center; flex:none; width:25px; height:25px; border-radius:8px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
+.sb-storyNotesHead h3 { margin:0; font-size:13px; }
+.sb-storyNotesHead p { margin:2px 0 0; }
+.sb-storySourceIds { margin-bottom:6px; }
+.sb-storySource { margin-top:7px; border-radius:8px; background:var(--dsw-alias-bg-layer-2); }
+.sb-storySource summary { padding:7px 9px; cursor:pointer; color:var(--dsw-alias-label-secondary); font-size:11px; }
+.sb-storySource p { margin:0; padding:0 9px 9px; max-height:170px; overflow:auto; color:var(--dsw-alias-label-secondary); font-size:11px; white-space:pre-wrap; }
+.sb-storyNotesPrivacy { margin:11px 0 0; padding-top:9px; border-top:1px dashed var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); font-size:11px; }
+
+.sb-storyJourney { flex:1; min-height:0; overflow:auto; padding:25px clamp(16px,3.3vw,40px) 44px; }
+.sb-storyJourneyHead { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; max-width:1060px; margin:0 auto 19px; }
+.sb-storyJourneyHead h2 { margin:0; font-size:clamp(28px,3.4vw,42px); line-height:1.15; }
+.sb-storyJourneyHead p { margin:8px 0 0; }
+.sb-storyJourneyGrid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(250px,.75fr); gap:17px; align-items:start; max-width:1060px; margin:0 auto; }
+.sb-storyJourneyMain, .sb-storyEvidenceCard { padding:clamp(17px,2.4vw,26px); border:1px solid var(--dsw-alias-border-l1); border-radius:16px; background:var(--dsw-alias-bg-layer-1); }
+.sb-storyJourneyStats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.sb-storyJourneyStats span { padding:3px 9px; border-radius:99px; color:var(--dsw-alias-label-secondary); background:var(--dsw-alias-bg-layer-2); font-size:12px; }
+.sb-storyJourneyMain h3, .sb-storyEvidenceCard h3 { margin:0 0 7px; font-size:15px; }
+.sb-storyTrail { display:flex; flex-direction:column; gap:3px; }
+.sb-storyTrailItem { display:flex; align-items:center; gap:11px; width:100%; padding:8px 8px; border:0; border-radius:9px; background:transparent; color:var(--dsw-alias-label-primary); cursor:pointer; text-align:left; }
+.sb-storyTrailItem:hover { background:var(--dsw-alias-bg-layer-2); }
+.sb-storyTrailDot { flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); font-size:11px; }
+.sb-storyTrailDot.done { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); }
+.sb-storyTrailDot.due { border-color:var(--dsw-alias-state-warn-primary); color:var(--dsw-alias-state-warn-primary); }
+.sb-storyTrailCopy { flex:1; min-width:0; display:flex; flex-direction:column; }
+.sb-storyTrailCopy strong { font-size:13px; }
+.sb-storyTrailCopy span { color:var(--dsw-alias-label-secondary); font-size:11px; }
+.sb-storyToday { margin-top:18px; padding-top:15px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-storyToday p { margin:3px 0 8px; }
+.sb-storyChip { min-height:29px; padding:3px 10px; border:1px solid var(--dsw-alias-border-l2); border-radius:99px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); cursor:pointer; font-size:11px; }
+.sb-storyChip.active { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent); font-weight:600; }
+.sb-storyJourneyActions { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+.sb-storyEvidenceStat { margin:12px 0 4px; color:var(--dsw-alias-brand-primary); font-family:"Songti SC","STSong","SimSun",serif; font-size:20px; }
+.sb-storyQuest { margin-top:17px; padding-top:14px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-storyQuest > p { margin:3px 0 9px; }
+.sb-storyQuestCard { display:flex; flex-direction:column; gap:2px; width:100%; margin-top:7px; padding:10px 11px; border:1px dashed var(--dsw-alias-border-l2); border-radius:10px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 58%, transparent); color:var(--dsw-alias-label-primary); cursor:pointer; text-align:left; }
+.sb-storyQuestCard:hover { border-color:var(--dsw-alias-brand-primary); }
+.sb-storyQuestCard > span:last-child { color:var(--dsw-alias-label-secondary); font-size:11px; }
+
+.sb-roleAvatar { flex:none; display:inline-grid; place-items:center; border-radius:50%; object-fit:cover; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, var(--dsw-alias-bg-layer-2)); color:var(--dsw-alias-brand-primary); }
+.sb-roleAvatarFallback { font-weight:700; }
+.sb-roleIdentity { display:flex; align-items:center; gap:8px; min-width:0; }
+.sb-roleIdentity > div > span { display:block; line-height:1.2; }
+.sb-roleIdentity > div > strong { display:block; font-size:13px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sb-roleOverlay { position:absolute; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:18px; background:color-mix(in srgb, var(--dsw-alias-bg-base) 76%, rgba(0,0,0,.45)); }
+.sb-roleModal { width:min(760px,100%); max-height:min(86vh,780px); display:flex; flex-direction:column; border:1px solid var(--dsw-alias-border-l2); border-radius:19px; background:var(--dsw-alias-bg-layer-1); box-shadow:0 22px 70px rgba(0,0,0,.38); overflow:hidden; }
+.sb-roleHead { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; padding:20px 22px 14px; }
+.sb-roleHead h2 { margin:0; font-family:"Songti SC","STSong","SimSun",serif; font-size:25px; line-height:1.2; }
+.sb-roleBody { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:13px; padding:0 22px 15px; }
+.sb-roleBoundary { padding:11px 13px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-roleNotice { padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:10px; }
+.sb-roleNotice p { margin:4px 0 10px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-roleGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.sb-roleSlot { min-width:0; padding:14px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-base); display:flex; flex-direction:column; gap:11px; }
+.sb-roleSlotHead { display:flex; gap:9px; align-items:flex-start; }
+.sb-roleSlotHead h3 { margin:0; font-size:14px; }
+.sb-roleSlotHead p { margin:2px 0 0; }
+.sb-roleFoot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 22px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-roleDock { position:absolute; top:0; right:0; bottom:0; z-index:40; width:min(370px,42%); min-width:310px; display:flex; flex-direction:column; gap:10px; padding:14px; border-left:1px solid var(--dsw-alias-border-l2); background:var(--dsw-alias-bg-base); box-shadow:-14px 0 40px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent); }
+.sb-roleDockHead { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.sb-roleDockActions { display:flex; align-items:center; gap:4px; flex:none; }
+.sb-roleClear { min-height:26px; padding:2px 7px; border:0; border-radius:7px; background:transparent; color:var(--dsw-alias-label-secondary); cursor:pointer; font-size:11px; }
+.sb-roleClear:hover { color:var(--dsw-alias-label-primary); background:var(--dsw-alias-bg-layer-2); }
+.sb-roleDockNote { flex:none; margin:0; padding:9px 10px; border-radius:9px; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
+.sb-roleThread { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:3px 1px; }
+.sb-roleIntro { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:14px 6px; }
+.sb-roleIntro p { margin:0; font-size:13px; }
+.sb-roleMsg { display:flex; align-items:flex-start; gap:7px; max-width:100%; }
+.sb-roleMsgUser { justify-content:flex-end; }
+.sb-roleBubble { min-width:0; max-width:calc(100% - 32px); padding:8px 10px; border:1px solid var(--dsw-alias-border-l1); border-radius:4px 12px 12px 12px; background:var(--dsw-alias-bg-base); }
+.sb-roleMsgUser .sb-roleBubble { border-radius:12px 4px 12px 12px; border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-base)); }
+.sb-roleBubble p { margin:3px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.65; }
+.sb-roleError { flex:none; padding:8px 10px; border:1px solid var(--dsw-alias-state-error-primary); border-radius:9px; color:var(--dsw-alias-state-error-primary); font-size:12px; }
+.sb-roleCompose { flex:none; display:flex; flex-direction:column; gap:6px; padding-top:9px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-roleCompose .sb-textarea { min-height:62px; resize:vertical; font-size:13px; }
+.sb-mentorPick { flex:none; }
+
+@media (max-width: 1100px) {
+  .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }
+  .sb-storySpine { position:static; flex-direction:row; flex-wrap:wrap; gap:5px; }
+  .sb-storySpineLabel { width:100%; }
+  .sb-storySpineItem { width:auto; border:1px solid var(--dsw-alias-border-l1); border-radius:99px; padding:5px 9px; }
+  .sb-storySpineItem.active { border-color:var(--dsw-alias-brand-primary); }
+  .sb-storyNotes { position:static; }
+}
+@media (max-width: 880px) {
+  .sb-storyBook { grid-template-columns:minmax(0,1fr); }
+  .sb-storyCover { width:min(180px,68%); padding:14px; }
+  .sb-storyJourneyGrid, .sb-roleGrid { grid-template-columns:minmax(0,1fr); }
+  .sb-roleDock { width:min(390px,100%); min-width:0; }
+  .sb-storyOther .sb-storyBook { grid-template-columns:82px minmax(0,1fr); }
+  .sb-storyOther .sb-storyCover { width:82px; }
+}
+@media (max-width: 620px) {
+  .sb-storyShelf { padding:17px 14px; }
+  .sb-storyShelfHead { margin-bottom:16px; }
+  .sb-storyShelfTitle { font-size:31px; }
+  .sb-storyBook { padding:18px 16px; gap:19px; }
+  .sb-storyReading { padding:16px 12px 30px; }
+  .sb-storyPaper { padding:20px 17px; border-radius:12px; }
+  .sb-storyPaperTitle { font-size:27px; }
+  .sb-storyPaperFoot .sb-btn { width:100%; }
+  .sb-storyJourney { padding:19px 13px 32px; }
+  .sb-roleOverlay { padding:7px; }
+  .sb-roleModal { max-height:calc(100vh - 14px); border-radius:14px; }
+  .sb-roleHead { padding:16px 15px 12px; }
+  .sb-roleBody { padding:0 15px 12px; }
+  .sb-roleFoot { padding:11px 15px; }
+  .sb-roleDock { width:100%; border-left:0; }
+  .sb-roleFoot > .sb-small { max-width:100%; }
 }
 `
 
@@ -994,6 +1704,199 @@ function round1(value) {
           h('div', { className:'sb-importGrid' },
             h('div', { className:'sb-stack', style:{ gap:'16px' } }, leftSections),
             aside)))
+    }
+
+    function storyNodes(course) {
+      const nodes = Array.isArray(course?.nodes) ? course.nodes : []
+      return nodes.slice().sort((a, b) => {
+        const left = Number.isFinite(a.order) ? a.order : 0
+        const right = Number.isFinite(b.order) ? b.order : 0
+        return left - right
+      })
+    }
+
+    function storyLastNodeId(course) {
+      const active = (course.retellSessions ?? []).find(session => session.status === 'active')
+      if (active?.nodeId) return active.nodeId
+      const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.status === 'assessed').slice().sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))
+      if (attempts.at(-1)?.nodeId) return attempts.at(-1).nodeId
+      const nodes = course.nodes ?? []
+      const point = nodes.find(node => !nodes.some(child => child.parentId === node.id)
+        && (course.questions ?? []).some(question => question.nodeId === node.id && question.active))
+      return point?.id ?? course.nodes?.[0]?.id ?? null
+    }
+
+    function storyCoverLetter(title) {
+      const text = String(title ?? '').trim()
+      return text ? text.slice(0, 1) : '书'
+    }
+
+    function StoryShelfCard({ course, t, language, onOpen, onDelete, onResetBuiltin, main = false, companion = null }) {
+      const stats = course.stats ?? {}
+      const builtin = course.origin === 'builtin'
+      const active = (course.retellSessions ?? []).some(session => session.status === 'active')
+      const desc = course.description || course.goal || t('app.tagline')
+      return h('article', { className:classNames('sb-storyBook', main && 'sb-storyBookMain') },
+        h('div', { className:'sb-storyCover', 'aria-hidden':'true' },
+          h('span', { className:'sb-storyCoverKicker' }, main ? t('story.currentBook') : t('story.book')),
+          h('span', { className:'sb-storyCoverLetter' }, storyCoverLetter(course.title)),
+          h('span', { className:'sb-storyCoverTitle' }, course.title),
+          h('span', { className:'sb-storyCoverFoot' }, builtin ? t('library.builtinBadge') : t('story.personalBook'))),
+        h('div', { className:'sb-storyBookBody' },
+          h('div', { className:'sb-storyBookMeta' },
+            h('span', null, t('story.chapterCount', { n:(course.nodes ?? []).length })),
+            builtin ? h('span', null, t('library.builtinFor', { version:course.updatedForVersion, revision:course.packRevision })) : null,
+            active ? h('span', { className:'sb-storyBadge' }, t('story.roundOpen')) : null),
+          h('h2', { className:'sb-storyBookTitle' }, course.title),
+          h('p', { className:'sb-storyBookDesc' }, desc),
+          h('div', { className:'sb-storyBookStats' },
+            h('span', null, t('story.practiced', { n:stats.retellPracticed ?? 0 })),
+            h('span', null, t('story.due', { n:stats.retellDue ?? 0 })),
+            h('span', null, t('story.pending', { n:stats.misconceptionsPending ?? 0 }))),
+          companion ? h('div', { className:'sb-storyCompanion' },
+            h(PersonaAvatar, { persona:companion, size:26 }), h('span', null, t('story.withCompanion', { name:companion.name }))) : null,
+          h('div', { className:'sb-storyBookActions' },
+            h(Btn, { variant:'primary', onClick:() => onOpen(course.id) }, active ? t('story.continueRound') : t('story.openBook'), h(ArrowIcon, { direction:'right' })),
+            builtin ? h(Btn, { variant:'ghost', small:true, onClick:() => onResetBuiltin(course) }, t('library.resetProgress'))
+              : h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete')))))
+    }
+
+    function StoryLibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, onArchive, builtinNotice, onDismissBuiltinNotice, roles, onOpenRoles }) {
+      if (courses.length === 0) {
+        return h('div', { className:'sb-page sb-storyShelf' },
+          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
+          h('div', { className:'sb-empty' },
+            h('div', { className:'sb-emptyInner' },
+              h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
+              h('h2', null, t('story.emptyTitle')),
+              h('p', null, t('story.emptyBody')),
+              h('div', { className:'sb-row sb-emptyActions' },
+                h(Btn, { variant:'primary', onClick:onImport }, t('library.import')),
+                h(Btn, { onClick:onArchive }, t('library.archive')),
+                h(Btn, { onClick:onOpenRoles }, t('role.open'))))))
+      }
+      const ordered = courses.slice().sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')))
+      const mainCourse = ordered[0]
+      const others = ordered.slice(1)
+      const companion = roles?.companion ?? null
+      return h('div', { className:'sb-page sb-storyShelf' },
+        h('div', { className:'sb-storyShelfInner' },
+          h('header', { className:'sb-storyShelfHead' },
+            h('div', null,
+              h('p', { className:'sb-kicker' }, t('story.shelfKicker')),
+              h('h1', { className:'sb-storyShelfTitle' }, t('story.shelfTitle')),
+              h('p', { className:'sb-storyShelfLead' }, t('story.shelfLead'))),
+            h('div', { className:'sb-storyShelfTools' },
+              h(Btn, { small:true, onClick:onOpenRoles }, roleButtonLabel(roles, t)),
+              h(Btn, { small:true, onClick:onArchive }, t('library.archive')),
+              h(Btn, { small:true, variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`))),
+          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
+          h(StoryShelfCard, { course:mainCourse, t, language, main:true, companion, onOpen, onDelete, onResetBuiltin }),
+          h('p', { className:'sb-storyShelfFoot' }, t('story.shelfFoot')),
+          others.length > 0 ? h('section', { className:'sb-storyOther' },
+            h('h2', null, t('story.otherBooks')),
+            h('div', { className:'sb-storyOtherGrid' }, others.map(course => h(StoryShelfCard, { key:course.id, course, t, language, companion:null, onOpen, onDelete, onResetBuiltin })))) : null))
+    }
+
+    function roleButtonLabel(roles, t) {
+      const names = [roles?.companion?.name, roles?.mentor?.name].filter(Boolean)
+      return names.length > 0 ? `${t('role.open')} · ${names.join(' / ')}` : t('role.open')
+    }
+
+    function StoryReading({ course, nodeId, onSelectNode, onStartRetell, onCite, onOpenCompanion, t, language, companion, busy, error }) {
+      const nodes = storyNodes(course)
+      const node = nodes.find(item => item.id === nodeId) ?? nodes[0]
+      const index = node ? nodes.findIndex(item => item.id === node.id) : -1
+      const [notesOpen, setNotesOpen] = useState(true)
+      const chunks = node ? (node.sourceIds ?? []).map(id => (course.chunks ?? []).find(chunk => chunk.id === id)).filter(Boolean) : []
+      const canRetell = Boolean(node && !(course.nodes ?? []).some(child => child.parentId === node.id)
+        && (course.questions ?? []).some(question => question.nodeId === node.id && question.active))
+      return h('div', { className:'sb-storyReading' },
+        h('header', { className:'sb-storyReadingHead' },
+          h('div', null,
+            h('p', { className:'sb-kicker' }, t('story.readingKicker')),
+            h('h2', { className:'sb-storyReadingTitle' }, node?.title ?? t('workspace.untitled'))),
+          h('div', { className:'sb-storyReadingTools' },
+            h(Btn, { small:true, onClick:() => setNotesOpen(value => !value), 'aria-expanded':notesOpen }, notesOpen ? t('story.hideNotes') : t('story.showNotes')),
+            companion ? h(Btn, { small:true, onClick:onOpenCompanion }, h(PersonaAvatar, { persona:companion, size:22 }), t('story.companionOpen', { name:companion.name })) : null)),
+        error ? h(Banner, { tone:'error', onClose:null }, error) : null,
+        !node ? h('p', { className:'sb-muted' }, t('workspace.choosePoint')) : h('div', { className:classNames('sb-storyReadingGrid', !notesOpen && 'notes-collapsed') },
+          h('nav', { className:'sb-storySpine', 'aria-label':t('story.chapters') },
+            h('p', { className:'sb-storySpineLabel' }, t('story.chapters')),
+            nodes.map((item, i) => h('button', {
+              key:item.id, type:'button', className:classNames('sb-storySpineItem', item.id === node.id && 'active'),
+              onClick:() => onSelectNode(item.id), 'aria-current':item.id === node.id ? 'true' : undefined,
+            }, h('span', { className:'sb-storySpineNo' }, String(i + 1).padStart(2, '0')), h('span', null, item.title)))),
+          h('article', { className:'sb-storyPaper' },
+            h('div', { className:'sb-storyPaperHead' },
+              h('span', { className:'sb-storyPageNo' }, t('story.pageNo', { n:index + 1, total:nodes.length })),
+              h('span', { className:'sb-small sb-muted' }, t('story.paperNote'))),
+            h('h3', { className:'sb-storyPaperTitle' }, node.title),
+            node.summary ? h('p', { className:'sb-storyPaperSummary' }, node.summary) : null,
+            Array.isArray(node.explanation) && node.explanation.length > 0
+              ? h('div', { className:'sb-storyBlocks' }, h(ExplanationBlocks, { blocks:node.explanation }))
+              : h('p', { className:'sb-muted' }, t('story.noExplanation')),
+            node.thinkPrompt ? h('div', { className:'sb-storyThink' }, h('strong', null, t('story.think')), h('p', null, node.thinkPrompt)) : null,
+            h('div', { className:'sb-storyPaperFoot' },
+              h('span', { className:'sb-small sb-muted' }, t('story.closeBookHint')),
+              canRetell
+                ? h(Btn, { variant:'primary', disabled:Boolean(busy), onClick:() => onStartRetell(node.id) }, busy ? t('story.starting') : t('story.closeBook'))
+                : h('span', { className:'sb-small sb-muted' }, t('story.noRetellPoint')))),
+          notesOpen ? h('aside', { className:'sb-storyNotes' },
+            h('div', { className:'sb-storyNotesHead' }, h('span', { className:'sb-storyNotesGlyph', 'aria-hidden':'true' }, '※'), h('div', null, h('h3', null, t('story.notesTitle')), h('p', { className:'sb-small sb-muted' }, t('story.notesHint')))),
+            Array.isArray(node.sourceIds) && node.sourceIds.length > 0 ? h('div', { className:'sb-storySourceIds' }, h(CitationButtons, { sourceIds:node.sourceIds, course, onCite, t })) : h('p', { className:'sb-small sb-muted' }, t('source.noRefs')),
+            chunks.map(chunk => h('details', { key:chunk.id, className:'sb-storySource' },
+              h('summary', null, `[${chunk.id}]`),
+              h('p', null, chunk.text))),
+            h('p', { className:'sb-storyNotesPrivacy' }, t('story.notesPrivacy'))) : null))
+    }
+
+    function StoryJourney({ course, t, language, onOpenNode, onGoTab, companion }) {
+      const [step, setStep] = useState('read')
+      const nodes = (course.nodes ?? []).filter(node => (course.questions ?? []).some(question => question.nodeId === node.id))
+      const schedules = course.retellSchedules ?? {}
+      const now = Date.now()
+      const attempts = course.retellAttempts ?? []
+      const completed = (course.retellSessions ?? []).filter(session => session.status === 'completed').length
+      const statusFor = node => {
+        const due = schedules[node.id]?.due ? Date.parse(schedules[node.id].due) : NaN
+        if (Number.isFinite(due) && due <= now) return { key:'due', label:t('story.status.due') }
+        if (attempts.some(attempt => attempt.nodeId === node.id)) return { key:'done', label:t('story.status.retold') }
+        return { key:'new', label:t('story.status.new') }
+      }
+      const steps = [['read', 'story.step.read'], ['retell', 'story.step.retell'], ['notes', 'story.step.notes']]
+      return h('div', { className:'sb-storyJourney' },
+        h('header', { className:'sb-storyJourneyHead' },
+          h('div', null, h('p', { className:'sb-kicker' }, t('story.journeyKicker')), h('h2', null, t('story.journeyTitle')), h('p', { className:'sb-muted' }, t('story.journeyLead'))),
+          companion ? h('div', { className:'sb-storyCompanion' }, h(PersonaAvatar, { persona:companion, size:26 }), h('span', null, t('story.withCompanion', { name:companion.name }))) : null),
+        h('div', { className:'sb-storyJourneyGrid' },
+          h('section', { className:'sb-storyJourneyMain' },
+            h('div', { className:'sb-storyJourneyStats' },
+              h('span', null, t('story.journeyPracticed', { n:course.stats?.retellPracticed ?? 0 })),
+              h('span', null, t('story.journeyCompleted', { n:completed })),
+              h('span', null, t('story.due', { n:course.stats?.retellDue ?? 0 }))),
+            h('h3', null, t('story.chapterTrail')),
+            h('div', { className:'sb-storyTrail' }, nodes.length === 0 ? h('p', { className:'sb-muted' }, t('retell.empty')) :
+              nodes.map((node, i) => { const state = statusFor(node); return h('button', { key:node.id, type:'button', className:'sb-storyTrailItem', onClick:() => onOpenNode(node.id) },
+                h('span', { className:classNames('sb-storyTrailDot', state.key) }, String(i + 1)),
+                h('span', { className:'sb-storyTrailCopy' }, h('strong', null, node.title), h('span', null, state.label)),
+                h(ArrowIcon, { direction:'right' })) })),
+            h('div', { className:'sb-storyToday' },
+              h('strong', null, t('story.todayTitle')),
+              h('p', { className:'sb-small sb-muted' }, t('story.todayHint')),
+              h('div', { className:'sb-row' }, steps.map(([id, key]) => h('button', { key:id, type:'button', className:classNames('sb-storyChip', step === id && 'active'), 'aria-pressed':step === id, onClick:() => setStep(id) }, t(key))))),
+            h('div', { className:'sb-storyJourneyActions' }, h(Btn, { small:true, onClick:() => onGoTab('practice') }, t('story.goPractice')), h(Btn, { small:true, onClick:() => onGoTab('review') }, t('story.goReview')), h(Btn, { small:true, onClick:() => onGoTab('misconceptions') }, t('story.goMisconceptions')))),
+          h('aside', { className:'sb-storyEvidenceCard' },
+            h('p', { className:'sb-kicker' }, t('story.evidenceKicker')),
+            h('h3', null, t('story.evidenceTitle')),
+            h('p', { className:'sb-storyEvidenceStat' }, t('story.evidencePending', { n:course.stats?.misconceptionsPending ?? 0 })),
+            h('p', { className:'sb-small sb-muted' }, t('story.evidenceNote')),
+            h('div', { className:'sb-storyQuest' },
+              h('strong', null, t('story.sideTitle')),
+              h('p', { className:'sb-small sb-muted' }, t('story.sideHint')),
+              h('button', { type:'button', className:'sb-storyQuestCard', onClick:() => onGoTab('practice') }, h('span', { className:'sb-storyBadge' }, t('story.sideBadge')), h('strong', null, t('story.questPractice')), h('span', null, t('story.questPracticeHint'))),
+              h('button', { type:'button', className:'sb-storyQuestCard', onClick:() => onGoTab('review') }, h('span', { className:'sb-storyBadge' }, t('story.sideBadge')), h('strong', null, t('story.questReview')), h('span', null, t('story.questReviewHint'))),
+              h('button', { type:'button', className:'sb-storyQuestCard', onClick:() => onGoTab('misconceptions') }, h('span', { className:'sb-storyBadge' }, t('story.sideBadge')), h('strong', null, t('story.questRepair')), h('span', null, t('story.questRepairHint')))))))
     }
 
     function childNodes(course, parentId) {
@@ -1766,14 +2669,15 @@ function round1(value) {
           h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
       const due = points.filter(node => schedules[node.id]?.due && schedules[node.id].due <= nowIso)
       const rest = points.filter(node => !due.some(item => item.id === node.id))
       const active = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
-      const [selectedNodeId, setSelectedNodeId] = useState((due[0] ?? rest[0])?.id ?? null)
+      const initialPoint = points.find(node => node.id === initialNodeId)
+      const [selectedNodeId, setSelectedNodeId] = useState((initialPoint ?? due[0] ?? rest[0])?.id ?? null)
       const [busy, setBusy] = useState(false)
       const [error, setError] = useState(null)
       const [finished, setFinished] = useState(null)
@@ -1783,6 +2687,10 @@ function round1(value) {
         .slice().sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))).slice(0, 6)
       const selectedHistory = historyId ? (course.retellSessions ?? []).find(session => session.id === historyId) : null
       const selectedAttempts = selectedHistory ? (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === selectedHistory.id).sort((a, b) => a.index - b.index) : []
+      useEffect(() => {
+        if (active || !initialNodeId) return
+        if (points.some(node => node.id === initialNodeId)) setSelectedNodeId(initialNodeId)
+      }, [initialNodeId, course.id])
 
       async function start(nodeId) {
         setBusy(true)
@@ -2194,17 +3102,22 @@ function round1(value) {
       return { left:286, right:334 }
     }
 
-    function Workspace({ course, t, language, onBack, onSnapshot }) {
+    function Workspace({ course, t, language, onBack, onSnapshot, roles, onOpenRoles }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
-      const [tab, setTab] = useState('retell')
+      const activeRound = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
+      const [tab, setTab] = useState(activeRound ? 'retell' : 'story')
       const firstPoint = course.nodes.find(node => course.questions.some(question => question.nodeId === node.id && question.active)) || course.nodes[0]
-      const [selectedNodeId, setSelectedNodeId] = useState(firstPoint?.id ?? null)
+      const [selectedNodeId, setSelectedNodeId] = useState(storyLastNodeId(course) ?? firstPoint?.id ?? null)
       const [selectedChunkId, setSelectedChunkId] = useState(firstPoint?.sourceIds?.[0] ?? course.chunks[0]?.id ?? null)
       const [widths, setWidths] = useState(loadPaneWidths)
       const [sourceOpen, setSourceOpen] = useState(false)
       const [mapOpen, setMapOpen] = useState(false)
       const [practiceRequest, setPracticeRequest] = useState(null)
+      const [companionOpen, setCompanionOpen] = useState(false)
+      const [mentorOpen, setMentorOpen] = useState(false)
+      const [storyBusy, setStoryBusy] = useState(false)
+      const [storyError, setStoryError] = useState(null)
       const nonceRef = useRef(0)
       const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
 
@@ -2226,9 +3139,16 @@ function round1(value) {
           setSelectedChunkId(fallback?.sourceIds?.[0] ?? course.chunks[0]?.id ?? null)
         }
       }, [course.id])
+      useEffect(() => {
+        if (tab !== 'story') setCompanionOpen(false)
+      }, [tab])
+      useEffect(() => {
+        if (activeRound) setMentorOpen(false)
+      }, [activeRound?.id])
 
       function selectNode(id) {
         setSelectedNodeId(id)
+        setStoryError(null)
         const node = course.nodes.find(item => item.id === id)
         if (node?.sourceIds?.[0]) setSelectedChunkId(node.sourceIds[0])
         if (mode === 'narrow') setMapOpen(false)
@@ -2236,20 +3156,48 @@ function round1(value) {
 
       function cite(chunkId) {
         setSelectedChunkId(chunkId)
-        if (mode !== 'wide') setSourceOpen(true)
+        if (tab === 'story' || mode !== 'wide') setSourceOpen(true)
         else setTab('learn')
+      }
+
+      function goTab(next) {
+        setTab(next)
+        setMapOpen(false)
+        setSourceOpen(false)
+        setStoryError(null)
+        if (next !== 'story') setCompanionOpen(false)
+      }
+
+      function openStoryNode(nodeId) {
+        selectNode(nodeId)
+        goTab('story')
+      }
+
+      async function startStoryRetell(nodeId) {
+        setStoryBusy(true)
+        setStoryError(null)
+        try {
+          const data = await studyApi.startRetell({ courseId:course.id, nodeId })
+          onSnapshot(data)
+          setSelectedNodeId(nodeId)
+          setCompanionOpen(false)
+          setSourceOpen(false)
+          setTab('retell')
+        } catch (err) {
+          setStoryError(studyError(t, err))
+        } finally { setStoryBusy(false) }
       }
 
       function startQuiz(modeName, nodeId) {
         setSelectedNodeId(nodeId)
         setPracticeRequest({ mode:modeName, nodeId, nonce:++nonceRef.current })
-        setTab('practice')
+        goTab('practice')
         setMapOpen(false)
       }
 
       function openNode(nodeId) {
         selectNode(nodeId)
-        setTab('learn')
+        goTab('learn')
         setSourceOpen(false)
         setMapOpen(false)
       }
@@ -2296,11 +3244,13 @@ function round1(value) {
       const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz })
       const sourcePane = h(SourcePane, { course, selectedChunkId, onCite:cite, t })
       const tabDefs = [
-        ['retell', t('tabs.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
-        ['misconceptions', t('tabs.misconceptions'), course.stats.misconceptionsPending > 0 ? course.stats.misconceptionsPending : null],
-        ['learn', t('tabs.learn'), null],
-        ['practice', t('tabs.practice'), null],
-        ['review', t('tabs.review'), course.stats.due],
+        ['story', t('story.nav.story'), null],
+        ['retell', t('story.nav.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
+        ['misconceptions', t('story.nav.notes'), course.stats.misconceptionsPending > 0 ? course.stats.misconceptionsPending : null],
+        ['journey', t('story.nav.journey'), null],
+        ['learn', t('story.nav.map'), null],
+        ['practice', t('story.nav.practice'), null],
+        ['review', t('story.nav.review'), course.stats.due],
       ]
       return h('div', { ref:rootRef, className:'sb-workspace' },
         h('div', { className:'sb-courseBar' },
@@ -2308,32 +3258,40 @@ function round1(value) {
             h(Btn, { variant:'ghost', iconOnly:true, onClick:onBack, 'aria-label':t('common.back') }, h(ArrowIcon, { direction:'left' })),
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
-            mode === 'narrow' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
-            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
+            roleButtonLabel(roles, t) ? h(Btn, { small:true, onClick:onOpenRoles }, roleButtonLabel(roles, t)) : null,
+            !activeRound ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
+            tab === 'learn' && mode === 'narrow' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
+            tab === 'learn' && mode !== 'wide' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
-          h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active'), onClick:() => setTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
+          h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active', ['learn', 'practice', 'review'].includes(id) && 'sb-storyToolTab'), onClick:() => goTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
         h('div', { className:'sb-workspaceBody' },
+          h('div', { style:{ display:tab === 'story' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
+            h(StoryReading, { course, nodeId:selectedNodeId, t, language, companion:roles?.companion ?? null, busy:storyBusy, error:storyError, onSelectNode:selectNode, onStartRetell:startStoryRetell, onCite:cite, onOpenCompanion:() => { setCompanionOpen(true); setMentorOpen(false) } })),
+          h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
+            h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => setTab('retell') })),
+            h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h('div', { className:'sb-paneGrid', style:{ gridTemplateColumns:gridColumns } },
               mode !== 'narrow' ? h(React.Fragment, null, h('div', { className:'sb-pane sb-mapPane', style:{ padding:'14px 12px' } }, mapPane), h(Separator, { side:'left' })) : null,
               h('div', { className:'sb-pane sb-centerPane' }, cardPane),
               mode === 'wide' ? h(React.Fragment, null, h(Separator, { side:'right' }), h('div', { className:'sb-pane sb-sourcePane' }, sourcePane)) : null)),
           h('div', { style:{ display:tab === 'practice' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => setTab('learn'), onOpenNode:openNode })),
+            h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => goTab('learn'), onOpenNode:openNode })),
           h('div', { style:{ display:tab === 'review' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode }))),
-        mode !== 'wide' && sourceOpen ? h('div', { className:'sb-overlay' },
+        (mode !== 'wide' || tab === 'story') && sourceOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.sources')), h('button', { type:'button', className:'sb-closeX', onClick:() => setSourceOpen(false), 'aria-label':t('common.close') }, '×')),
             h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'15px 17px' } }, h(SourcePane, { course, selectedChunkId, onCite:cite, t, onClose:null })))) : null,
         mode === 'narrow' && mapOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
-            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null)
+            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
+        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, t, onClose:() => setCompanionOpen(false) }) : null,
+        mentorOpen && !activeRound ? h(MentorDock, { course, persona:roles?.mentor ?? null, t, language, onClose:() => setMentorOpen(false) }) : null)
     }
 
     function StudyBuddyPage(props) {
@@ -2349,8 +3307,25 @@ function round1(value) {
       const [activeCourseId, setActiveCourseId] = useState(null)
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
+      const [rolesOpen, setRolesOpen] = useState(false)
+      const [roleBindings, setRoleBindings] = useState(loadRoleBindings)
+      const [personaDirectory, setPersonaDirectory] = useState({ status:'loading', reason:'', personas:[] })
       const toastTimer = useRef(null)
       const syncedLanguageRef = useRef(null)
+
+      async function refreshPersonas() {
+        setPersonaDirectory(current => ({ ...current, status:current.personas.length > 0 ? 'ready' : 'loading' }))
+        const result = await loadPersonaDirectory()
+        setPersonaDirectory(result.available
+          ? { status:'ready', reason:'', personas:result.personas }
+          : { status:'error', reason:result.reason, personas:[] })
+      }
+
+      function setRoleBinding(slot, value) {
+        const next = { ...roleBindings, [slot]:value }
+        setRoleBindings(next)
+        saveRoleBindings(next)
+      }
 
       function notify(text) {
         setToast(text)
@@ -2384,6 +3359,7 @@ function round1(value) {
       }
 
       useEffect(() => { void loadAll() }, [])
+      useEffect(() => { void refreshPersonas() }, [])
       useEffect(() => {
         if (loading || syncedLanguageRef.current === null || syncedLanguageRef.current === language) return
         let alive = true
@@ -2430,6 +3406,14 @@ function round1(value) {
 
       const courses = snapshot?.courses ?? []
       const activeCourse = activeCourseId ? courses.find(course => course.id === activeCourseId) : null
+      const roles = {
+        bindings:roleBindings,
+        directory:personaDirectory,
+        companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
+        mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
+        setBinding:setRoleBinding,
+        refresh:refreshPersonas,
+      }
       let content
       if (loading) {
         content = h('div', { className:'sb-root' }, h('div', { className:'sb-loading' }, h('span', { className:'sb-spinner', 'aria-hidden':'true' }), t('common.loading')))
@@ -2444,7 +3428,7 @@ function round1(value) {
         content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
-          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
+          h(Workspace, { course:activeCourse, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
       } else {
         content = h('div', { className:'sb-root' },
           h('header', { className:'sb-topbar' },
@@ -2452,12 +3436,13 @@ function round1(value) {
               h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
               h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
             h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
-          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
+          h(StoryLibraryView, { courses, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), onArchive:() => setArchiveOpen(true), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
       }
       return h('div', { className:'sb-host' },
-        h('style', null, CSS),
+        h('style', null, CSS + '\n' + STORY_CSS),
         content,
         archiveOpen ? h(ArchivePanel, { t, language, onClose:() => setArchiveOpen(false), onSnapshot:accept, onNotify:notify }) : null,
+        rolesOpen ? h(RoleSettingsPanel, { roles, t, onClose:() => setRolesOpen(false) }) : null,
         toast ? h('div', { className:'sb-toast', role:'status', 'aria-live':'polite' }, toast) : null)
     }
 
