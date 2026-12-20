@@ -94,6 +94,8 @@ DeepSeek Harness（DSH）WebUI 的反讲教练与误解本插件：先合上资�
 
 ## 开发
 
+下一步的大方向、候选版本弧、反方向与待验证问题见 [总开发地图](docs/DEVELOPMENT-MAP.md)。它是探索底图，不是已批准版本或承诺排期。
+
 ```powershell
 npm install --omit=dev
 node scripts/build-client.mjs

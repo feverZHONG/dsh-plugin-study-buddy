@@ -88,6 +88,8 @@ Dependencies are installed by the package manager. When running from a source ch
 
 ## Development
 
+The current direction landscape, candidate version arcs, anti-directions, and open evidence questions are in the [development map](docs/DEVELOPMENT-MAP.md). It is an exploration map, not an approved release or promised schedule.
+
 ```powershell
 npm install --omit=dev
 node scripts/build-client.mjs
