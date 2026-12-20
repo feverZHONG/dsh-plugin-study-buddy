@@ -88,6 +88,8 @@
         try {
           const data = await studyApi.deleteCourse({ courseId:course.id, expectedRevision:course.revision })
           accept(data)
+          clearCourseStoryPrefs(course.id)
+          clearCourseRolePrefs(course.id)
           if (activeCourseId === course.id) setActiveCourseId(null)
           notify(t('toast.deleted'))
         } catch (err) {
@@ -101,6 +103,8 @@
         try {
           const data = await studyApi.resetBuiltin({ courseId:course.id, expectedRevision:course.revision })
           accept(data)
+          clearCourseStoryPrefs(course.id)
+          clearCourseRolePrefs(course.id)
           notify(t('toast.builtinReset'))
         } catch (err) {
           notify(studyError(t, err))
@@ -129,7 +133,7 @@
             h('p', { role:'alert' }, fatal),
             h(Btn, { variant:'primary', onClick:loadAll }, t('common.retry')))))
       } else if (importing) {
-        content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
+        content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); markStoryCourseOpened(createdCourseId); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
           h(Workspace, { course:activeCourse, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))

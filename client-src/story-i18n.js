@@ -1,4 +1,5 @@
     Object.assign(DICTIONARY.zh, {
+      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师的本机对话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
       'role.open':'角色',
       'role.clear':'清空对话',
       'role.clearConfirm':'清空这段本机对话记录？这不影响课程、回答、误解或证据。',
@@ -60,6 +61,7 @@
     })
 
     Object.assign(DICTIONARY.en, {
+      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, and local companion/mentor conversations for “{title}”? The course content and your own courses stay. This cannot be undone.',
       'role.open':'Roles',
       'role.clear':'Clear thread',
       'role.clearConfirm':'Clear this local conversation? Courses, answers, misconceptions, and evidence are unchanged.',
@@ -132,6 +134,7 @@
       'story.withCompanion':'{name} 同行',
       'story.continueRound':'继续合卷',
       'story.openBook':'翻开这本书',
+      'story.continueReading':'继续读',
       'story.emptyTitle':'书架空着，先放一本书进来',
       'story.emptyBody':'可以导入笔记、文档或一段短篇故事；也可以先看看内置课程。读到一个停点，再合上书讲一遍。',
       'story.shelfKicker':'书架 · 读到这里',
@@ -162,6 +165,7 @@
       'story.chapterTrail':'章节停点',
       'story.status.due':'待回访',
       'story.status.retold':'合卷过 · 仍待核对',
+      'story.status.practiced':'练过 · 不算独立证据',
       'story.status.new':'还没合卷',
       'story.todayTitle':'今天的小步，想怎么走？',
       'story.todayHint':'这是可改的小选择；不完成也没有红字，明天仍可从这里继续。',
@@ -207,6 +211,7 @@
       'story.withCompanion':'With {name}',
       'story.continueRound':'Continue retell',
       'story.openBook':'Open this book',
+      'story.continueReading':'Continue reading',
       'story.emptyTitle':'The shelf is empty. Add one book first',
       'story.emptyBody':'Import notes, a document, or a short story; or try the bundled course. When you reach a resting point, close the book and tell it in your own words.',
       'story.shelfKicker':'Shelf · read up to here',
@@ -237,6 +242,7 @@
       'story.chapterTrail':'Chapter stops',
       'story.status.due':'Time to revisit',
       'story.status.retold':'Retold · still awaiting your check',
+      'story.status.practiced':'Practised · not independent evidence',
       'story.status.new':'Not retold yet',
       'story.todayTitle':'How would you like to take today’s small step?',
       'story.todayHint':'A small, changeable choice. Skipping it carries no red mark; you can continue tomorrow.',

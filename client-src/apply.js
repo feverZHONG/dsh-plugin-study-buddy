@@ -29,6 +29,8 @@
         languageOf, makeT, interpolate, apiErrorText,
         classNames, answerForDisplay, chunkTitle,
         descendantIds: nodeDescendants, nodePath,
+        storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
+        clearCourseStoryPrefs, clearCourseRolePrefs,
         LIMITS,
       },
     }

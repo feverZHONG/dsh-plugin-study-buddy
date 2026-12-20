@@ -87,6 +87,19 @@
       } catch { /* conversation history is optional */ }
     }
 
+    function clearCourseRolePrefs(courseId) {
+      if (!courseId) return
+      try {
+        const remove = []
+        for (let index = 0; index < window.localStorage.length; index += 1) {
+          const key = window.localStorage.key(index)
+          if (!key) continue
+          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)) remove.push(key)
+        }
+        for (const key of remove) window.localStorage.removeItem(key)
+      } catch { /* cleanup is best-effort */ }
+    }
+
     function PersonaAvatar({ persona, name, size = 32 }) {
       if (persona?.avatar) return h('img', { className:'sb-roleAvatar', src:persona.avatar, alt:'', width:size, height:size, style:{ width:size, height:size } })
       const label = (name || persona?.name || '·').trim().slice(0, 1) || '·'

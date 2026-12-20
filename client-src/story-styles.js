@@ -87,6 +87,7 @@
 .sb-storyTrailDot { flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); font-size:11px; }
 .sb-storyTrailDot.done { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); }
 .sb-storyTrailDot.due { border-color:var(--dsw-alias-state-warn-primary); color:var(--dsw-alias-state-warn-primary); }
+.sb-storyTrailDot.practiced { border-style:dashed; border-color:var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); }
 .sb-storyTrailCopy { flex:1; min-width:0; display:flex; flex-direction:column; }
 .sb-storyTrailCopy strong { font-size:13px; }
 .sb-storyTrailCopy span { color:var(--dsw-alias-label-secondary); font-size:11px; }

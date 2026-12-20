@@ -6,9 +6,21 @@ import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-function loadClient() {
+function makeStorage() {
+  const data = new Map()
+  return {
+    getItem: key => data.has(key) ? data.get(key) : null,
+    setItem: (key, value) => data.set(key, String(value)),
+    removeItem: key => data.delete(key),
+    key: index => [...data.keys()][index] ?? null,
+    get length() { return data.size },
+  }
+}
+
+function loadClient(storage) {
   let definition
   const sandbox = { window: { __ModuleLoader__: { load(value) { definition = value } } } }
+  if (storage) sandbox.window.localStorage = storage
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8'), sandbox, { filename: 'client.js' })
   const React = {
     createElement: () => null, useEffect() {}, useMemo() {}, useRef: () => ({ current: null }),
@@ -77,4 +89,30 @@ test('tree helpers support the hierarchy and display helpers never expose raw id
   assert.equal(answerForDisplay('b', question), 'Second')
   assert.equal(answerForDisplay(['a', 'b'], { type: 'multi', options: question.options }), 'First\nSecond')
   assert.equal(chunkTitle({ chunks: [{ id: 'src-1-c2', sourceId: 'src-1' }], sources: [{ id: 'src-1', name: 'notes.md' }] }, 'src-1-c2'), 'notes.md · src-1-c2')
+})
+
+test('reading position prefers the local bookmark, lets an active retell win, and clears deleted-course UI state', () => {
+  const storage = makeStorage()
+  const client = loadClient(storage).__test
+  const course = {
+    id:'course-1', nodes:[{ id:'a' }, { id:'b' }], questions:[{ nodeId:'b', active:true }],
+    retellSessions:[], retellAttempts:[],
+  }
+  client.saveStoryPosition('course-1', 'a')
+  assert.equal(client.loadStoryPosition('course-1'), 'a')
+  assert.equal(client.savedStoryNodeId(course), 'a')
+  assert.equal(client.storyLastNodeId(course), 'a')
+  assert.equal(client.storyLastNodeId({ ...course, retellSessions:[{ status:'active', nodeId:'b' }] }), 'b')
+  client.saveStoryStep('course-1', 'notes')
+  assert.equal(client.loadStoryStep('course-1'), 'notes')
+  storage.setItem('dsh.study-buddy.companion.v1.course-1', '[]')
+  storage.setItem('dsh.study-buddy.mentor.v1.course-1.session-1', '[]')
+  storage.setItem('dsh.study-buddy.mentor.v1.course-10.session-1', '[]')
+  client.clearCourseStoryPrefs('course-1')
+  client.clearCourseRolePrefs('course-1')
+  assert.equal(client.loadStoryPosition('course-1'), null)
+  assert.equal(client.loadStoryStep('course-20'), 'read')
+  assert.equal(storage.getItem('dsh.study-buddy.companion.v1.course-1'), null)
+  assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-1.session-1'), null)
+  assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-10.session-1'), '[]')
 })

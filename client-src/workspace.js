@@ -51,12 +51,16 @@
         if (tab !== 'story') setCompanionOpen(false)
       }, [tab])
       useEffect(() => {
+        if (tab === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
+      }, [])
+      useEffect(() => {
         if (activeRound) setMentorOpen(false)
       }, [activeRound?.id])
 
-      function selectNode(id) {
+      function selectNode(id, reading = false) {
         setSelectedNodeId(id)
         setStoryError(null)
+        if ((reading || tab === 'story') && !activeRound) saveStoryPosition(course.id, id)
         const node = course.nodes.find(item => item.id === id)
         if (node?.sourceIds?.[0]) setSelectedChunkId(node.sourceIds[0])
         if (mode === 'narrow') setMapOpen(false)
@@ -69,6 +73,7 @@
       }
 
       function goTab(next) {
+        if (next === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
         setTab(next)
         setMapOpen(false)
         setSourceOpen(false)
@@ -77,7 +82,7 @@
       }
 
       function openStoryNode(nodeId) {
-        selectNode(nodeId)
+        selectNode(nodeId, true)
         goTab('story')
       }
 
@@ -88,6 +93,7 @@
           const data = await studyApi.startRetell({ courseId:course.id, nodeId })
           onSnapshot(data)
           setSelectedNodeId(nodeId)
+          saveStoryPosition(course.id, nodeId)
           setCompanionOpen(false)
           setSourceOpen(false)
           setTab('retell')

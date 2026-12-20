@@ -120,6 +120,7 @@ function round1(value) {
     const en = DICTIONARY.en
 
     Object.assign(DICTIONARY.zh, {
+      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师的本机对话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
       'role.open':'角色',
       'role.clear':'清空对话',
       'role.clearConfirm':'清空这段本机对话记录？这不影响课程、回答、误解或证据。',
@@ -181,6 +182,7 @@ function round1(value) {
     })
 
     Object.assign(DICTIONARY.en, {
+      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, and local companion/mentor conversations for “{title}”? The course content and your own courses stay. This cannot be undone.',
       'role.open':'Roles',
       'role.clear':'Clear thread',
       'role.clearConfirm':'Clear this local conversation? Courses, answers, misconceptions, and evidence are unchanged.',
@@ -253,6 +255,7 @@ function round1(value) {
       'story.withCompanion':'{name} 同行',
       'story.continueRound':'继续合卷',
       'story.openBook':'翻开这本书',
+      'story.continueReading':'继续读',
       'story.emptyTitle':'书架空着，先放一本书进来',
       'story.emptyBody':'可以导入笔记、文档或一段短篇故事；也可以先看看内置课程。读到一个停点，再合上书讲一遍。',
       'story.shelfKicker':'书架 · 读到这里',
@@ -283,6 +286,7 @@ function round1(value) {
       'story.chapterTrail':'章节停点',
       'story.status.due':'待回访',
       'story.status.retold':'合卷过 · 仍待核对',
+      'story.status.practiced':'练过 · 不算独立证据',
       'story.status.new':'还没合卷',
       'story.todayTitle':'今天的小步，想怎么走？',
       'story.todayHint':'这是可改的小选择；不完成也没有红字，明天仍可从这里继续。',
@@ -328,6 +332,7 @@ function round1(value) {
       'story.withCompanion':'With {name}',
       'story.continueRound':'Continue retell',
       'story.openBook':'Open this book',
+      'story.continueReading':'Continue reading',
       'story.emptyTitle':'The shelf is empty. Add one book first',
       'story.emptyBody':'Import notes, a document, or a short story; or try the bundled course. When you reach a resting point, close the book and tell it in your own words.',
       'story.shelfKicker':'Shelf · read up to here',
@@ -358,6 +363,7 @@ function round1(value) {
       'story.chapterTrail':'Chapter stops',
       'story.status.due':'Time to revisit',
       'story.status.retold':'Retold · still awaiting your check',
+      'story.status.practiced':'Practised · not independent evidence',
       'story.status.new':'Not retold yet',
       'story.todayTitle':'How would you like to take today’s small step?',
       'story.todayHint':'A small, changeable choice. Skipping it carries no red mark; you can continue tomorrow.',
@@ -478,6 +484,19 @@ function round1(value) {
         if (trimmed.length === 0) window.localStorage.removeItem(key)
         else window.localStorage.setItem(key, JSON.stringify(trimmed))
       } catch { /* conversation history is optional */ }
+    }
+
+    function clearCourseRolePrefs(courseId) {
+      if (!courseId) return
+      try {
+        const remove = []
+        for (let index = 0; index < window.localStorage.length; index += 1) {
+          const key = window.localStorage.key(index)
+          if (!key) continue
+          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)) remove.push(key)
+        }
+        for (const key of remove) window.localStorage.removeItem(key)
+      } catch { /* cleanup is best-effort */ }
     }
 
     function PersonaAvatar({ persona, name, size = 32 }) {
@@ -1206,6 +1225,7 @@ function round1(value) {
 .sb-storyTrailDot { flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); font-size:11px; }
 .sb-storyTrailDot.done { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); }
 .sb-storyTrailDot.due { border-color:var(--dsw-alias-state-warn-primary); color:var(--dsw-alias-state-warn-primary); }
+.sb-storyTrailDot.practiced { border-style:dashed; border-color:var(--dsw-alias-border-l2); color:var(--dsw-alias-label-secondary); }
 .sb-storyTrailCopy { flex:1; min-width:0; display:flex; flex-direction:column; }
 .sb-storyTrailCopy strong { font-size:13px; }
 .sb-storyTrailCopy span { color:var(--dsw-alias-label-secondary); font-size:11px; }
@@ -1715,9 +1735,67 @@ function round1(value) {
       })
     }
 
+    const STORY_POSITION_PREFIX = 'dsh.study-buddy.story-position.v1.'
+    const STORY_STEP_PREFIX = 'dsh.study-buddy.story-step.v1.'
+    const STORY_LAST_COURSE_KEY = 'dsh.study-buddy.story-last-course.v1'
+    const STORY_STEPS = ['read', 'retell', 'notes']
+
+    function loadStoryPosition(courseId) {
+      if (!courseId) return null
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(`${STORY_POSITION_PREFIX}${courseId}`) || 'null')
+        return typeof raw?.nodeId === 'string' && raw.nodeId ? raw.nodeId : null
+      } catch { return null }
+    }
+
+    function saveStoryPosition(courseId, nodeId) {
+      if (!courseId || !nodeId) return
+      try { window.localStorage.setItem(`${STORY_POSITION_PREFIX}${courseId}`, JSON.stringify({ nodeId })) } catch { /* local bookmark is optional */ }
+    }
+
+    function savedStoryNodeId(course) {
+      const saved = loadStoryPosition(course?.id)
+      return saved && (course?.nodes ?? []).some(node => node.id === saved) ? saved : null
+    }
+
+    function loadLastStoryCourseId() {
+      try {
+        const id = window.localStorage.getItem(STORY_LAST_COURSE_KEY)
+        return typeof id === 'string' && id ? id : null
+      } catch { return null }
+    }
+
+    function markStoryCourseOpened(courseId) {
+      if (!courseId) return
+      try { window.localStorage.setItem(STORY_LAST_COURSE_KEY, courseId) } catch { /* optional UI preference */ }
+    }
+
+    function loadStoryStep(courseId) {
+      try {
+        const step = window.localStorage.getItem(`${STORY_STEP_PREFIX}${courseId}`)
+        return STORY_STEPS.includes(step) ? step : 'read'
+      } catch { return 'read' }
+    }
+
+    function saveStoryStep(courseId, step) {
+      if (!courseId || !STORY_STEPS.includes(step)) return
+      try { window.localStorage.setItem(`${STORY_STEP_PREFIX}${courseId}`, step) } catch { /* optional UI preference */ }
+    }
+
+    function clearCourseStoryPrefs(courseId) {
+      if (!courseId) return
+      try {
+        window.localStorage.removeItem(`${STORY_POSITION_PREFIX}${courseId}`)
+        window.localStorage.removeItem(`${STORY_STEP_PREFIX}${courseId}`)
+        if (loadLastStoryCourseId() === courseId) window.localStorage.removeItem(STORY_LAST_COURSE_KEY)
+      } catch { /* local UI preference cleanup is best-effort */ }
+    }
+
     function storyLastNodeId(course) {
       const active = (course.retellSessions ?? []).find(session => session.status === 'active')
       if (active?.nodeId) return active.nodeId
+      const saved = savedStoryNodeId(course)
+      if (saved) return saved
       const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.status === 'assessed').slice().sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))
       if (attempts.at(-1)?.nodeId) return attempts.at(-1).nodeId
       const nodes = course.nodes ?? []
@@ -1735,6 +1813,7 @@ function round1(value) {
       const stats = course.stats ?? {}
       const builtin = course.origin === 'builtin'
       const active = (course.retellSessions ?? []).some(session => session.status === 'active')
+      const resume = Boolean(savedStoryNodeId(course))
       const desc = course.description || course.goal || t('app.tagline')
       return h('article', { className:classNames('sb-storyBook', main && 'sb-storyBookMain') },
         h('div', { className:'sb-storyCover', 'aria-hidden':'true' },
@@ -1756,7 +1835,7 @@ function round1(value) {
           companion ? h('div', { className:'sb-storyCompanion' },
             h(PersonaAvatar, { persona:companion, size:26 }), h('span', null, t('story.withCompanion', { name:companion.name }))) : null,
           h('div', { className:'sb-storyBookActions' },
-            h(Btn, { variant:'primary', onClick:() => onOpen(course.id) }, active ? t('story.continueRound') : t('story.openBook'), h(ArrowIcon, { direction:'right' })),
+            h(Btn, { variant:'primary', onClick:() => { markStoryCourseOpened(course.id); onOpen(course.id) } }, active ? t('story.continueRound') : (resume ? t('story.continueReading') : t('story.openBook')), h(ArrowIcon, { direction:'right' })),
             builtin ? h(Btn, { variant:'ghost', small:true, onClick:() => onResetBuiltin(course) }, t('library.resetProgress'))
               : h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete')))))
     }
@@ -1776,8 +1855,8 @@ function round1(value) {
                 h(Btn, { onClick:onOpenRoles }, t('role.open'))))))
       }
       const ordered = courses.slice().sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')))
-      const mainCourse = ordered[0]
-      const others = ordered.slice(1)
+      const mainCourse = courses.find(course => course.id === loadLastStoryCourseId()) ?? ordered[0]
+      const others = ordered.filter(course => course.id !== mainCourse.id)
       const companion = roles?.companion ?? null
       return h('div', { className:'sb-page sb-storyShelf' },
         h('div', { className:'sb-storyShelfInner' },
@@ -1808,10 +1887,14 @@ function round1(value) {
       const node = nodes.find(item => item.id === nodeId) ?? nodes[0]
       const index = node ? nodes.findIndex(item => item.id === node.id) : -1
       const [notesOpen, setNotesOpen] = useState(true)
+      const rootRef = useRef(null)
+      useEffect(() => {
+        if (error && rootRef.current) rootRef.current.scrollTop = 0
+      }, [error])
       const chunks = node ? (node.sourceIds ?? []).map(id => (course.chunks ?? []).find(chunk => chunk.id === id)).filter(Boolean) : []
       const canRetell = Boolean(node && !(course.nodes ?? []).some(child => child.parentId === node.id)
         && (course.questions ?? []).some(question => question.nodeId === node.id && question.active))
-      return h('div', { className:'sb-storyReading' },
+      return h('div', { ref:rootRef, className:'sb-storyReading' },
         h('header', { className:'sb-storyReadingHead' },
           h('div', null,
             h('p', { className:'sb-kicker' }, t('story.readingKicker')),
@@ -1852,16 +1935,20 @@ function round1(value) {
     }
 
     function StoryJourney({ course, t, language, onOpenNode, onGoTab, companion }) {
-      const [step, setStep] = useState('read')
+      const [step, setStep] = useState(() => loadStoryStep(course.id))
       const nodes = (course.nodes ?? []).filter(node => (course.questions ?? []).some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const now = Date.now()
       const attempts = course.retellAttempts ?? []
+      const assessed = attempts.filter(attempt => attempt.status === 'assessed')
+      const sessionsById = new Map((course.retellSessions ?? []).map(session => [session.id, session]))
       const completed = (course.retellSessions ?? []).filter(session => session.status === 'completed').length
       const statusFor = node => {
         const due = schedules[node.id]?.due ? Date.parse(schedules[node.id].due) : NaN
         if (Number.isFinite(due) && due <= now) return { key:'due', label:t('story.status.due') }
-        if (attempts.some(attempt => attempt.nodeId === node.id)) return { key:'done', label:t('story.status.retold') }
+        const nodeAttempts = assessed.filter(attempt => attempt.nodeId === node.id)
+        if (nodeAttempts.some(attempt => sessionsById.get(attempt.sessionId)?.mode !== 'targeted')) return { key:'done', label:t('story.status.retold') }
+        if (nodeAttempts.length > 0) return { key:'practiced', label:t('story.status.practiced') }
         return { key:'new', label:t('story.status.new') }
       }
       const steps = [['read', 'story.step.read'], ['retell', 'story.step.retell'], ['notes', 'story.step.notes']]
@@ -1884,7 +1971,7 @@ function round1(value) {
             h('div', { className:'sb-storyToday' },
               h('strong', null, t('story.todayTitle')),
               h('p', { className:'sb-small sb-muted' }, t('story.todayHint')),
-              h('div', { className:'sb-row' }, steps.map(([id, key]) => h('button', { key:id, type:'button', className:classNames('sb-storyChip', step === id && 'active'), 'aria-pressed':step === id, onClick:() => setStep(id) }, t(key))))),
+              h('div', { className:'sb-row' }, steps.map(([id, key]) => h('button', { key:id, type:'button', className:classNames('sb-storyChip', step === id && 'active'), 'aria-pressed':step === id, onClick:() => { setStep(id); saveStoryStep(course.id, id) } }, t(key))))),
             h('div', { className:'sb-storyJourneyActions' }, h(Btn, { small:true, onClick:() => onGoTab('practice') }, t('story.goPractice')), h(Btn, { small:true, onClick:() => onGoTab('review') }, t('story.goReview')), h(Btn, { small:true, onClick:() => onGoTab('misconceptions') }, t('story.goMisconceptions')))),
           h('aside', { className:'sb-storyEvidenceCard' },
             h('p', { className:'sb-kicker' }, t('story.evidenceKicker')),
@@ -3143,12 +3230,16 @@ function round1(value) {
         if (tab !== 'story') setCompanionOpen(false)
       }, [tab])
       useEffect(() => {
+        if (tab === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
+      }, [])
+      useEffect(() => {
         if (activeRound) setMentorOpen(false)
       }, [activeRound?.id])
 
-      function selectNode(id) {
+      function selectNode(id, reading = false) {
         setSelectedNodeId(id)
         setStoryError(null)
+        if ((reading || tab === 'story') && !activeRound) saveStoryPosition(course.id, id)
         const node = course.nodes.find(item => item.id === id)
         if (node?.sourceIds?.[0]) setSelectedChunkId(node.sourceIds[0])
         if (mode === 'narrow') setMapOpen(false)
@@ -3161,6 +3252,7 @@ function round1(value) {
       }
 
       function goTab(next) {
+        if (next === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
         setTab(next)
         setMapOpen(false)
         setSourceOpen(false)
@@ -3169,7 +3261,7 @@ function round1(value) {
       }
 
       function openStoryNode(nodeId) {
-        selectNode(nodeId)
+        selectNode(nodeId, true)
         goTab('story')
       }
 
@@ -3180,6 +3272,7 @@ function round1(value) {
           const data = await studyApi.startRetell({ courseId:course.id, nodeId })
           onSnapshot(data)
           setSelectedNodeId(nodeId)
+          saveStoryPosition(course.id, nodeId)
           setCompanionOpen(false)
           setSourceOpen(false)
           setTab('retell')
@@ -3384,6 +3477,8 @@ function round1(value) {
         try {
           const data = await studyApi.deleteCourse({ courseId:course.id, expectedRevision:course.revision })
           accept(data)
+          clearCourseStoryPrefs(course.id)
+          clearCourseRolePrefs(course.id)
           if (activeCourseId === course.id) setActiveCourseId(null)
           notify(t('toast.deleted'))
         } catch (err) {
@@ -3397,6 +3492,8 @@ function round1(value) {
         try {
           const data = await studyApi.resetBuiltin({ courseId:course.id, expectedRevision:course.revision })
           accept(data)
+          clearCourseStoryPrefs(course.id)
+          clearCourseRolePrefs(course.id)
           notify(t('toast.builtinReset'))
         } catch (err) {
           notify(studyError(t, err))
@@ -3425,7 +3522,7 @@ function round1(value) {
             h('p', { role:'alert' }, fatal),
             h(Btn, { variant:'primary', onClick:loadAll }, t('common.retry')))))
       } else if (importing) {
-        content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
+        content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); markStoryCourseOpened(createdCourseId); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
           h(Workspace, { course:activeCourse, t, language, roles, onOpenRoles:() => { setRolesOpen(true); void refreshPersonas() }, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
@@ -3477,6 +3574,8 @@ function round1(value) {
         languageOf, makeT, interpolate, apiErrorText,
         classNames, answerForDisplay, chunkTitle,
         descendantIds: nodeDescendants, nodePath,
+        storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
+        clearCourseStoryPrefs, clearCourseRolePrefs,
         LIMITS,
       },
     }
