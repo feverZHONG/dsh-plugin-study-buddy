@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packId": "study-buddy-foundations",
-  "packRevision": 2,
-  "updatedForVersion": "0.3.0",
+  "packRevision": 3,
+  "updatedForVersion": "0.4.0",
   "changeSummary": {
-    "zh": "反讲教练成为主路径：新增“先反讲，再对照反馈”知识点与原文；原有知识点、题目和卡片保持原标识与原学习进度。",
-    "en": "Retell coaching becomes the primary path: a new “Retell first, then check feedback” point and source are added; existing points, questions, and cards keep their ids and progress."
+    "zh": "新增个人误解本与脱稿复验说明：认可考官缺口后，可在误解本做定向练习或再脱稿反讲；只有你亲自核对后来的表现，才算确认补上。原有知识点、题目、卡片和学习记录保持不变。",
+    "en": "Adds the misconception notebook and cold-retell verification: after accepting a gap you can practise with hints or explain again cold; only you can confirm it resolved. Existing points, questions, cards, and progress are unchanged."
   },
   "content": {
     "title": {
@@ -66,8 +66,8 @@
         },
         "kind": "handbook",
         "text": {
-          "zh": "反讲教练把顺序倒过来：合上资料，先用自己的话解释一个知识点，再由考官对照参考资料追问。第一遍看不到概述、详解、原文或旧答案，要先凭回忆组织因果、例子和边界。提交后，回答先保存在本机；只有点击“请考官看看”，才把这段回答、当前知识点的参考资料和本轮对话发给所选模型。模型没有工具，只扮演考官：指出你讲到的、遗漏或说错的地方，并追问一个问题，不会直接把某点标成已掌握。反馈只是参考，要由你核对：同意的才记入误解记录，不同意的可以忽略。后续回答用于查看哪些已确认缺口被补上。结束一轮时，按自己的掌握感安排下一次脱稿重讲；这个排期独立于题目掌握度和回忆卡。没有可用模型时，已经写下的回答仍会保留，可以重试，也可以直接自评并安排重讲。",
-          "en": "Retell coaching reverses the order: close the notes, explain a knowledge point in your own words, then let an examiner follow up against the reference material. The first explanation hides the overview, detailed explanation, sources, and previous answers; you first have to organise causes, examples, and limits from memory. Your answer is saved on this computer first. Only when you click Ask the examiner are that answer, the current point’s reference material, and the current round sent to the selected model. The model has no tools and acts only as an examiner: it says what you explained, what was missing or wrong, and asks one follow-up question. It does not directly mark mastery. Feedback is advisory and you check it: only gaps you accept enter your misconception record, and you can dismiss the rest. Later answers show which confirmed gaps you addressed. At the end you schedule the next from-memory retell using your own sense of mastery; this schedule is independent of question mastery and recall cards. With no model available, the answer you wrote is still saved and can be retried or self-rated for scheduling."
+          "zh": "反讲教练把顺序倒过来：合上资料，先用自己的话解释一个知识点，再由考官对照参考资料追问。第一遍看不到概述、详解、原文或旧答案，要先凭回忆组织因果、例子和边界。提交后，回答先保存在本机；只有点击“请考官看看”，才把这段回答、当前知识点的参考资料和本轮对话发给所选模型。模型没有工具，只扮演考官：指出你讲到的、遗漏或说错的地方，并追问一个问题，不会直接把某点标成已掌握。反馈只是参考，要由你核对：同意的才记入误解记录，不同意的可以忽略。后续回答用于查看哪些已确认缺口被补上。结束一轮时，按自己的掌握感安排下一次脱稿重讲；这个排期独立于题目掌握度和回忆卡。没有可用模型时，已经写下的回答仍会保留，可以重试，也可以直接自评并安排重讲。你确认的缺口会进入个人误解本。定向修补会展示误解提示，只用于练习，不算独立证据。后来重新开始一轮不显示提示的脱稿反讲，你可以对照新的回答和考官意见，亲自确认是否补上；考官认为补上或仍缺失都只是参考。",
+          "en": "Retell coaching reverses the order: close the notes, explain a knowledge point in your own words, then let an examiner follow up against the reference material. The first explanation hides the overview, detailed explanation, sources, and previous answers; you first have to organise causes, examples, and limits from memory. Your answer is saved on this computer first. Only when you click Ask the examiner are that answer, the current point’s reference material, and the current round sent to the selected model. The model has no tools and acts only as an examiner: it says what you explained, what was missing or wrong, and asks one follow-up question. It does not directly mark mastery. Feedback is advisory and you check it: only gaps you accept enter your misconception record, and you can dismiss the rest. Later answers show which confirmed gaps you addressed. At the end you schedule the next from-memory retell using your own sense of mastery; this schedule is independent of question mastery and recall cards. With no model available, the answer you wrote is still saved and can be retried or self-rated for scheduling. Gaps you confirm enter your misconception notebook. Targeted repair shows the gap as a hint and is only practice, not independent evidence. After a later cold retell with no hints, you compare the new answer and examiner opinion and personally confirm whether the gap is resolved; whether the examiner says it is addressed or still missing is advisory."
         }
       }
     ],
@@ -343,6 +343,10 @@
               {
                 "zh": "你决定下一轮：结束时按自己的掌握感选择 Again、Hard、Good 或 Easy；独立的重讲排期随自评更新，题目掌握与卡片排期不变。",
                 "en": "You decide what comes next: end with your own Again, Hard, Good, or Easy rating. The separate retell schedule updates from that rating; question mastery and card schedules do not change."
+              },
+              {
+                "zh": "误解本不是考官判决书：认可后的缺口可以带提示定向修补，但补练不算复验。只有之后新开的冷启动反讲才留下可核对证据；考官仍认为有问题也不阻止你亲自确认，撤销同样由你决定。",
+                "en": "The notebook is not an examiner verdict: an accepted gap can be repaired with hints, but that practice is not verification. Only a later cold retell supplies evidence to review. You may confirm it yourself even if the examiner disagrees, and you may undo that confirmation."
               }
             ]
           },

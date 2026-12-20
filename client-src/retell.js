@@ -22,7 +22,7 @@
             h('div', { className:'sb-stack', style:{ gap:'8px' } }, evaluation.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
               h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'7px' } },
                 h('span', { className:'sb-retellKind' }, t(`retell.kind.${gap.kind}`)),
-                gap.learnerVerdict === 'accepted' ? h('span', { className:'sb-retellGapState' }, gap.modelStatus === 'resolved' ? t('retell.resolved') : t('retell.stillOpen')) : null),
+                gap.learnerVerdict === 'accepted' ? h('span', { className:'sb-retellGapState' }, gap.learnerVerifiedAt ? t('retell.verifiedGap') : gap.modelStatus === 'resolved' ? t('retell.awaitingCheckGap') : t('retell.stillOpen')) : null),
               h('p', { className:'sb-prose', style:{ margin:'5px 0' } }, gap.point),
               h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'6px' } },
                 h(CitationButtons, { sourceIds:gap.sourceIds, course, onCite, t }),
@@ -184,6 +184,9 @@
       const assessed = latest?.status === 'assessed'
       const followUp = assessed && canMore ? latest.evaluation?.followUp ?? '' : ''
       const inputAllowed = !waiting && (attempts.length === 0 || (assessed && canMore && Boolean(followUp)))
+      const focusItems = session.mode === 'targeted'
+        ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)
+        : []
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellTop' },
           h('div', null,
@@ -192,9 +195,18 @@
           h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'7px', justifyContent:'flex-end' } },
             h('span', { className:'sb-retellPill' }, t('retell.turns', { n:attempts.length, max:LIMITS.maxRetellAttempts })),
             h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:abandon }, t('retell.abandon')))),
-        h('div', { className:'sb-retellClosed' },
-          h('strong', null, t('retell.closedBook')),
-          h('span', null, t('retell.tagline'))),
+        session.mode === 'targeted' ? h('div', { className:'sb-retellTargeted' },
+          h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
+            h('strong', null, t('retell.targetedTitle')),
+            h('span', { className:'sb-retellTargetedBadge' }, t('retell.targetedBadge'))),
+          h('p', { className:'sb-small', style:{ margin:'3px 0 8px' } }, t('retell.targetedHint')),
+          h('div', { className:'sb-stack', style:{ gap:'8px' } }, focusItems.map(item => h('div', { key:item.id, className:'sb-retellFocus' },
+            h('span', { className:'sb-retellKind' }, t(`retell.kind.${item.kind}`)),
+            h('p', { className:'sb-prose', style:{ margin:'4px 0' } }, item.point),
+            h(CitationButtons, { sourceIds:item.sourceIds, course, onCite, t }))))) :
+          h('div', { className:'sb-retellClosed' },
+            h('strong', null, t('retell.closedBook')),
+            h('span', null, t('retell.tagline'))),
         error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
         attempts.length === 0 ? h('div', { className:'sb-retellPrompt' },
           h('h3', null, t('retell.promptTitle')),
@@ -291,7 +303,7 @@
             h(Btn, { variant:'ghost', onClick:() => setFinished(null) }, t('retell.chooseAnother')))) : null,
         h('div', { className:'sb-retellStats' },
           h('span', null, t('retell.practicedCount', { n:course.stats.retellPracticed ?? 0 })),
-          h('span', null, t('retell.acceptedCount', { n:course.stats.openMisconceptions ?? 0 })),
+          h('span', null, t('retell.acceptedCount', { n:course.stats.misconceptionsPending ?? 0 })),
           h('span', null, t('retell.chooseHint'))),
         points.length === 0 ? h('p', { className:'sb-muted' }, t('retell.empty')) : h(React.Fragment, null,
           due.length > 0 ? h('section', { className:'sb-retellList' },

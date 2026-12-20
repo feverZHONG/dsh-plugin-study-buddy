@@ -1,10 +1,94 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-20T22:37:00+08:00",
+  "checkedAt": "2026-12-20T22:56:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows with the local study-buddy v0.3.0 build. wide-library-builtin and narrow-builtin-library show the updated r2 course alongside the user’s existing course; the built-in verification records were reset afterward. wide-retell-* and narrow-retell-home record a real default-model retell on built-in node-cycle using a deliberately incomplete answer: two saved attempts, one learner-confirmed gap, a retried examiner response, a Good self-rating, and persistence after reload. Examiner wording is observed model output, not an endorsed answer key. wide-workspace, wide-practice-feedback, regular-*, and narrow-study/narrow-map-drawer remain valid v0.1 evidence for the user course tabs, whose visible behavior did not change. Width and height describe the final PNG evidence file at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations from saved images and live interaction, not automated pixel assertions.",
+  "notes": "Captured in DSH 0.3.0-rc.4 on Windows with the study-buddy v0.4.0 build and real default-model responses on built-in node-cycle. The v0.4 surfaces show one deliberately incomplete first explanation, a learner-confirmed gap, hinted targeted repair, a later cold retell and the learner confirmation/undo loop. Examiner wording is observed model output, not an endorsed answer key. wide-cold-evidence-confirm was captured after undoing a prior confirmation; wide-confirmed-archive shows the restored confirmation in the collapsed-history detail opened for inspection. Built-in verification records were reset through Reset learning progress afterward; the user course was not edited. Existing wide-library/narrow-library and retell surfaces are retained v0.3 evidence (pack r2; all functionality they depict remained); v0.1 reference-tab surfaces remain valid. Width and height are actual final PNG dimensions at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are observations from saved images and live interaction, not automated pixel assertions.",
   "surfaces": [
+    {
+      "id": "wide-misconceptions-pending",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Misconception notebook after accepting a real examiner gap; original cold round still active, no independent evidence yet",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-misconceptions-pending.png",
+      "checks": [
+        "The selected Gaps tab shows pending count 1 and the notebook message that an unfinished round must end before starting repair or cold recheck.",
+        "The node group contains the learner-confirmed gap with its type, citation [src-1-c0], an expandable original answer, and the latest examiner opinion “still sees a problem”.",
+        "Counts show 1 needing repair, 0 awaiting check and 0 confirmed; the card explains no independent cold evidence exists and offers no confirm-resolved button."
+      ]
+    },
+    {
+      "id": "wide-targeted-repair",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Hinted targeted repair started from the misconception card",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-targeted-repair.png",
+      "checks": [
+        "The targeted banner visibly says it is practice with hints and does not count as cold-verification evidence.",
+        "The selected confirmed gap and its citation are shown above the generic explanation prompt; the composer starts empty.",
+        "No overview, detailed explanation, source pane or Ask-buddy control is exposed in this retell stage."
+      ]
+    },
+    {
+      "id": "wide-awaiting-verification",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "After hinted targeted repair, the real examiner says the gap was addressed; no cold evidence exists yet",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-awaiting-verification.png",
+      "checks": [
+        "Counts changed to 0 needing repair, 1 awaiting check and 0 confirmed after the targeted repair round finished.",
+        "The card shows the examiner thinks it was addressed, while explicitly saying no independent cold evidence exists yet.",
+        "No “I confirm this is resolved” button is present; only start targeted repair, retell cold again, or stop tracking are offered."
+      ]
+    },
+    {
+      "id": "wide-cold-evidence-confirm",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "After undoing confirmation, a later cold retell answer is available for the learner to judge",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-cold-evidence-confirm.png",
+      "checks": [
+        "The awaiting-check card shows the later answer, its date, and “cold-retell evidence available”; the evidence came from a new title-only cold round, not the hinted session.",
+        "The examiner opinion is shown as advisory and the explicit confirm-resolved button is visible to the learner, with undo available after confirming.",
+        "The full answer, disclaimer, citation, and action row wrap within the wide pane without overlap."
+      ]
+    },
+    {
+      "id": "wide-confirmed-archive",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Learner personally confirmed a gap resolved after reviewing cold evidence; verified archive expanded",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-confirmed-archive.png",
+      "checks": [
+        "Counts show 0 needing repair, 0 awaiting check and 1 confirmed resolved; no pending item is left in the active work area.",
+        "The verified archive shows the confirmation timestamp, a preserved citation, the prior answer and the learner’s own decision separate from examiner advisory status.",
+        "The confirmed item offers undo confirmation and can be reopened; original feedback/history remain available."
+      ]
+    },
+    {
+      "id": "narrow-misconceptions",
+      "width": 884,
+      "height": 892,
+      "pixelRatio": 1,
+      "state": "884px window with sidebar collapsed; misconception awaiting-check card with cold evidence",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-misconceptions.png",
+      "checks": [
+        "All six tabs including Gaps remain reachable at 884px; the selected Gaps page has no top reference controls or Ask-buddy action.",
+        "Counts and the awaiting-check card fit in one column; long gap text, citations, metadata, and the cold answer wrap without horizontal scrolling.",
+        "The page continues vertically to the evidence note and explicit learner actions; the screenshot is scrolled near the start of the card rather than claiming the buttons are visible in this frame."
+      ]
+    },
     {
       "id": "wide-library-builtin",
       "width": 1478,

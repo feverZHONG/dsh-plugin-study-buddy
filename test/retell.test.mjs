@@ -200,7 +200,11 @@ test('learner gap confirmation, follow-up resolution, self-rated FSRS scheduling
   })
   const snapshot = await store.snapshot()
   const publicBuiltin = snapshot.courses.find(item => item.origin === 'builtin')
-  assert.equal(publicBuiltin.stats.openMisconceptions, 0)
+  assert.equal(publicBuiltin.stats.openMisconceptions, 1)
+  assert.equal(publicBuiltin.stats.misconceptionsPending, 1)
+  assert.equal(publicBuiltin.stats.misconceptionsAwaitingCheck, 1)
+  assert.equal(publicBuiltin.stats.misconceptionsVerified, 0)
+  assert.equal(publicBuiltin.misconceptions.items[0].canVerify, false)
   assert.equal(publicBuiltin.retellAttempts[0].evaluation.gaps[0].modelStatus, 'resolved')
   assert.equal(publicBuiltin.retellAttempts[0].evaluation.gaps[0].learnerVerdict, 'accepted')
 
@@ -270,8 +274,8 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   const evidenceDue = stored.retellSchedules['node-evidence'].due
 
   let pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 3
-  pack.updatedForVersion = '0.3.1'
+  pack.packRevision = 4
+  pack.updatedForVersion = '0.4.1'
   pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const updated = await store.syncBuiltin({ locale: 'zh' })
@@ -285,18 +289,169 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   started = await store.startRetell({ courseId: course.id, nodeId: 'node-cycle' })
   attempt = (await store.submitRetell({ courseId: course.id, sessionId: started.retellSession.id, text: '新版本也要先回忆再检查。' })).retellAttempt
   pack = structuredClone(pack)
-  pack.packRevision = 4
-  pack.updatedForVersion = '0.3.2'
+  pack.packRevision = 5
+  pack.updatedForVersion = '0.4.2'
   pack.changeSummary.zh = '再次更新。'
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const deferred = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(deferred.builtinSync.action, 'deferred')
-  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 3)
+  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 4)
   await store.failRetellEvaluation({ courseId: course.id, attemptId: attempt.id, code: 'ai-failed' })
   await store.abandonRetell({ courseId: course.id, sessionId: started.retellSession.id })
   const applied = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(applied.builtinSync.action, 'updated')
-  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 4)
+  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 5)
   assert.equal(memory.state.courses.find(item => item.origin === 'builtin').retellSchedules['node-evidence'].due, evidenceDue)
   assert.ok(cycleDue)
+})
+
+test('misconception lifecycle requires a later cold round and lets the learner decide even when the examiner disagrees', async () => {
+  const memory = {}
+  const store = await openStudyStore(storageContext(memory))
+  const course = await seeded(store)
+  const courseId = course.id
+  const firstSession = (await store.startRetell({ courseId, nodeId:'node-cycle' })).retellSession
+  assert.equal(firstSession.mode, 'cold')
+  const first = (await store.submitRetell({ courseId, sessionId:firstSession.id, text:'学习循环是先理解再回忆。' })).retellAttempt
+  const gaps = [
+    { id:'gap-life', kind:'missing', point:'还没有说明为什么要先回忆。', sourceIds:['src-1-c0'], learnerVerdict:'unreviewed', modelStatus:'open' },
+    { id:'gap-dismiss', kind:'imprecise', point:'这条会被学习者忽略。', sourceIds:['src-1-c0'], learnerVerdict:'unreviewed', modelStatus:'open' },
+  ]
+  await store.saveRetellEvaluation({ courseId, attemptId:first.id, evaluation:evaluation({ gaps }) })
+  await store.setRetellGapVerdict({ courseId, attemptId:first.id, gapId:'gap-life', verdict:'accepted' })
+  await store.setRetellGapVerdict({ courseId, attemptId:first.id, gapId:'gap-dismiss', verdict:'dismissed' })
+  let snapshot = await store.snapshot()
+  let derived = snapshot.courses.find(item => item.id === courseId)
+  assert.equal(derived.stats.misconceptionsPending, 1)
+  assert.equal(derived.stats.misconceptionsNeedsWork, 1)
+  assert.equal(derived.stats.misconceptionsAwaitingCheck, 0)
+  assert.equal(derived.misconceptions.items.length, 1)
+  assert.equal(derived.misconceptions.items[0].status, 'needs-work')
+  assert.equal(derived.misconceptions.items[0].canVerify, false)
+  await assert.rejects(() => store.verifyRetellGap({ courseId, gapId:'gap-life', verified:true }), error => error.code === 'retell-verification-unavailable')
+  await assert.rejects(() => store.startRetell({ courseId, nodeId:'node-cycle', mode:'targeted', focusGapIds:['gap-life'] }), error => error.code === 'retell-in-progress')
+  await assert.rejects(() => store.startRetell({ courseId, nodeId:'node-evidence', mode:'targeted', focusGapIds:['gap-life'] }), error => error.code === 'retell-focus-invalid')
+  await store.rateRetell({ courseId, sessionId:firstSession.id, rating:'good' })
+
+  const targeted = (await store.startRetell({ courseId, nodeId:'node-cycle', mode:'targeted', focusGapIds:['gap-life'] })).retellSession
+  assert.equal(targeted.mode, 'targeted')
+  assert.deepEqual(targeted.focusGapIds, ['gap-life'])
+  const repair = (await store.submitRetell({ courseId, sessionId:targeted.id, text:'先回忆能加强之后的提取。' })).retellAttempt
+  let packet = buildRetellExamination(store.courseForAi(courseId), targeted.id, repair.id)
+  assert.deepEqual(packet.trackedGapIds, ['gap-life'])
+  await store.saveRetellEvaluation({ courseId, attemptId:repair.id, evaluation:evaluation({ verdict:'clear', overview:'定向练习里补上了原因。', gaps:[], gapUpdates:[{ gapId:'gap-life', status:'resolved' }] }) })
+  snapshot = await store.snapshot()
+  derived = snapshot.courses.find(item => item.id === courseId)
+  assert.equal(derived.misconceptions.items[0].status, 'awaiting-check')
+  assert.equal(derived.misconceptions.items[0].examinerStatus, 'resolved')
+  assert.equal(derived.misconceptions.items[0].canVerify, false, 'hinted practice cannot qualify as independent evidence')
+  assert.equal(derived.stats.misconceptionsAwaitingCheck, 1)
+  assert.equal(derived.stats.misconceptionsNeedsWork, 0)
+  await assert.rejects(() => store.verifyRetellGap({ courseId, gapId:'gap-life', verified:true }), error => error.code === 'retell-verification-unavailable')
+  await store.rateRetell({ courseId, sessionId:targeted.id, rating:'hard' })
+
+  const cold = (await store.startRetell({ courseId, nodeId:'node-cycle' })).retellSession
+  assert.equal(cold.mode, 'cold')
+  const second = (await store.submitRetell({ courseId, sessionId:cold.id, text:'先尝试回忆再看答案，能帮助之后独立提取。' })).retellAttempt
+  packet = buildRetellExamination(store.courseForAi(courseId), cold.id, second.id)
+  assert.deepEqual(packet.trackedGapIds, ['gap-life'])
+  assert.doesNotMatch(packet.prompt, /gap-dismiss/)
+  await store.saveRetellEvaluation({ courseId, attemptId:second.id, evaluation:evaluation({ verdict:'partial', overview:'考官认为原因还讲得不够完整。', gaps:[], gapUpdates:[{ gapId:'gap-life', status:'open' }] }) })
+  snapshot = await store.snapshot()
+  derived = snapshot.courses.find(item => item.id === courseId)
+  const item = derived.misconceptions.items[0]
+  assert.equal(item.status, 'needs-work')
+  assert.equal(item.examinerStatus, 'open')
+  assert.equal(item.canVerify, true)
+  assert.equal(item.evidence.sessionId, cold.id)
+  assert.equal(item.evidence.answer, '先尝试回忆再看答案，能帮助之后独立提取。')
+  assert.equal(derived.misconceptions.counts.withEvidence, 1)
+  const acceptedAt = Number(derived.revision)
+  await assert.rejects(() => store.verifyRetellGap({ courseId, gapId:'gap-life', verified:true, expectedRevision:acceptedAt - 1 }), error => error.code === 'conflict')
+  const verified = await store.verifyRetellGap({ courseId, gapId:'gap-life', verified:true, expectedRevision:acceptedAt })
+  assert.equal(verified.retellGap.verified, true)
+  const verifiedCourse = verified.courses.find(id => id.id === courseId)
+  assert.equal(verifiedCourse.stats.misconceptionsPending, 0)
+  assert.equal(verifiedCourse.stats.misconceptionsVerified, 1)
+  assert.equal(verifiedCourse.misconceptions.items[0].status, 'verified')
+  assert.equal(verifiedCourse.misconceptions.items[0].verifiedBySessionId, cold.id)
+  assert.deepEqual(packet.trackedGapIds, ['gap-life'])
+
+  await store.rateRetell({ courseId, sessionId:cold.id, rating:'good' })
+  const later = (await store.startRetell({ courseId, nodeId:'node-cycle' })).retellSession
+  const third = (await store.submitRetell({ courseId, sessionId:later.id, text:'我会先回忆再核对。' })).retellAttempt
+  packet = buildRetellExamination(store.courseForAi(courseId), later.id, third.id)
+  assert.deepEqual(packet.trackedGapIds, [], 'verified gaps leave the examiner checklist')
+  const undone = await store.verifyRetellGap({ courseId, gapId:'gap-life', verified:false, expectedRevision:memory.state.courses.find(item => item.id === courseId).revision })
+  assert.equal(undone.courses.find(id => id.id === courseId).misconceptions.items[0].canVerify, true)
+  await store.setRetellGapVerdict({ courseId, attemptId:first.id, gapId:'gap-life', verdict:'dismissed' })
+  snapshot = await store.snapshot()
+  derived = snapshot.courses.find(item => item.id === courseId)
+  assert.equal(derived.stats.misconceptionsPending, 0)
+  assert.equal(derived.stats.misconceptionsVerified, 0)
+  assert.deepEqual(derived.misconceptions.items, [])
+  assert.equal(memory.state.schemaVersion, 4)
+})
+
+test('v0.3 accepted gaps migrate conservatively and become verifiable only after a new cold round', async () => {
+  const memory = {}
+  let store = await openStudyStore(storageContext(memory))
+  const course = await seeded(store)
+  const courseId = course.id
+  const session = (await store.startRetell({ courseId, nodeId:'node-evidence' })).retellSession
+  const answer = (await store.submitRetell({ courseId, sessionId:session.id, text:'一次答对就算掌握。' })).retellAttempt
+  await store.saveRetellEvaluation({ courseId, attemptId:answer.id, evaluation:evaluation({ gaps:[{ id:'gap-old', kind:'misconception', point:'一次答对并不等于掌握。', sourceIds:['src-1-c0'], learnerVerdict:'unreviewed', modelStatus:'open' }] }) })
+  await store.setRetellGapVerdict({ courseId, attemptId:answer.id, gapId:'gap-old', verdict:'accepted' })
+  await store.rateRetell({ courseId, sessionId:session.id, rating:'again' })
+  const raw = JSON.parse(JSON.stringify(memory.state))
+  raw.schemaVersion = 3
+  const oldCourse = raw.courses.find(item => item.id === courseId)
+  const gap = oldCourse.retellAttempts.find(item => item.id === answer.id).evaluation.gaps[0]
+  gap.modelStatus = 'resolved'
+  delete gap.learnerVerdictAt
+  delete gap.learnerVerdictRevision
+  delete gap.learnerVerifiedAt
+  delete oldCourse.retellSessions.find(item => item.id === session.id).startRevision
+  memory.state = raw
+  store = await openStudyStore(storageContext(memory))
+  let snapshot = await store.snapshot()
+  let derived = snapshot.courses.find(item => item.id === courseId)
+  assert.equal(derived.misconceptions.items[0].status, 'awaiting-check')
+  assert.equal(derived.misconceptions.items[0].canVerify, false, 'legacy model-resolved is not proof')
+  await assert.rejects(() => store.verifyRetellGap({ courseId, gapId:'gap-old', verified:true }), error => error.code === 'retell-verification-unavailable')
+  const fresh = (await store.startRetell({ courseId, nodeId:'node-evidence' })).retellSession
+  assert.equal(memory.state.schemaVersion, 4)
+  const recheck = (await store.submitRetell({ courseId, sessionId:fresh.id, text:'至少两个不同题目最近答对，而且最近一次正确，才算掌握。' })).retellAttempt
+  await store.saveRetellEvaluation({ courseId, attemptId:recheck.id, evaluation:evaluation({ verdict:'clear', overview:'这次说清了掌握条件。', gaps:[], gapUpdates:[{ gapId:'gap-old', status:'resolved' }] }) })
+  snapshot = await store.snapshot()
+  derived = snapshot.courses.find(item => item.id === courseId)
+  assert.equal(derived.misconceptions.items[0].canVerify, true)
+  const verified = await store.verifyRetellGap({ courseId, gapId:'gap-old', verified:true })
+  assert.equal(verified.courses.find(item => item.id === courseId).misconceptions.items[0].status, 'verified')
+})
+
+test('a changed built-in retell version removes old-version gaps from the active notebook while keeping history', async () => {
+  const memory = {}
+  let store = await openStudyStore(storageContext(memory))
+  let course = await seeded(store)
+  const courseId = course.id
+  const session = (await store.startRetell({ courseId, nodeId:'node-cycle' })).retellSession
+  const answer = (await store.submitRetell({ courseId, sessionId:session.id, text:'只讲了一半。' })).retellAttempt
+  await store.saveRetellEvaluation({ courseId, attemptId:answer.id, evaluation:evaluation() })
+  await store.setRetellGapVerdict({ courseId, attemptId:answer.id, gapId:'gap-test-1', verdict:'accepted' })
+  await store.rateRetell({ courseId, sessionId:session.id, rating:'good' })
+  assert.equal((await store.snapshot()).courses.find(item => item.id === courseId).stats.misconceptionsPending, 1)
+  const pack = structuredClone(loadBuiltinPack())
+  pack.packRevision = 4
+  pack.updatedForVersion = '0.4.1'
+  pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
+  store = await openStudyStore(storageContext(memory), { builtinPack:pack })
+  const updated = await store.syncBuiltin({ locale:'zh' })
+  assert.equal(updated.builtinSync.action, 'updated')
+  const derived = updated.courses.find(item => item.id === courseId)
+  assert.equal(derived.stats.misconceptionsPending, 0)
+  assert.deepEqual(derived.misconceptions.items, [])
+  assert.equal(derived.retellAttempts.length, 1)
+  assert.equal(derived.retellAttempts[0].evaluation.gaps[0].learnerVerdict, 'accepted')
+  await assert.rejects(() => store.startRetell({ courseId, nodeId:'node-cycle', mode:'targeted', focusGapIds:['gap-test-1'] }), error => error.code === 'retell-in-progress' || error.code === 'retell-focus-invalid')
 })

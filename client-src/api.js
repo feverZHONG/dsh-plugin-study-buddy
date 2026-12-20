@@ -106,6 +106,7 @@
       answerRetell: body => apiRequest('/retell/answer', { method: 'POST', body }),
       evaluateRetell: (body, signal) => apiRequest('/retell/evaluate', { method: 'POST', body, signal }),
       gapRetell: body => apiRequest('/retell/gap', { method: 'POST', body }),
+      verifyRetellGap: body => apiRequest('/retell/verify', { method: 'POST', body }),
       rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
       tutor: (body, onEvent, signal) => streamRequest('/tutor', body, onEvent, signal),
