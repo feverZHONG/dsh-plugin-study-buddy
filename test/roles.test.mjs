@@ -84,3 +84,60 @@ test('persona projection drops prompt, background, and relationship for the ment
   assert.deepEqual(Object.keys(projectRolePersona(raw, 'mentor')).sort(), ['name', 'selfAddress', 'speechStyle', 'userAddress'])
   assert.deepEqual(Object.keys(projectRolePersona(raw, 'companion')).sort(), ['catchphrases', 'identity', 'name', 'personalitySurface', 'relationship', 'selfAddress', 'speechStyle', 'userAddress'])
 })
+
+test('reading coach may explain the visible chapter but still receives no hidden evidence and cannot formally grade', () => {
+  const pure = buildCompanionPrompt(snapshot(), {
+    courseId: 'course-1', nodeId: 'node-1', messages: [{ role: 'user', text: '说说感受' }],
+  })
+  const coach = buildCompanionPrompt(snapshot(), {
+    courseId: 'course-1', nodeId: 'node-1', mode: 'coach', messages: [{ role: 'user', text: '帮我总结并给个复述提纲' }],
+  })
+  assert.equal(pure.mode, 'companion')
+  assert.match(pure.system, /Forbidden: summarize the chapter/)
+  assert.equal(coach.mode, 'coach')
+  assert.match(coach.system, /Reading coach mode/)
+  assert.match(coach.system, /brief outline/)
+  assert.match(coach.system, /never supplies evidence/)
+  assert.match(coach.prompt, /Visible chapter text only/)
+  const all = `${coach.system}\n${coach.prompt}`
+  for (const hidden of ['Hidden misconception', 'FSRS_PRIVATE_VALUE', 'You noticed the bell rings late', 'An unrelated passage']) {
+    assert.equal(all.includes(hidden), false, `reading coach leaked ${hidden}`)
+  }
+})
+
+test('active targeted practice can be reviewed, but active cold and variant rounds remain closed', () => {
+  const targeted = snapshot('active')
+  targeted.courses[0].retellSessions[0].mode = 'targeted'
+  const { system, prompt, context } = buildMentorPrompt(targeted, {
+    courseId: 'course-1', sessionId: 'session-1', messages: [{ role: 'user', text: '为什么算遗漏？' }],
+  })
+  assert.equal(context, 'frozen')
+  assert.match(prompt, /ongoing targeted practice round/)
+  assert.match(prompt, /practice only and never independent evidence/)
+  assert.match(system, /after at least one assessed answer/)
+  assert.throws(() => buildMentorPrompt(snapshot('active'), {
+    courseId: 'course-1', sessionId: 'session-1', messages: [{ role: 'user', text: '为什么？' }],
+  }), error => error.code === 'role-review-not-ready')
+})
+
+test('chapter mentor context adds only the current node explanation and its sources', () => {
+  const data = snapshot()
+  data.courses[0].nodes[0].sourceIds = ['chunk-1', 'chunk-2']
+  data.courses[0].chunks.push({ id: 'chunk-2', text: 'Extra current-chapter passage.' })
+  const frozen = buildMentorPrompt(data, {
+    courseId: 'course-1', sessionId: 'session-1', messages: [{ role: 'user', text: '解释一下' }],
+  })
+  const chapter = buildMentorPrompt(data, {
+    courseId: 'course-1', sessionId: 'session-1', context: 'chapter', messages: [{ role: 'user', text: '这一节整体在讲什么？' }],
+  })
+  assert.equal(frozen.context, 'frozen')
+  assert.equal(Object.prototype.hasOwnProperty.call(frozen, 'prompt'), true)
+  assert.match(chapter.system, /Additional material from the current chapter/)
+  assert.equal(chapter.context, 'chapter')
+  assert.match(chapter.prompt, /Chapter summary: The bell rings late\./)
+  assert.match(chapter.prompt, /Chapter explanation:\nVisible chapter text only\./)
+  assert.match(chapter.prompt, /Extra current-chapter passage\./)
+  assert.equal(chapter.prompt.includes('An unrelated passage'), false)
+  assert.equal(chapter.prompt.includes('FSRS_PRIVATE_VALUE'), false)
+  assert.equal(chapter.prompt.includes('companion chat'), false)
+})

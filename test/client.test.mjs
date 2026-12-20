@@ -116,3 +116,35 @@ test('reading position prefers the local bookmark, lets an active retell win, an
   assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-1.session-1'), null)
   assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-10.session-1'), '[]')
 })
+
+test('role bindings migrate from v1 with conservative defaults and keep v2 tuning choices', () => {
+  const storage = makeStorage()
+  const client = loadClient(storage).__test
+  storage.setItem('dsh.study-buddy.roles.v1', JSON.stringify({ companionId:'companion-a', mentorId:'mentor-b' }))
+  assert.deepEqual(JSON.parse(JSON.stringify(client.loadRoleBindings())), {
+    companionId:'companion-a', mentorId:'mentor-b', examinerId:null, companionMode:'companion', mentorContext:'frozen',
+  })
+  client.saveRoleBindings({ companionId:'companion-a', mentorId:'mentor-b', examinerId:'examiner-c', companionMode:'coach', mentorContext:'chapter' })
+  assert.deepEqual(JSON.parse(JSON.stringify(client.loadRoleBindings())), {
+    companionId:'companion-a', mentorId:'mentor-b', examinerId:'examiner-c', companionMode:'coach', mentorContext:'chapter',
+  })
+  assert.deepEqual(JSON.parse(JSON.stringify(client.normalizeRoleBindings({ companionMode:'unknown', mentorContext:'unknown' }))), {
+    companionId:null, mentorId:null, examinerId:null, companionMode:'companion', mentorContext:'frozen',
+  })
+})
+
+test('mentor sessions allow an active targeted practice after assessment but not an active cold or variant round', () => {
+  const client = loadClient().__test
+  const assessed = { sessionId:'session-1', status:'assessed', evaluation:{ gaps:[] } }
+  const base = { retellAttempts:[assessed] }
+  for (const [status, mode, expected] of [
+    ['completed', 'cold', true],
+    ['active', 'targeted', true],
+    ['active', 'cold', false],
+    ['active', 'variant', false],
+    ['abandoned', 'targeted', false],
+  ]) {
+    const sessions = client.mentorReviewSessions({ ...base, retellSessions:[{ id:'session-1', status, mode, nodeId:'n', startedAt:'2026-12-21T00:00:00Z' }] })
+    assert.equal(sessions.length > 0, expected, `${status}/${mode}`)
+  }
+})

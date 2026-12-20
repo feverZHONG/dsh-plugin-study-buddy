@@ -397,28 +397,108 @@ function round1(value) {
       'story.noRetellPoint':'This is a chapter overview or grouping. Choose a concrete point to retell.',
     })
 
-    const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v1'
+    Object.assign(DICTIONARY.zh, {
+      'role.title':'角色、档位与三套呈现',
+      'role.kicker':'可选 · 默认保守',
+      'role.lead':'同行者陪伴或共读辅导，导师按需选择上下文，考官只换呈现。档位与角色都可分别选择，也可以复用同一个人设。',
+      'role.boundary':'可调的是体验：同行者能否讲解、导师能看多少当前章节、反馈由谁呈现。不可调的是证据：考官评分核心固定，同行者与导师不判正式对错、不确认、不改排期；作答期间辅助仍退场。',
+      'role.savedLocally':'角色、档位只保存在此浏览器，不写入课程或学习档案',
+      'role.companionDesc':'只在书页出现；档位决定能否讲解，合卷时退场。绝不判正式对错或写证据。',
+      'role.mentorDesc':'固定考官先给出参考；轮后，或进行中的带提示陪练轮已评估后，导师才解释。不改判、不确认。',
+      'role.companionModeLabel':'同行者档位',
+      'role.companionMode.companion':'纯陪伴（默认）',
+      'role.companionMode.coach':'共读辅导',
+      'role.companionModeNote.companion':'只聊感受、联想与停顿；不总结、不解释、不出复述提纲。',
+      'role.companionModeNote.coach':'可总结／讲解当前显示章节、回答事实问题、做低风险理解检查；先听你的想法再给简短复述提纲。不整段代写，不判正式对错。仍只在书页，合卷时隐藏。',
+      'role.companionCoachBadge':'同行者 · 共读辅导',
+      'companion.scopeCoach':'共读辅导 · 只在这段阅读陪你：可讲解当前显示章节，但不读考官反馈、误解或排期，不判正式对错、不代写整段复述。合卷与复验时这里会收起。',
+      'companion.introHintCoach':'可以问这一章讲了什么、请它解释或检查理解；需要复述提纲时，先说说你自己的要点。',
+      'companion.placeholderCoach':'想理解这一章哪里，或需要一个复述提纲？',
+      'role.mentorContextLabel':'导师上下文',
+      'role.mentorContext.frozen':'只用考官参考范围（默认）',
+      'role.mentorContext.chapter':'加入当前章节全文',
+      'role.mentorContextNote.frozen':'只给冻结回答、考官参考与被引用的原文。',
+      'role.mentorContextNote.chapter':'额外给当前节点的概述、详解与来源，仍不读其他章节、同伴聊天或排期。只有发送时才会把这些内容交给模型。',
+      'role.examinerTitle':'考官呈现',
+      'role.examinerDesc':'只自定义反馈卡的名字与头像；评分核心固定，无工具、严格结构化输出与引用校验。',
+      'role.examinerPick':'谁的名字出现在考官反馈上',
+      'role.examinerNeutral':'中性考官（默认）',
+      'role.examinerNote':'人设的 prompt、背景、语气不送入考官请求；它不参与评分，也不改变结论。',
+      'role.examinerChosen':'考官呈现：{name}。只影响反馈卡的呈现，不进入评分。',
+      'role.examinerDefault':'中性考官；评分规则保持固定。',
+      'retell.examinerReference':'考官参考 · {name}',
+      'mentor.scopeChapter':'含当前章节全文的复盘：只在本轮结束后，或进行中的带提示陪练已评估后开放。会读冻结回答、考官参考、必要原文与当前节点概述／详解／来源；不读其他章节、同伴聊天或排期。不改判、不确认、不改排期。',
+      'mentor.activePractice':'这一轮是进行中的带提示练习轮；复盘不会使它变成独立证据，也不会改变本轮后续作答的性质。',
+      'mentor.inProgress':'进行中 · 仍不计独立证据',
+    })
+
+    Object.assign(DICTIONARY.en, {
+      'role.title':'Roles, modes, and presentation',
+      'role.kicker':'Optional · conservative by default',
+      'role.lead':'A companion to accompany or coach, a mentor with configurable context, and an examiner whose presentation can change. Choose each independently or reuse one persona.',
+      'role.boundary':'You can tune the experience: whether the companion explains, how much of the current chapter the mentor sees, and who presents feedback. You cannot tune evidence: the examiner core is fixed; companion and mentor never give formal grades, confirm gaps, or change schedules; support still steps away during answer attempts.',
+      'role.savedLocally':'Roles and modes stay in this browser only; they are not saved to courses or the study archive',
+      'role.companionDesc':'Appears only on Pages; the mode decides whether it may explain, and it steps away for a retell. Never gives formal grades or writes evidence.',
+      'role.mentorDesc':'The fixed examiner gives the reference; the mentor explains after the round, or after an assessed answer in an ongoing targeted practice round. No re-grading or confirming.',
+      'role.companionModeLabel':'Companion mode',
+      'role.companionMode.companion':'Pure companion (default)',
+      'role.companionMode.coach':'Reading coach',
+      'role.companionModeNote.companion':'Talk about feelings, associations, and pauses only; no summaries, explanations, or retelling outlines.',
+      'role.companionModeNote.coach':'May summarize or explain the visible chapter, answer factual questions, give low-stakes comprehension checks, and offer a brief retelling outline after inviting your own points. No full ghost-written answer, no formal grading. Still Pages only and hidden for retells.',
+      'role.companionCoachBadge':'Companion · Reading coach',
+      'companion.scopeCoach':'Reading coach · here only while reading: may explain the currently displayed chapter, but never reads examiner feedback, misconceptions, or scheduling, never formally grades, and never writes a full retelling. This panel closes for retell and retests.',
+      'companion.introHintCoach':'Ask what this chapter means, request an explanation, or check your understanding. For a retelling outline, first share your own key points.',
+      'companion.placeholderCoach':'What would you like explained, or would you like a retelling outline?',
+      'role.mentorContextLabel':'Mentor context',
+      'role.mentorContext.frozen':'Examiner reference only (default)',
+      'role.mentorContext.chapter':'Add the current chapter',
+      'role.mentorContextNote.frozen':'Only frozen answers, examiner reference, and cited passages.',
+      'role.mentorContextNote.chapter':'Adds the current node’s summary, explanation, and sources; still no other chapters, companion chat, or scheduling. Content is sent to the model only when you send a message.',
+      'role.examinerTitle':'Examiner presentation',
+      'role.examinerDesc':'Customize only the name and avatar on feedback cards; the grading core stays fixed with no tools, strict structured output, and citation validation.',
+      'role.examinerPick':'Whose name appears on examiner feedback',
+      'role.examinerNeutral':'Neutral examiner (default)',
+      'role.examinerNote':'Persona prompt, background, and tone never enter the examiner request; it takes no part in grading and cannot change conclusions.',
+      'role.examinerChosen':'Examiner presentation: {name}. Affects feedback-card presentation only, not grading.',
+      'role.examinerDefault':'Neutral examiner; grading rules stay fixed.',
+      'retell.examinerReference':'Examiner reference · {name}',
+      'mentor.scopeChapter':'Review with the full current chapter: opens after the round, or after an assessed answer in an ongoing targeted practice. Reads frozen answers, examiner reference, cited passages, and the current node’s summary/explanation/sources; never other chapters, companion chat, or scheduling. No re-grading, confirming, or schedule changes.',
+      'mentor.activePractice':'This is an ongoing targeted practice round. Review chat neither turns it into independent evidence nor changes the nature of later answers in this round.',
+      'mentor.inProgress':'In progress · still not independent evidence',
+    })
+
+    const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v2'
+    const LEGACY_ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v1'
     const ROLE_THREAD_LIMIT = 36
     const ROLE_MESSAGE_LIMIT = 2400
+    const ROLE_COMPANION_MODES = ['companion', 'coach']
+    const ROLE_MENTOR_CONTEXTS = ['frozen', 'chapter']
 
     function cleanRoleText(value, max = 320) {
       return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ').trim().slice(0, max)
     }
 
+    function normalizeRoleBindings(raw) {
+      return {
+        companionId: typeof raw?.companionId === 'string' ? raw.companionId : null,
+        mentorId: typeof raw?.mentorId === 'string' ? raw.mentorId : null,
+        examinerId: typeof raw?.examinerId === 'string' ? raw.examinerId : null,
+        companionMode: ROLE_COMPANION_MODES.includes(raw?.companionMode) ? raw.companionMode : 'companion',
+        mentorContext: ROLE_MENTOR_CONTEXTS.includes(raw?.mentorContext) ? raw.mentorContext : 'frozen',
+      }
+    }
+
     function loadRoleBindings() {
       try {
-        const raw = JSON.parse(window.localStorage.getItem(ROLE_BINDINGS_KEY) || 'null')
-        return {
-          companionId: typeof raw?.companionId === 'string' ? raw.companionId : null,
-          mentorId: typeof raw?.mentorId === 'string' ? raw.mentorId : null,
-        }
+        const raw = JSON.parse(window.localStorage.getItem(ROLE_BINDINGS_KEY) || window.localStorage.getItem(LEGACY_ROLE_BINDINGS_KEY) || 'null')
+        return normalizeRoleBindings(raw)
       } catch {
-        return { companionId:null, mentorId:null }
+        return normalizeRoleBindings(null)
       }
     }
 
     function saveRoleBindings(bindings) {
-      try { window.localStorage.setItem(ROLE_BINDINGS_KEY, JSON.stringify(bindings)) } catch { /* optional local preference */ }
+      try { window.localStorage.setItem(ROLE_BINDINGS_KEY, JSON.stringify(normalizeRoleBindings(bindings))) } catch { /* optional local preference */ }
     }
 
     async function loadPersonaDirectory() {
@@ -513,6 +593,7 @@ function round1(value) {
       const optionLabel = persona => persona.origin ? `${persona.name} · ${persona.origin}` : persona.name
       const companion = findRolePersona(directory.personas, bindings.companionId)
       const mentor = findRolePersona(directory.personas, bindings.mentorId)
+      const examiner = findRolePersona(directory.personas, bindings.examinerId)
       return h('div', { className:'sb-roleOverlay', role:'dialog', 'aria-modal':'true', 'aria-label':t('role.title') },
         h('div', { className:'sb-roleModal' },
           h('header', { className:'sb-roleHead' },
@@ -534,6 +615,11 @@ function round1(value) {
                     h('select', { className:'sb-select', value:bindings.companionId ?? '', onChange:event => setBinding('companionId', event.target.value || null) },
                       h('option', { value:'' }, t('role.companionOff')),
                       directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
+                  h('label', { className:'sb-field' }, h('span', null, t('role.companionModeLabel')),
+                    h('select', { className:'sb-select', value:bindings.companionMode ?? 'companion', onChange:event => setBinding('companionMode', event.target.value) },
+                      h('option', { value:'companion' }, t('role.companionMode.companion')),
+                      h('option', { value:'coach' }, t('role.companionMode.coach')))),
+                  h('p', { className:'sb-roleHint' }, bindings.companionMode === 'coach' ? t('role.companionModeNote.coach') : t('role.companionModeNote.companion')),
                   companion ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionChosen', { name:companion.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionNone'))),
                 h('section', { className:'sb-roleSlot' },
                   h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:mentor, name:t('role.mentorNeutral'), size:40 }), h('div', null, h('h3', null, t('role.mentorTitle')), h('p', { className:'sb-small sb-muted' }, t('role.mentorDesc')))),
@@ -541,7 +627,20 @@ function round1(value) {
                     h('select', { className:'sb-select', value:bindings.mentorId ?? '', onChange:event => setBinding('mentorId', event.target.value || null) },
                       h('option', { value:'' }, t('role.mentorNeutral')),
                       directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
-                  mentor ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorChosen', { name:mentor.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorDefault')))))
+                  h('label', { className:'sb-field' }, h('span', null, t('role.mentorContextLabel')),
+                    h('select', { className:'sb-select', value:bindings.mentorContext ?? 'frozen', onChange:event => setBinding('mentorContext', event.target.value) },
+                      h('option', { value:'frozen' }, t('role.mentorContext.frozen')),
+                      h('option', { value:'chapter' }, t('role.mentorContext.chapter')))),
+                  h('p', { className:'sb-roleHint' }, bindings.mentorContext === 'chapter' ? t('role.mentorContextNote.chapter') : t('role.mentorContextNote.frozen')),
+                  mentor ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorChosen', { name:mentor.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorDefault'))),
+                h('section', { className:'sb-roleSlot sb-roleSlotWide' },
+                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:examiner, name:t('role.examinerNeutral'), size:40 }), h('div', null, h('h3', null, t('role.examinerTitle')), h('p', { className:'sb-small sb-muted' }, t('role.examinerDesc')))),
+                  h('label', { className:'sb-field' }, h('span', null, t('role.examinerPick')),
+                    h('select', { className:'sb-select', value:bindings.examinerId ?? '', onChange:event => setBinding('examinerId', event.target.value || null) },
+                      h('option', { value:'' }, t('role.examinerNeutral')),
+                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
+                  h('p', { className:'sb-roleHint' }, t('role.examinerNote')),
+                  examiner ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.examinerChosen', { name:examiner.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.examinerDefault')))))
             : null),
           h('footer', { className:'sb-roleFoot' },
             h('span', { className:'sb-small sb-muted' }, available ? t('role.savedLocally') : t('role.optional')),
@@ -554,7 +653,7 @@ function round1(value) {
         h('div', { style:{ minWidth:0 } }, h('span', { className:'sb-small sb-muted' }, roleLabel), h('strong', null, persona?.name || fallbackName)))
     }
 
-    function CompanionDock({ course, nodeId, persona, t, onClose }) {
+    function CompanionDock({ course, nodeId, persona, mode = 'companion', t, onClose }) {
       const key = roleThreadKey(course.id, 'companion')
       const [messages, setMessages] = useState(() => loadRoleThread(key))
       const [draft, setDraft] = useState('')
@@ -572,7 +671,7 @@ function round1(value) {
         setBusy(true)
         setError(null)
         try {
-          const data = await studyApi.companionChat({ courseId:course.id, nodeId, messages:next, persona:projectRolePersona(persona, 'companion') })
+          const data = await studyApi.companionChat({ courseId:course.id, nodeId, mode, messages:next, persona:projectRolePersona(persona, 'companion') })
           const all = [...next, { role:'assistant', text:data.reply }]
           setMessages(all)
           saveRoleThread(key, all)
@@ -584,13 +683,13 @@ function round1(value) {
       }
       return h('aside', { className:'sb-roleDock sb-companionDock', 'aria-label':t('companion.title', { name:persona.name }) },
         h('header', { className:'sb-roleDockHead' },
-          h(RoleIdentity, { persona, fallbackName:t('role.companionNeutral'), roleLabel:t('role.companionBadge') }),
+          h(RoleIdentity, { persona, fallbackName:t('role.companionNeutral'), roleLabel:mode === 'coach' ? t('role.companionCoachBadge') : t('role.companionBadge') }),
           h('div', { className:'sb-roleDockActions' },
             messages.length > 0 ? h('button', { type:'button', className:'sb-roleClear', onClick:() => { if (window.confirm(t('role.clearConfirm'))) { setMessages([]); saveRoleThread(key, []); setError(null) } } }, t('role.clear')) : null,
             h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×'))),
-        h('p', { className:'sb-roleDockNote' }, t('companion.scope')),
+        h('p', { className:'sb-roleDockNote' }, t(mode === 'coach' ? 'companion.scopeCoach' : 'companion.scope')),
         h('div', { className:'sb-roleThread', role:'log', 'aria-live':'polite' },
-          messages.length === 0 ? h('div', { className:'sb-roleIntro' }, h(PersonaAvatar, { persona, size:46 }), h('p', null, t('companion.intro', { name:persona.name })), h('p', { className:'sb-small sb-muted' }, t('companion.introHint'))) : null,
+          messages.length === 0 ? h('div', { className:'sb-roleIntro' }, h(PersonaAvatar, { persona, size:46 }), h('p', null, t('companion.intro', { name:persona.name })), h('p', { className:'sb-small sb-muted' }, t(mode === 'coach' ? 'companion.introHintCoach' : 'companion.introHint'))) : null,
           messages.map((message, index) => h('div', { key:index, className:classNames('sb-roleMsg', message.role === 'user' && 'sb-roleMsgUser') },
             message.role === 'assistant' ? h(PersonaAvatar, { persona, name:persona.name, size:24 }) : null,
             h('div', { className:'sb-roleBubble' }, h('span', { className:'sb-small sb-muted' }, message.role === 'user' ? t('role.you') : persona.name), h('p', null, message.text)))),
@@ -598,19 +697,21 @@ function round1(value) {
           h('div', { ref:endRef })),
         error ? h('div', { className:'sb-roleError', role:'alert' }, error) : null,
         h('div', { className:'sb-roleCompose' },
-          h('textarea', { className:'sb-textarea', rows:2, maxLength:ROLE_MESSAGE_LIMIT, placeholder:t('companion.placeholder'), value:draft, disabled:busy, onChange:event => { setDraft(event.target.value); if (error) setError(null) }, onKeyDown:event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void send() } } }),
+          h('textarea', { className:'sb-textarea', rows:2, maxLength:ROLE_MESSAGE_LIMIT, placeholder:t(mode === 'coach' ? 'companion.placeholderCoach' : 'companion.placeholder'), value:draft, disabled:busy, onChange:event => { setDraft(event.target.value); if (error) setError(null) }, onKeyDown:event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void send() } } }),
           h('div', { className:'sb-row', style:{ justifyContent:'space-between' } }, h('span', { className:'sb-small sb-muted' }, t('role.localDraft')), h(Btn, { variant:'primary', small:true, disabled:busy || !draft.trim(), onClick:() => void send() }, busy ? t('companion.thinkingShort') : t('role.send')))))
     }
 
-    function completedMentorSessions(course) {
+    function mentorReviewSessions(course) {
       const attempts = course.retellAttempts ?? []
-      return (course.retellSessions ?? []).filter(session => session.status === 'completed'
-        && attempts.some(attempt => attempt.sessionId === session.id && attempt.status === 'assessed' && attempt.evaluation))
+      return (course.retellSessions ?? []).filter(session => {
+        const reviewable = session.status === 'completed' || (session.status === 'active' && session.mode === 'targeted')
+        return reviewable && attempts.some(attempt => attempt.sessionId === session.id && attempt.status === 'assessed' && attempt.evaluation)
+      })
         .slice().sort((a, b) => String(b.endedAt || b.startedAt).localeCompare(String(a.endedAt || a.startedAt)))
     }
 
-    function MentorDock({ course, persona, t, language, onClose }) {
-      const sessions = completedMentorSessions(course)
+    function MentorDock({ course, persona, context = 'frozen', t, language, onClose }) {
+      const sessions = mentorReviewSessions(course)
       const [sessionId, setSessionId] = useState(sessions[0]?.id ?? null)
       const key = roleThreadKey(course.id, 'mentor', sessionId ?? 'none')
       const [messages, setMessages] = useState(() => loadRoleThread(key))
@@ -632,7 +733,7 @@ function round1(value) {
         setBusy(true)
         setError(null)
         try {
-          const data = await studyApi.mentorChat({ courseId:course.id, sessionId, messages:next, persona:projectRolePersona(persona, 'mentor') })
+          const data = await studyApi.mentorChat({ courseId:course.id, sessionId, context, messages:next, persona:projectRolePersona(persona, 'mentor') })
           const all = [...next, { role:'assistant', text:data.reply }]
           setMessages(all)
           saveRoleThread(key, all)
@@ -649,12 +750,13 @@ function round1(value) {
           h('div', { className:'sb-roleDockActions' },
             messages.length > 0 ? h('button', { type:'button', className:'sb-roleClear', onClick:() => { if (window.confirm(t('role.clearConfirm'))) { setMessages([]); saveRoleThread(key, []); setError(null) } } }, t('role.clear')) : null,
             h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×'))),
-        h('p', { className:'sb-roleDockNote' }, t('mentor.scope')),
+        h('p', { className:'sb-roleDockNote' }, t(context === 'chapter' ? 'mentor.scopeChapter' : 'mentor.scope')),
         sessions.length === 0 ? h('div', { className:'sb-roleIntro' }, h('p', null, t('mentor.empty')), h('p', { className:'sb-small sb-muted' }, t('mentor.emptyHint'))) :
           h(React.Fragment, null,
             h('label', { className:'sb-field sb-mentorPick' }, h('span', null, t('mentor.pickRound')),
-              h('select', { className:'sb-select', value:sessionId ?? '', onChange:event => setSessionId(event.target.value) }, sessions.map(session => h('option', { key:session.id, value:session.id }, `${course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt} · ${retellDate(session.endedAt || session.startedAt, language)}`)))),
+              h('select', { className:'sb-select', value:sessionId ?? '', onChange:event => setSessionId(event.target.value) }, sessions.map(session => h('option', { key:session.id, value:session.id }, `${course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt}${session.status === 'active' ? ` · ${t('mentor.inProgress')}` : ''} · ${retellDate(session.endedAt || session.startedAt, language)}`)))),
             current ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('mentor.mode', { mode:t(`mentor.mode.${current.mode === 'variant' ? 'variant' : current.mode === 'targeted' ? 'targeted' : 'cold'}`) })) : null,
+            current?.status === 'active' ? h('p', { className:'sb-roleHint' }, t('mentor.activePractice')) : null,
             h('div', { className:'sb-roleThread', role:'log', 'aria-live':'polite' },
               messages.length === 0 ? h('div', { className:'sb-roleIntro' }, h(PersonaAvatar, { persona, size:46 }), h('p', null, t('mentor.intro')), h('p', { className:'sb-small sb-muted' }, t('mentor.introHint'))) : null,
               messages.map((message, index) => h('div', { key:index, className:classNames('sb-roleMsg', message.role === 'user' && 'sb-roleMsgUser') },
@@ -1256,6 +1358,8 @@ function round1(value) {
 .sb-roleNotice p { margin:4px 0 10px; color:var(--dsw-alias-label-secondary); font-size:12px; }
 .sb-roleGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
 .sb-roleSlot { min-width:0; padding:14px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-base); display:flex; flex-direction:column; gap:11px; }
+.sb-roleSlotWide { grid-column:1 / -1; }
+.sb-roleHint { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
 .sb-roleSlotHead { display:flex; gap:9px; align-items:flex-start; }
 .sb-roleSlotHead h3 { margin:0; font-size:14px; }
 .sb-roleSlotHead p { margin:2px 0 0; }
@@ -1278,6 +1382,7 @@ function round1(value) {
 .sb-roleCompose { flex:none; display:flex; flex-direction:column; gap:6px; padding-top:9px; border-top:1px solid var(--dsw-alias-border-l1); }
 .sb-roleCompose .sb-textarea { min-height:62px; resize:vertical; font-size:13px; }
 .sb-mentorPick { flex:none; }
+.sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
 
 @media (max-width: 1100px) {
   .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }
@@ -2510,10 +2615,13 @@ function round1(value) {
       return `dsh.study-buddy.retell-draft.v1.${courseId}.${sessionId}`
     }
 
-    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite }) {
+    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
       const evaluation = attempt.evaluation
       if (!evaluation) return null
       return h('div', { className:'sb-retellFeedback' },
+        h('div', { className:'sb-retellExaminer' },
+          examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
+          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') }))),
         h('div', { className:'sb-retellVerdict' }, t(`retell.verdict.${evaluation.verdict}`)),
         h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, evaluation.overview),
         evaluation.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
@@ -2539,7 +2647,7 @@ function round1(value) {
         h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')))
     }
 
-    function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite }) {
+    function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
       const waiting = attempt.status === 'waiting'
       const failed = attempt.status === 'failed'
       return h('article', { className:'sb-retellAttempt' },
@@ -2548,7 +2656,7 @@ function round1(value) {
           h('span', { className:'sb-small sb-muted' }, retellDate(attempt.createdAt, course.language))),
         h('div', { className:'sb-small sb-muted' }, t('retell.yourExplanation')),
         h('p', { className:'sb-prose sb-retellAnswer' }, attempt.text),
-        attempt.status === 'assessed' ? h(RetellFeedback, { course, attempt, t, editable:active && editable, gapBusy, onGap, onCite }) : null,
+        attempt.status === 'assessed' ? h(RetellFeedback, { course, attempt, t, editable:active && editable, gapBusy, onGap, onCite, examiner }) : null,
         waiting ? h('div', { className:'sb-retellWaiting' },
           active && busy === 'evaluate' ? h(React.Fragment, null,
             h(Spinner, { label:t('retell.evaluating') }),
@@ -2562,7 +2670,7 @@ function round1(value) {
             h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:onRetry }, t('retell.retry'))) : null) : null)
     }
 
-    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null }) {
+    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null }) {
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellHomeBar' },
           readOnly ? h(Btn, { variant:'ghost', small:true, onClick:onBack }, `← ${t('common.back')}`) : null,
@@ -2572,12 +2680,12 @@ function round1(value) {
         attempts.length === 0 ? h('p', { className:'sb-muted' }, t('retell.historyEmpty')) :
           h('div', { className:'sb-retellHistory' }, attempts.map(attempt => h(RetellAttemptView, {
             key:attempt.id, course, attempt, t, active:editable, editable, busy:attempt.id === attempts.at(-1)?.id ? busy : null, gapBusy,
-            onRetry:attempt.id === attempts.at(-1)?.id ? onRetry : null, onCancel, onGap, onCite,
+            onRetry:attempt.id === attempts.at(-1)?.id ? onRetry : null, onCancel, onGap, onCite, examiner,
           }))),
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned }) {
+    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null }) {
       const key = retellDraftKey(course.id, session.id)
       const [draft, setDraftState] = useState(() => {
         try { return JSON.parse(window.localStorage.getItem(key) || '{}').text || '' } catch { return '' }
@@ -2722,7 +2830,7 @@ function round1(value) {
           h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
           h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote'))) : null,
-        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy,
+        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy, examiner,
           onRetry:() => latest ? evaluate(latest.id) : null, onCancel:() => abortRef.current?.abort() }) : null,
         followUp ? h('div', { className:'sb-retellFollowUp' },
           h('div', { className:'sb-retellEyebrow' }, t('retell.followUp')),
@@ -2756,7 +2864,7 @@ function round1(value) {
           h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
@@ -2790,11 +2898,11 @@ function round1(value) {
       }
       if (active) {
         const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === active.id).sort((a, b) => a.index - b.index)
-        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference,
+        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner,
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
-      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null) })
+      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null), examiner })
       const dueLabel = t('retell.dueTitle')
       const pointButton = (node, isDue) => h('button', { key:node.id, type:'button', className:'sb-retellPoint', disabled:busy, onClick:() => start(node.id) },
         h('span', { style:{ minWidth:0 } },
@@ -3193,6 +3301,7 @@ function round1(value) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
       const activeRound = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
+      const mentorAvailable = !activeRound || activeRound.mode === 'targeted'
       const [tab, setTab] = useState(activeRound ? 'retell' : 'story')
       const firstPoint = course.nodes.find(node => course.questions.some(question => question.nodeId === node.id && question.active)) || course.nodes[0]
       const [selectedNodeId, setSelectedNodeId] = useState(storyLastNodeId(course) ?? firstPoint?.id ?? null)
@@ -3233,8 +3342,8 @@ function round1(value) {
         if (tab === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
       }, [])
       useEffect(() => {
-        if (activeRound) setMentorOpen(false)
-      }, [activeRound?.id])
+        if (!mentorAvailable) setMentorOpen(false)
+      }, [activeRound?.id, activeRound?.mode])
 
       function selectNode(id, reading = false) {
         setSelectedNodeId(id)
@@ -3352,7 +3461,7 @@ function round1(value) {
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
             roleButtonLabel(roles, t) ? h(Btn, { small:true, onClick:onOpenRoles }, roleButtonLabel(roles, t)) : null,
-            !activeRound ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
+            mentorAvailable ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
             tab === 'learn' && mode === 'narrow' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
             tab === 'learn' && mode !== 'wide' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
@@ -3363,7 +3472,7 @@ function round1(value) {
           h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
@@ -3383,8 +3492,8 @@ function round1(value) {
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
             h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
-        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, t, onClose:() => setCompanionOpen(false) }) : null,
-        mentorOpen && !activeRound ? h(MentorDock, { course, persona:roles?.mentor ?? null, t, language, onClose:() => setMentorOpen(false) }) : null)
+        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, mode:roles?.bindings?.companionMode ?? 'companion', t, onClose:() => setCompanionOpen(false) }) : null,
+        mentorOpen && mentorAvailable ? h(MentorDock, { course, persona:roles?.mentor ?? null, context:roles?.bindings?.mentorContext ?? 'frozen', t, language, onClose:() => setMentorOpen(false) }) : null)
     }
 
     function StudyBuddyPage(props) {
@@ -3508,6 +3617,7 @@ function round1(value) {
         directory:personaDirectory,
         companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
         mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
+        examiner:findRolePersona(personaDirectory.personas, roleBindings.examinerId),
         setBinding:setRoleBinding,
         refresh:refreshPersonas,
       }
@@ -3576,6 +3686,7 @@ function round1(value) {
         descendantIds: nodeDescendants, nodePath,
         storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
         clearCourseStoryPrefs, clearCourseRolePrefs,
+        normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
         LIMITS,
       },
     }

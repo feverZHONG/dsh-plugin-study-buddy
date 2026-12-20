@@ -31,6 +31,7 @@
         descendantIds: nodeDescendants, nodePath,
         storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
         clearCourseStoryPrefs, clearCourseRolePrefs,
+        normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
         LIMITS,
       },
     }

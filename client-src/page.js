@@ -119,6 +119,7 @@
         directory:personaDirectory,
         companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
         mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
+        examiner:findRolePersona(personaDirectory.personas, roleBindings.examinerId),
         setBinding:setRoleBinding,
         refresh:refreshPersonas,
       }

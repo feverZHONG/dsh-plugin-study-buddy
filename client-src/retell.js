@@ -7,10 +7,13 @@
       return `dsh.study-buddy.retell-draft.v1.${courseId}.${sessionId}`
     }
 
-    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite }) {
+    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
       const evaluation = attempt.evaluation
       if (!evaluation) return null
       return h('div', { className:'sb-retellFeedback' },
+        h('div', { className:'sb-retellExaminer' },
+          examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
+          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') }))),
         h('div', { className:'sb-retellVerdict' }, t(`retell.verdict.${evaluation.verdict}`)),
         h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, evaluation.overview),
         evaluation.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
@@ -36,7 +39,7 @@
         h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')))
     }
 
-    function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite }) {
+    function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
       const waiting = attempt.status === 'waiting'
       const failed = attempt.status === 'failed'
       return h('article', { className:'sb-retellAttempt' },
@@ -45,7 +48,7 @@
           h('span', { className:'sb-small sb-muted' }, retellDate(attempt.createdAt, course.language))),
         h('div', { className:'sb-small sb-muted' }, t('retell.yourExplanation')),
         h('p', { className:'sb-prose sb-retellAnswer' }, attempt.text),
-        attempt.status === 'assessed' ? h(RetellFeedback, { course, attempt, t, editable:active && editable, gapBusy, onGap, onCite }) : null,
+        attempt.status === 'assessed' ? h(RetellFeedback, { course, attempt, t, editable:active && editable, gapBusy, onGap, onCite, examiner }) : null,
         waiting ? h('div', { className:'sb-retellWaiting' },
           active && busy === 'evaluate' ? h(React.Fragment, null,
             h(Spinner, { label:t('retell.evaluating') }),
@@ -59,7 +62,7 @@
             h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:onRetry }, t('retell.retry'))) : null) : null)
     }
 
-    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null }) {
+    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null }) {
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellHomeBar' },
           readOnly ? h(Btn, { variant:'ghost', small:true, onClick:onBack }, `← ${t('common.back')}`) : null,
@@ -69,12 +72,12 @@
         attempts.length === 0 ? h('p', { className:'sb-muted' }, t('retell.historyEmpty')) :
           h('div', { className:'sb-retellHistory' }, attempts.map(attempt => h(RetellAttemptView, {
             key:attempt.id, course, attempt, t, active:editable, editable, busy:attempt.id === attempts.at(-1)?.id ? busy : null, gapBusy,
-            onRetry:attempt.id === attempts.at(-1)?.id ? onRetry : null, onCancel, onGap, onCite,
+            onRetry:attempt.id === attempts.at(-1)?.id ? onRetry : null, onCancel, onGap, onCite, examiner,
           }))),
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned }) {
+    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null }) {
       const key = retellDraftKey(course.id, session.id)
       const [draft, setDraftState] = useState(() => {
         try { return JSON.parse(window.localStorage.getItem(key) || '{}').text || '' } catch { return '' }
@@ -219,7 +222,7 @@
           h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
           h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote'))) : null,
-        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy,
+        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy, examiner,
           onRetry:() => latest ? evaluate(latest.id) : null, onCancel:() => abortRef.current?.abort() }) : null,
         followUp ? h('div', { className:'sb-retellFollowUp' },
           h('div', { className:'sb-retellEyebrow' }, t('retell.followUp')),
@@ -253,7 +256,7 @@
           h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
@@ -287,11 +290,11 @@
       }
       if (active) {
         const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === active.id).sort((a, b) => a.index - b.index)
-        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference,
+        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner,
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
-      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null) })
+      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null), examiner })
       const dueLabel = t('retell.dueTitle')
       const pointButton = (node, isDue) => h('button', { key:node.id, type:'button', className:'sb-retellPoint', disabled:busy, onClick:() => start(node.id) },
         h('span', { style:{ minWidth:0 } },

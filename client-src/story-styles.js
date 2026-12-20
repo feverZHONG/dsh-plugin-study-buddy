@@ -118,6 +118,8 @@
 .sb-roleNotice p { margin:4px 0 10px; color:var(--dsw-alias-label-secondary); font-size:12px; }
 .sb-roleGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
 .sb-roleSlot { min-width:0; padding:14px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-base); display:flex; flex-direction:column; gap:11px; }
+.sb-roleSlotWide { grid-column:1 / -1; }
+.sb-roleHint { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
 .sb-roleSlotHead { display:flex; gap:9px; align-items:flex-start; }
 .sb-roleSlotHead h3 { margin:0; font-size:14px; }
 .sb-roleSlotHead p { margin:2px 0 0; }
@@ -140,6 +142,7 @@
 .sb-roleCompose { flex:none; display:flex; flex-direction:column; gap:6px; padding-top:9px; border-top:1px solid var(--dsw-alias-border-l1); }
 .sb-roleCompose .sb-textarea { min-height:62px; resize:vertical; font-size:13px; }
 .sb-mentorPick { flex:none; }
+.sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
 
 @media (max-width: 1100px) {
   .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }

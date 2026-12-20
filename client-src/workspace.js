@@ -14,6 +14,7 @@
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
       const activeRound = (course.retellSessions ?? []).find(session => session.status === 'active') ?? null
+      const mentorAvailable = !activeRound || activeRound.mode === 'targeted'
       const [tab, setTab] = useState(activeRound ? 'retell' : 'story')
       const firstPoint = course.nodes.find(node => course.questions.some(question => question.nodeId === node.id && question.active)) || course.nodes[0]
       const [selectedNodeId, setSelectedNodeId] = useState(storyLastNodeId(course) ?? firstPoint?.id ?? null)
@@ -54,8 +55,8 @@
         if (tab === 'story' && selectedNodeId && !activeRound) saveStoryPosition(course.id, selectedNodeId)
       }, [])
       useEffect(() => {
-        if (activeRound) setMentorOpen(false)
-      }, [activeRound?.id])
+        if (!mentorAvailable) setMentorOpen(false)
+      }, [activeRound?.id, activeRound?.mode])
 
       function selectNode(id, reading = false) {
         setSelectedNodeId(id)
@@ -173,7 +174,7 @@
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
             roleButtonLabel(roles, t) ? h(Btn, { small:true, onClick:onOpenRoles }, roleButtonLabel(roles, t)) : null,
-            !activeRound ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
+            mentorAvailable ? h(Btn, { small:true, onClick:() => { setMentorOpen(value => !value); setCompanionOpen(false) }, 'aria-expanded':mentorOpen }, t('story.mentorOpen')) : null,
             tab === 'learn' && mode === 'narrow' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
             tab === 'learn' && mode !== 'wide' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
@@ -184,7 +185,7 @@
           h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
@@ -204,6 +205,6 @@
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
             h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
-        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, t, onClose:() => setCompanionOpen(false) }) : null,
-        mentorOpen && !activeRound ? h(MentorDock, { course, persona:roles?.mentor ?? null, t, language, onClose:() => setMentorOpen(false) }) : null)
+        tab === 'story' && companionOpen && roles?.companion ? h(CompanionDock, { course, nodeId:selectedNodeId, persona:roles.companion, mode:roles?.bindings?.companionMode ?? 'companion', t, onClose:() => setCompanionOpen(false) }) : null,
+        mentorOpen && mentorAvailable ? h(MentorDock, { course, persona:roles?.mentor ?? null, context:roles?.bindings?.mentorContext ?? 'frozen', t, language, onClose:() => setMentorOpen(false) }) : null)
     }
