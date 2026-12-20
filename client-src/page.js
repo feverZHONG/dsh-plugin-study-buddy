@@ -9,12 +9,23 @@
       const [importing, setImporting] = useState(false)
       const [activeCourseId, setActiveCourseId] = useState(null)
       const [toast, setToast] = useState('')
+      const [builtinNotice, setBuiltinNotice] = useState('')
       const toastTimer = useRef(null)
+      const syncedLanguageRef = useRef(null)
 
       function notify(text) {
         setToast(text)
         if (toastTimer.current) clearTimeout(toastTimer.current)
         toastTimer.current = setTimeout(() => setToast(''), 2600)
+      }
+      function builtinSyncNotice(sync, courses) {
+        if (sync?.action === 'updated') {
+          const course = courses?.find(item => item.origin === 'builtin' && item.packId === sync.packId)
+          return t('library.builtinUpdated', { version:sync.packRevision, summary:course?.changeSummary ?? '' })
+        }
+        if (sync?.action === 'deferred') return t('library.builtinDeferred')
+        if (sync?.action === 'error') return t('library.builtinError')
+        return ''
       }
       useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current) }, [])
 
@@ -22,8 +33,11 @@
         setLoading(true)
         setFatal(null)
         try {
-          const data = await studyApi.state()
+          const data = await studyApi.syncBuiltin(language)
           setSnapshot(data)
+          syncedLanguageRef.current = language
+          const notice = builtinSyncNotice(data.builtinSync, data.courses)
+          if (notice) setBuiltinNotice(notice)
         } catch (err) {
           setFatal(studyError(t, err))
         } finally { setLoading(false) }
@@ -31,6 +45,18 @@
       }
 
       useEffect(() => { void loadAll() }, [])
+      useEffect(() => {
+        if (loading || syncedLanguageRef.current === null || syncedLanguageRef.current === language) return
+        let alive = true
+        syncedLanguageRef.current = language
+        void studyApi.syncBuiltin(language).then(data => {
+          if (!alive) return
+          accept(data)
+          const notice = builtinSyncNotice(data.builtinSync, data.courses)
+          if (notice) setBuiltinNotice(notice)
+        }).catch(err => { if (alive) notify(studyError(t, err)) })
+        return () => { alive = false }
+      }, [language, loading])
 
       function accept(data) {
         if (!data || !Array.isArray(data.courses)) return
@@ -38,12 +64,25 @@
       }
 
       async function deleteCourse(course, confirmed = false) {
+        if (course.origin === 'builtin') return
         if (!confirmed && !window.confirm(t('library.deleteConfirm', { title:course.title }))) return
         try {
           const data = await studyApi.deleteCourse({ courseId:course.id, expectedRevision:course.revision })
           accept(data)
           if (activeCourseId === course.id) setActiveCourseId(null)
           notify(t('toast.deleted'))
+        } catch (err) {
+          notify(studyError(t, err))
+          if (err.code === 'conflict') { try { accept(await studyApi.state()) } catch { /* keep old view */ } }
+        }
+      }
+
+      async function resetBuiltin(course, confirmed = false) {
+        if (!confirmed && !window.confirm(t('library.builtinResetConfirm', { title:course.title }))) return
+        try {
+          const data = await studyApi.resetBuiltin({ courseId:course.id, expectedRevision:course.revision })
+          accept(data)
+          notify(t('toast.builtinReset'))
         } catch (err) {
           notify(studyError(t, err))
           if (err.code === 'conflict') { try { accept(await studyApi.state()) } catch { /* keep old view */ } }
@@ -66,7 +105,7 @@
         content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
-          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept, onDelete:course => deleteCourse(course, true) }))
+          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept, onDelete:course => deleteCourse(course, true), onResetBuiltin:course => resetBuiltin(course, true) }))
       } else {
         content = h('div', { className:'sb-root' },
           h('header', { className:'sb-topbar' },
@@ -74,7 +113,7 @@
               h('div', { className:'sb-brandMark' }, h(StudyGlyph, { size:21 })),
               h('div', null, h('div', { className:'sb-brandName' }, t('app.name')), h('div', { className:'sb-brandTag' }, t('app.tagline')))),
             h('div', { className:'sb-topbarActions' }, h('span', { className:'sb-pill' }, t('app.local')))),
-          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course) }))
+          h(LibraryView, { courses, t, language, onImport:() => setImporting(true), onOpen:id => setActiveCourseId(id), onDelete:course => void deleteCourse(course), onResetBuiltin:course => void resetBuiltin(course), builtinNotice, onDismissBuiltinNotice:() => setBuiltinNotice('') }))
       }
       return h('div', { className:'sb-host' },
         h('style', null, CSS),

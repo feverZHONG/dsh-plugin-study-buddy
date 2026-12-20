@@ -1,9 +1,9 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "DSH code plugin: a local-first study workbench that turns your own notes into a sourced knowledge map, explanatory cards, quizzes, and spaced review.",
+  "description": "DSH code plugin: a local-first study workbench with a bundled bilingual course, turning your own notes into a sourced knowledge map, explanatory cards, quizzes, and spaced review.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -27,6 +27,7 @@
   "files": [
     "index.js",
     "client.js",
+    "content",
     "lib",
     "shared",
     "cordis.patch.yml",

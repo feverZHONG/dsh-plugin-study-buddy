@@ -82,6 +82,8 @@
 
     const studyApi = {
       state: () => apiRequest('/state'),
+      syncBuiltin: locale => apiRequest('/builtin/sync', { method:'POST', body:{ locale } }),
+      resetBuiltin: body => apiRequest('/builtin/reset', { method:'POST', body }),
       models: () => apiRequest('/models'),
       extract(file) {
         return apiRequest('/extract', {

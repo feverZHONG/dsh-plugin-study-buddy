@@ -83,6 +83,8 @@ export async function apply(ctx) {
   }
 
   register('/state', 'GET', async () => store.snapshot())
+  register('/builtin/sync', 'POST', async body => store.syncBuiltin(body))
+  register('/builtin/reset', 'POST', async body => store.resetBuiltin(body))
   register('/models', 'GET', async () => listModels(ctx))
   register('/extract', 'POST', async (bytes, signal, emit, req) => {
     const extracted = await extractSource(bytes, req.headers['x-study-filename'] ?? 'notes.txt')

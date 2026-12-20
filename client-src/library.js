@@ -1,6 +1,7 @@
-    function LibraryView({ courses, t, language, onImport, onOpen, onDelete }) {
+    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, builtinNotice, onDismissBuiltinNotice }) {
       if (courses.length === 0) {
         return h('div', { className:'sb-page' },
+          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
           h('div', { className:'sb-empty' },
             h('div', { className:'sb-emptyInner' },
               h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
@@ -10,13 +11,17 @@
       }
       const cards = courses.map(course => {
         const stats = course.stats
+        const builtin = course.origin === 'builtin'
         const lastAttempt = course.mastery ? Object.values(course.mastery).map(item => item.lastAttemptAt).filter(Boolean).sort().at(-1) : null
         return h('article', { key:course.id, className:'sb-courseCard' },
           h('div', { className:'sb-courseTop' },
             h('div', { style:{ minWidth:0 } },
-              h('h2', { className:'sb-courseTitle' }, course.title),
+              h('div', { className:'sb-row', style:{ alignItems:'center', gap:'8px', flexWrap:'wrap' } },
+                h('h2', { className:'sb-courseTitle', style:{ margin:0 } }, course.title),
+                builtin ? h('span', { className:'sb-pill sb-builtinBadge' }, t('library.builtinBadge')) : null),
               h('div', { className:'sb-metaRow' },
                 h('span', null, t('library.questions', { n:stats.totalQuestions })),
+                builtin ? h('span', null, t('library.builtinFor', { version:course.updatedForVersion, revision:course.packRevision })) : null,
                 h('span', null, lastAttempt ? h(RelativeTime, { value:lastAttempt, language }) : t('status.new')))),
             h('span', { className:'sb-pill' }, `${stats.masteredPercent}%`)),
           h('p', { className:'sb-courseDesc' }, course.description || course.goal || t('app.tagline')),
@@ -28,7 +33,9 @@
               h('div', { className:'sb-progressFill', style:{ width:`${stats.masteredPercent}%` } }))),
           h('div', { className:'sb-cardActions' },
             h(Btn, { variant:'primary', onClick:() => onOpen(course.id) }, `${t('library.open')}`, h(ArrowIcon, { direction:'right' })),
-            h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete'))))
+            builtin
+              ? h(Btn, { variant:'ghost', small:true, onClick:() => onResetBuiltin(course) }, t('library.resetProgress'))
+              : h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete'))))
       })
       return h('div', { className:'sb-page' },
         h('div', { className:'sb-library' },
@@ -38,6 +45,7 @@
               h('h1', { className:'sb-title' }, t('library.title')),
               h('p', { className:'sb-subtitle' }, `${t('library.courseCount', { n:courses.length })} · ${t('app.tagline')}`)),
             h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`)),
+          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
           h('div', { className:'sb-courseGrid' }, cards)))
     }
 

@@ -339,13 +339,15 @@
             h(Btn, { variant:'primary', disabled:dueCards.length === 0, onClick:start }, t('review.start')))))
     }
 
-    function ProgressPane({ course, t, language, onSnapshot, onOpenNode, onDelete }) {
+    function ProgressPane({ course, t, language, onSnapshot, onOpenNode, onDelete, onResetBuiltin }) {
       const [goalBusy, setGoalBusy] = useState(false)
       const [title, setTitle] = useState(course.title)
       const [busy, setBusy] = useState(false)
       const [error, setError] = useState(null)
       const [toast, setToast] = useState('')
       const [showDelete, setShowDelete] = useState(false)
+      const [showReset, setShowReset] = useState(false)
+      const builtin = course.origin === 'builtin'
       useEffect(() => { setTitle(course.title) }, [course.id, course.title])
       const stats = course.stats
       const weakNodes = course.nodes.filter(node => course.statuses[node.id] === 'weak' && !course.nodes.some(child => child.parentId === node.id))
@@ -404,21 +406,31 @@
       const weakPanel = h('section', { className:'sb-panel', style:{ marginTop:'14px' } },
         h('h3', null, t('progress.weak')),
         weakNodes.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('progress.weakNone')) : h('div', { className:'sb-row' }, weakNodes.map(node => h(Btn, { key:node.id, small:true, onClick:() => onOpenNode(node.id) }, node.title))))
-      const confirmation = showDelete ? h('div', { className:'sb-row' },
+      const deleteConfirmation = showDelete ? h('div', { className:'sb-row' },
         h('span', { className:'sb-small sb-errorText' }, t('library.deleteConfirm', { title:course.title })),
         h(Btn, { variant:'primary', onClick:() => { setShowDelete(false); onDelete(course) } }, t('common.confirm')),
         h(Btn, { small:true, onClick:() => setShowDelete(false) }, t('common.no'))) : null
+      const resetConfirmation = showReset ? h('div', { className:'sb-row' },
+        h('span', { className:'sb-small sb-errorText' }, t('library.builtinResetConfirm', { title:course.title })),
+        h(Btn, { variant:'primary', onClick:() => { setShowReset(false); onResetBuiltin(course) } }, t('common.confirm')),
+        h(Btn, { small:true, onClick:() => setShowReset(false) }, t('common.no'))) : null
       const settingsPanel = h('section', { className:'sb-panel', style:{ marginTop:'14px' } },
         h('h3', null, t('progress.settings')),
-        h('div', { className:'sb-row', style:{ alignItems:'flex-end' } },
-          h('label', { className:'sb-field', style:{ flex:'1', minWidth:'220px' } },
-            h('span', null, t('progress.rename')),
-            h('input', { className:'sb-input', value:title, maxLength:200, onChange:event => setTitle(event.target.value) })),
-          h(Btn, { onClick:saveTitle, disabled:busy || !title.trim() }, busy ? t('common.loading') : t('progress.saveSettings'))),
+        builtin
+          ? h('div', { className:'sb-stack', style:{ gap:'5px' } },
+              h('p', { className:'sb-small', style:{ margin:0 } }, t('progress.builtinInfo', { version:course.updatedForVersion, revision:course.packRevision })),
+              course.changeSummary ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, course.changeSummary) : null)
+          : h('div', { className:'sb-row', style:{ alignItems:'flex-end' } },
+              h('label', { className:'sb-field', style:{ flex:'1', minWidth:'220px' } },
+                h('span', null, t('progress.rename')),
+                h('input', { className:'sb-input', value:title, maxLength:200, onChange:event => setTitle(event.target.value) })),
+              h(Btn, { onClick:saveTitle, disabled:busy || !title.trim() }, busy ? t('common.loading') : t('progress.saveSettings'))),
         h('p', { className:'sb-small sb-muted' }, t('progress.data')),
         h('div', { className:'sb-row', style:{ justifyContent:'space-between' } },
-          h(Btn, { variant:'danger', onClick:() => setShowDelete(true) }, t('progress.delete')),
-          confirmation))
+          builtin
+            ? h(Btn, { variant:'danger', onClick:() => setShowReset(true) }, t('progress.reset'))
+            : h(Btn, { variant:'danger', onClick:() => setShowDelete(true) }, t('progress.delete')),
+          builtin ? resetConfirmation : deleteConfirmation))
       return h('div', { className:'sb-practiceView' },
         h('div', { className:'sb-practiceInner' },
           h('div', { className:'sb-practiceHead' }, h('div', null, h('p', { className:'sb-kicker' }, t('tabs.progress')), h('h2', null, t('progress.heading')))),

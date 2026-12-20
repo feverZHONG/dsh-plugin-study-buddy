@@ -10,7 +10,7 @@
       return { left:286, right:334 }
     }
 
-    function Workspace({ course, t, language, onBack, onSnapshot, onDelete }) {
+    function Workspace({ course, t, language, onBack, onSnapshot, onDelete, onResetBuiltin }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
       const [tab, setTab] = useState('learn')
@@ -147,7 +147,7 @@
           h('div', { style:{ display:tab === 'review' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode })),
           h('div', { style:{ display:tab === 'progress' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(ProgressPane, { course, t, language, onSnapshot, onOpenNode:openNode, onDelete }))),
+            h(ProgressPane, { course, t, language, onSnapshot, onOpenNode:openNode, onDelete, onResetBuiltin }))),
         mode !== 'wide' && sourceOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.sources')), h('button', { type:'button', className:'sb-closeX', onClick:() => setSourceOpen(false), 'aria-label':t('common.close') }, '×')),

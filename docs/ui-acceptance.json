@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-20T21:55:00+08:00",
+  "checkedAt": "2026-12-20T22:06:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows after installing the local plugin and saving a real model-generated course. Width and height describe the PNG evidence file itself at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations made against the saved images and live interaction, not automated pixel assertions.",
+  "notes": "Captured in the running DSH 0.3.0-rc.4 desktop app on Windows after installing the local plugin. The first two surfaces show the v0.2.0 bundled course and a user course together after resetting built-in progress. Later surfaces were captured for v0.1.0 with a real model-generated course; the source-aware explanation label keeps those user-course screenshots accurate. Width and height describe the PNG evidence file itself at pixelRatio 1. Wide evidence is cropped from the full window to the plugin pane; narrow evidence is the full app window. Checks are human observations made against the saved images and live interaction, not automated pixel assertions.",
   "surfaces": [
+    {
+      "id": "wide-library-builtin",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Library with the bundled bilingual course and an existing user course, Simplified Chinese, built-in progress reset",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-library-builtin.png",
+      "checks": [
+        "The built-in course appears first with a visible 内置课程 badge, 适配 v0.2.0 · 内容包 r1, 12 questions, and 6 recall cards due.",
+        "Its action row offers 重置进度 instead of deleting it; the neighboring user course keeps its ordinary 删除 action.",
+        "Both course cards fit inside the library at 1478x912 without overlap, clipped controls, or horizontal scrolling."
+      ]
+    },
+    {
+      "id": "wide-builtin-study",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Bundled course open at zero progress: three source passages, three top-level chapters, six concrete points, structured explanation",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-builtin-study.png",
+      "checks": [
+        "The map shows the three chapters and six concrete points delivered by the bundled pack, with 待学习 6 and 已掌握 0.",
+        "The selected point shows 结构化详解 rather than claiming the authored text was AI-generated; source passage [src-1-c0] is visible on the right.",
+        "The title, long summary, steps, callout, passages, and 问搭子 control fit the three-pane wide layout without overlap."
+      ]
+    },
     {
       "id": "wide-workspace",
       "width": 1478,
@@ -87,6 +115,34 @@
         "The map drawer fills the available width and height and has a clear close control.",
         "Hierarchy, status dots, and long Chinese titles stay readable with wrapping at 744px.",
         "The drawer is an overlay rather than an additional fixed column, so the underlying study card is not compressed."
+      ]
+    },
+    {
+      "id": "narrow-builtin-study",
+      "width": 884,
+      "height": 892,
+      "pixelRatio": 1,
+      "state": "884px-wide desktop window with the sidebar collapsed; bundled course at zero progress, study card",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-builtin-study.png",
+      "checks": [
+        "At narrow width the map and sources are behind 地图 and 原文 controls; only the study card occupies the body.",
+        "The built-in course title, 结构化详解 heading, steps, callout, source citation, and 问搭子 control wrap inside the 884px window without horizontal scrolling.",
+        "The card remains readable in a single column; source and map drawers remain available rather than squeezing three panes."
+      ]
+    },
+    {
+      "id": "narrow-builtin-library",
+      "width": 884,
+      "height": 892,
+      "pixelRatio": 1,
+      "state": "884px-wide desktop window with the sidebar collapsed; library shows the bundled course and one user course after reset",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-builtin-library.png",
+      "checks": [
+        "Both course cards fit at 884px; the built-in badge wraps onto its own line without covering the title, questions, or version.",
+        "The built-in card offers 重置进度; the user course keeps 删除. Descriptive text truncates with an ellipsis instead of overflowing.",
+        "The import button, course cards, and progress tracks stay within the viewport without horizontal scrolling."
       ]
     }
   ]

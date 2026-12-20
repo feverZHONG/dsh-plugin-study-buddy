@@ -6,16 +6,17 @@ A study-buddy code plugin for the DeepSeek Harness (DSH) WebUI. It turns your ow
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v0.1.0 (2026-12-20), first release**: A three-level knowledge hierarchy under the project root forms a four-level map, alongside a text outline, source tracing, structured guided explanations, thinking prompts, recall cards, point quizzes and chapter tests, session review, weak-point retries, FSRS recall cards, and a weekly goal. Sources and study records stay in your local DSH; a model is called only when you click.
+> **v0.2.0 (2026-12-20), the first bundled course**: On first launch you can study *Getting the most from Study Buddy: sources to mastery* without importing sources, calling a model, or going online. Separate Chinese and English text ships in one validated course pack covering the learning loop, evidence-based mastery, sources and practice, review and data boundaries, and how built-in course content changes with versions: six concrete knowledge points, twelve questions across all five types, and six recall cards. Built-in revisions preserve applicable answers, mastery, and schedules, and offer a separate progress reset. Your own courses and sources are never changed.
 >
 > The formula and the data are not a fixed learning path: mastery comes only from answer evidence. `study-buddy.v1` is the current data format.
 
 ## Features
 
+- **A first course that ships with the plugin**: An authored, validated bilingual course appears in the library immediately, labeled as built-in with its compatible version and content-pack revision. The course itself calls no model, uses no source allowance, and supports offline reading, answering, self-assessment, review, and progress reset.
 - **Make the source smaller**: Paste notes or import Markdown, TXT, HTML, PDF with selectable text, DOCX, PPTX, or EPUB. Each project can hold up to 10 sources with 150,000 extracted characters in total. Parsing stays local. Scanned pages, image OCR, legacy binary DOC, URL fetching, and external cloud knowledge bases are not part of this release.
 - **A sourced course draft**: The model organises the project title, chapters, chapter core ideas, and specific knowledge points, citing real passage ids. Before saving you see points, summaries, and question counts; you can remove unwanted points or cancel the whole result. Cancelling, disconnecting, or failing validation never leaves half a course behind.
 - **Three-pane study workspace**: On wide screens the knowledge framework, study card, and sources are visible together. Drag the dividers or use arrow keys on them to resize panes; narrower panels collapse into source and map drawers or lists. The map supports zoom, expand/collapse, and a text-outline switch, with counts for not started, practising, needs work, and mastered.
-- **Study cards**: An overview, guided explanation, source tracing, a thinking prompt, a flip-over recall card, and a quiz entry. Guided explanations render only built-in paragraph, bullet, step, flow, comparison-table, and callout structures. Model-generated HTML, SVG, or JavaScript is never executed.
+- **Study cards**: An overview, structured explanation, source tracing, a thinking prompt, a flip-over recall card, and a quiz entry. User-course explanations may be drafted by a model, while built-in explanations ship with the pack. Only structured paragraphs, bullets, steps, flows, comparison tables, and callouts are rendered; HTML, SVG, or JavaScript is never executed.
 - **Quizzes, chapter tests, and review**: Single choice, multiple choice, true/false, fill-in-the-blank, and short answer. The Host grades objective questions locally and provides an explanation and related sources. For short answers you compare with reference points and assess yourself. You can end at any time; the review lists each response, the correct answer, accuracy, and unanswered items, and can retry only questions not most recently answered correctly.
 - **Recall is kept separate from recognition**: Each point with questions has a recall card. FSRS schedules the next due time from your Again, Hard, Good, or Easy rating. One correct quiz answer does not mark a chapter mastered automatically.
 - **Transparent mastery evidence**: A point is mastered only when at least two different questions were most recently answered correctly and the latest answer was correct. Open the point to see attempts and the count of correctly answered questions. A short answer awaiting self-assessment is not counted as correct.
@@ -26,18 +27,20 @@ A study-buddy code plugin for the DeepSeek Harness (DSH) WebUI. It turns your ow
 ## Quick start
 
 1. In DSH **Plugins**, choose **Add plugin** and point it to this directory. After it loads, **Study buddy** (学习搭子) appears in the sidebar. Refresh once if the entry is missing on first use.
-2. Choose **Import material**, paste notes or select documents, optionally give a title and learning goal, and click **Generate course draft**. A working DSH default model or an explicitly selected model is required.
-3. Review the draft: uncheck points you do not want, or generate again. The course is stored only after you click **Save course**.
-4. Select a point in the map, read its overview, guided explanation, and source, then try the thinking prompt or recall card and start its quiz. Higher-level chapters offer a chapter test.
-5. Use **Practice** for the current session and its review, **Review** for due recall cards, and **Progress** for evidence, weak points, and the weekly goal. **Ask buddy** opens the scoped Q&A drawer.
+2. Start with the bundled course. It appears in the current interface language on first open; click **Continue** and learn without importing material or calling a model. **Reset progress** in the library clears only that built-in course's learning records.
+3. When you want to study your own material, choose **Import material**, paste notes or select documents, optionally give a title and learning goal, and click **Generate course draft**. A working DSH default model or an explicitly selected model is required.
+4. Review the draft: uncheck points you do not want, or generate again. The course is stored only after you click **Save course**.
+5. Select a point in the map, read its overview, structured explanation, and source, then try the thinking prompt or recall card and start its quiz. Higher-level chapters offer a chapter test.
+6. Use **Practice** for the current session and its review, **Review** for due recall cards, and **Progress** for evidence, weak points, and the weekly goal. **Ask buddy** opens the scoped Q&A drawer.
 
 ## Data, privacy, and failures
 
 - Imported text is split on the Host into passages with ids such as `src-1-c0`. Generation and Ask send only the material needed by the task; long sources are first condensed in sections and the real stage is shown with a stop control. The model provider comes from your DSH configuration and may be a cloud service; the plugin does not upload elsewhere.
 - Model drafts and answers are untrusted text. HTML documents are stripped of scripts, styles, and tags; compressed documents have expanded-size and text limits, and macros, scripts, or workspace code are never run. Output passes structural, question, answer, option, citation, and size validation. Unparseable output produces an explicit error and nothing partial is saved.
 - Objective grading, answer records, FSRS scheduling, and statistics all happen locally. Models participate in generation and optional Q&A feedback but cannot directly change mastery or scheduling.
-- Deleting a course deletes its sources, questions, cards, answer records, and review schedule together. There is no trash bin yet. Migration, backup, or cross-device sync is not part of this release.
-- This is the first release, so there is no earlier `study-buddy.v1` data to migrate. Do not paste real keys, passwords, or material you do not want to send to the selected model provider.
+- Deleting a user course deletes its sources, questions, cards, answer records, and review schedule together. There is no trash bin yet. Backup, restore, migration, and cross-device sync are not yet available. Do not paste real keys, passwords, or material you do not want to send to the selected model provider.
+- The built-in course ships with the plugin. It cannot be deleted like a user course, its bundled title cannot be renamed here, and its questions cannot be disabled; the weekly goal and its own learning progress can be changed or reset. The pack is validated for nodes, questions, answers, citations, bilingual structure, and limits before it is written; a failed pack does not replace the existing course.
+- A new plugin version with the same pack id updates the built-in course in place. Ordinary wording changes preserve applicable answers, mastery, and schedules; only questions or cards whose explicit semantic version increased restart that item's progress. Historical records stay but no longer count toward changed questions. Removed items disappear from the map, quizzes, and reviews; new items begin not started. An unfinished quiz session defers the update until it ends. Switching interface language changes only the built-in course text, not progress. User courses are never involved in built-in updates.
 
 ## Relationship to persona-workbench
 
@@ -68,9 +71,10 @@ Dependencies are installed by the package manager. When running from a source ch
 
 ## Architecture
 
-- **Host**: `index.js` only registers owner routes and streaming progress. `lib/extract.js` parses sources, `lib/course.js` chunks and validates model drafts, `lib/grading.js` grades locally, `lib/store.js` serialises changes, answers, self-assessment, and FSRS, `lib/domain.js` derives mastery and statistics from records, and `lib/ai.js` wraps toolless DSH model calls and prompts.
+- **Host**: `index.js` only registers owner routes and streaming progress. `lib/extract.js` parses sources, `lib/course.js` chunks and validates model drafts, `lib/builtin.js` validates and localizes the bundled course while preserving stable ids and semantic versions without calling a model, `lib/grading.js` grades locally, `lib/store.js` serialises changes, built-in sync and reset, answers, self-assessment, and FSRS, `lib/domain.js` derives mastery and statistics from current evidence while ignoring superseded records, and `lib/ai.js` wraps toolless DSH model calls and prompts.
+- **Built-in content** (`content/builtin/foundations.json`): One authored document contains both languages and the shared structure, ships in the npm package, and is materialized locally by `lib/builtin.js`; no network or model is involved.
 - **Shared contract**: `shared/contract.js` defines source, question, concurrency, and resource limits. The Host imports it directly; the client build inlines the same constants.
-- **Client**: `client-src/` separates UI, map, practice, review, progress, tutor, and styles. `scripts/build-client.mjs` generates `client.js`. The page registers a `sidebar.panellist` entry and an independent `main` key without replacing the DSH application root.
+- **Client**: `client-src/` separates UI, map, practice, review, progress, tutor, and styles. `scripts/build-client.mjs` generates `client.js`. The page registers a `sidebar.panellist` entry and an independent `main` key without replacing the DSH application root. Initial load and interface-language changes synchronize the built-in course; library and progress views distinguish built-in from user courses.
 - **Delivery**: `docs/ui-acceptance.json` records real UI dimensions and observations for mechanical checks by `dsh-plugin-delivery` `acceptance` / `validate`. It does not replace visual inspection.
 
 ## Development
@@ -79,18 +83,18 @@ Dependencies are installed by the package manager. When running from a source ch
 npm install --omit=dev
 node scripts/build-client.mjs
 node scripts/build-client.mjs --check
-node --test test/course.test.mjs test/store.test.mjs test/extract.test.mjs test/client.test.mjs
+node --test test/*.test.mjs
 node ..\..\.dsh\skills\dsh-plugin-delivery\scripts\plugin-delivery.mjs validate .
 ```
 
-Rebuild `client.js` after changing `client-src/`. Automated model tests use locally constructed drafts and do not call a real model. After changes to Host or Client, reload through the DSH Plugins page or `plugin_manager` and refresh the page; syntax checks alone do not prove runtime success.
+Rebuild `client.js` after changing `client-src/`. Automated model tests use locally constructed drafts and do not call a real model; `test/builtin.test.mjs` checks the bilingual pack, first seed, language switch, pack upgrades, reset, and invalid-pack fallback. Follow the [maintenance guide](docs/BUILTIN-COURSE.md) when editing a built-in pack: increment `packRevision` only when content changes, increment a question's `semanticVersion` only for a real meaning or answer change, and increment the owning node's `flashcardVersion` when recall-card content changes semantically. After changes to Host or Client, reload through the DSH Plugins page or `plugin_manager` and refresh the page; syntax checks alone do not prove runtime success.
 
 ## Licence
 
 **Dual licence — code and documentation separately:**
 
 - **Code** (`index.js`, `lib/`, `client.js`, `client-src/`, `shared/`, `scripts/`, `test/`): **MIT**, retain copyright and permission notices.
-- **Documentation** (README prose and explanatory material in `docs/`): **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, with attribution to 莉娅 / [@feverZHONG](https://github.com/feverZHONG) and an indication of changes.
+- **Documentation and course content** (README prose, explanatory material and screenshots in `docs/`, and the built-in course text in `content/`): **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, with attribution to 莉娅 / [@feverZHONG](https://github.com/feverZHONG) and an indication of changes.
 
 Full texts: [LICENSE](LICENSE) (MIT) and [LICENSE-DOCS](LICENSE-DOCS) (CC BY 4.0).
 

@@ -126,7 +126,7 @@
         evidence ? h('p', { className:'sb-small sb-muted', style:{ margin:'2px 0 10px' } }, t('card.evidence', { attempts:evidence.attempts, correct:evidence.correctQuestions, total:evidence.questionCount })) : null,
         h('div', { className:'sb-summaryBox' }, h('p', { className:'sb-prose' }, node.summary || t('card.noExplain'))),
         h('section', { className:'sb-section' },
-          h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '1'), t('card.explanation')),
+          h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '1'), t(course.origin === 'builtin' ? 'card.authoredExplanation' : 'card.explanation')),
           h('div', { className:'sb-stack' }, blocks),
           node.sourceIds?.length ? h('div', { style:{ marginTop:'12px' } },
             h('div', { className:'sb-small sb-muted' }, t('card.source')),

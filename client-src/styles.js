@@ -191,6 +191,7 @@
 .sb-stepsList { margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
 .sb-stepsList li { display:flex; gap:8px; align-items:flex-start; }
 .sb-stepDot { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); font-size:11px; font-weight:700; }
+.sb-builtinBadge { flex:none; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent); }
 @keyframes sbSpin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sb-root *, .sb-root *::before, .sb-root *::after { animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; } }
 @media (max-width: 900px) {
