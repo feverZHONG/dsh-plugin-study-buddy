@@ -107,6 +107,7 @@ test('reading position prefers the local bookmark, lets an active retell win, an
   assert.equal(client.loadStoryStep('course-1'), 'notes')
   storage.setItem('dsh.study-buddy.companion.v1.course-1', '[]')
   storage.setItem('dsh.study-buddy.mentor.v1.course-1.session-1', '[]')
+  storage.setItem('dsh.study-buddy.examiner-voice.v1.course-1.attempt-1', '{}')
   storage.setItem('dsh.study-buddy.mentor.v1.course-10.session-1', '[]')
   client.clearCourseStoryPrefs('course-1')
   client.clearCourseRolePrefs('course-1')
@@ -114,6 +115,7 @@ test('reading position prefers the local bookmark, lets an active retell win, an
   assert.equal(client.loadStoryStep('course-20'), 'read')
   assert.equal(storage.getItem('dsh.study-buddy.companion.v1.course-1'), null)
   assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-1.session-1'), null)
+  assert.equal(storage.getItem('dsh.study-buddy.examiner-voice.v1.course-1.attempt-1'), null)
   assert.equal(storage.getItem('dsh.study-buddy.mentor.v1.course-10.session-1'), '[]')
 })
 

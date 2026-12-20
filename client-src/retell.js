@@ -9,20 +9,31 @@
 
     function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
       const evaluation = attempt.evaluation
+      const styled = useExaminerVoice(course.id, attempt, examiner)
       if (!evaluation) return null
+      const shown = styled ? {
+        ...evaluation,
+        overview: styled.overview,
+        strengths: styled.strengths,
+        gaps: evaluation.gaps.map(gap => ({
+          ...gap,
+          point: styled.gaps.find(item => item.id === gap.id)?.point ?? gap.point,
+        })),
+      } : evaluation
       return h('div', { className:'sb-retellFeedback' },
         h('div', { className:'sb-retellExaminer' },
           examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
-          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') }))),
+          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') })),
+          styled ? h('span', { className:'sb-voiceBadge' }, t('retell.examinerVoiceBadge')) : null),
         h('div', { className:'sb-retellVerdict' }, t(`retell.verdict.${evaluation.verdict}`)),
-        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, evaluation.overview),
-        evaluation.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
+        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, shown.overview),
+        shown.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.strengths')),
-          h('ul', { className:'sb-bullets' }, evaluation.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
+          h('ul', { className:'sb-bullets' }, shown.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
         h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.gaps')),
-          evaluation.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
-            h('div', { className:'sb-stack', style:{ gap:'8px' } }, evaluation.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
+          shown.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
+            h('div', { className:'sb-stack', style:{ gap:'8px' } }, shown.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
               h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'7px' } },
                 h('span', { className:'sb-retellKind' }, t(`retell.kind.${gap.kind}`)),
                 gap.learnerVerdict === 'accepted' ? h('span', { className:'sb-retellGapState' }, gap.learnerVerifiedAt ? t('retell.verifiedGap') : gap.modelStatus === 'resolved' ? t('retell.awaitingCheckGap') : t('retell.stillOpen')) : null),
@@ -36,7 +47,12 @@
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'dismissed') }, t('retell.dismiss'))) :
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'unreviewed') }, t('retell.undo'))) : null))),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.sourcesNote'))),
-        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')))
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')),
+        styled ? h('details', { className:'sb-examinerNeutral' },
+          h('summary', null, t('retell.neutralOriginal')),
+          h('p', null, evaluation.overview),
+          evaluation.gaps.length > 0 ? h('ul', null, evaluation.gaps.map(gap => h('li', { key:gap.id }, gap.point))) : null,
+          evaluation.followUp ? h('p', null, evaluation.followUp) : null) : null)
     }
 
     function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
@@ -89,6 +105,7 @@
       const abortRef = useRef(null)
       const pendingRef = useRef(null)
       const latest = attempts.at(-1) ?? null
+      const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
       const nodeTitle = course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt
 
@@ -185,7 +202,7 @@
       const waiting = latest?.status === 'waiting'
       const failed = latest?.status === 'failed'
       const assessed = latest?.status === 'assessed'
-      const followUp = assessed && canMore ? latest.evaluation?.followUp ?? '' : ''
+      const followUp = assessed && canMore ? (styledLatest?.followUp || latest.evaluation?.followUp || '') : ''
       const inputAllowed = !waiting && (attempts.length === 0 || (assessed && canMore && Boolean(followUp)))
       const focusItems = session.mode === 'targeted'
         ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)

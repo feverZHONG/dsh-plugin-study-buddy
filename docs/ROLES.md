@@ -19,10 +19,11 @@ v1.1.0 起，学习搭子在 **书页** 阅读舞台提供可选的同行者，�
 - 导师可解释缺口为何被提出、哪句原文支持它、该重读哪里；提示词禁止改判、创造新缺口、增删引用、催促确认／忽略、断言 FSRS 或另给标准答案。输出只是复盘文本，不调用任何写状态接口。
 - 对话只保存在本机浏览器 localStorage 的 `dsh.study-buddy.mentor.v1.<courseId>.<sessionId>`；有「清空对话」，不进档案。Host 路由 `/study-buddy/role/mentor` 每次读实际持久状态构建冻结材料，不信任客户端传来的评价内容。
 
-## 考官呈现 · 只换外皮，不换判分
+## 考官呈现 · 只改角色语气，不改考查方式
 
-- 第三个可选槽 `examinerId` 从 persona-workbench 选择名字与头像，只用于考官反馈卡的署名／头像；中性考官是默认。
-- 考官的 `examineRetell`、`buildRetellExamination`、结构化 JSON、引用校验、缺口判断与所有写状态权限不变；不把任何人设 `prompt`、背景、关系或 `speechStyle` 送入考官请求，也不在评分后再调用模型改写结论。当前仅呈现名字／头像，语气仍中性。
+- 第三个可选槽 `examinerId` 从 persona-workbench 选择名字、头像与说话风格；中性考官是默认。考察方式（固定考题、结构化 JSON、缺口判断、追问数量与引用规则）完全不变。
+- **两段分离：** 第一段 `examineRetell` 仍只收固定考官提示与学习材料，绝不接收人设，产出 verdict／strengths／gaps／followUp；校验成功并入库后才可进入第二段。第二段 `POST /study-buddy/role/examiner-voice` 只读冻结评价中面向用户的部分（overview／strengths／gaps 的 id、kind、point／followUp）与题目标题，加上白名单风格字段（name、称呼、identity、relationship、personalitySurface、speechStyle、catchphrases；不含 `prompt`、背景、头像），由独立提示转述为角色语气；它没有 `verdict`、`kind`、`sourceIds`、`gapUpdates` 的输出字段，Host 还会断言 strength 数量、gap 数量／id 集合、followUp 有无不变，不通过就整体回退中性反馈。缺少 followUp 时仍是空，原追问仍显示为同一问题。
+- **证据只认中性评价：** 转述结果只缓存本机 localStorage（`dsh.study-buddy.examiner-voice.v1.<courseId>.<attemptId>`），不写 `attempt.evaluation`、不参与考官下一轮历史、FSRS、掌握或确认；删除／重置课程会清理。反馈卡标「角色语气转述 · 评分依据未变」，可展开「看中性原文」；转述中失败或超时保持中性原文。角色 id／风格字段或评价生成时间改变时缓存自动失效。
 
 ## UI 入口
 
@@ -34,7 +35,7 @@ v1.1.0 起，学习搭子在 **书页** 阅读舞台提供可选的同行者，�
 ## 数据与兼容
 
 - 状态 schema 仍为 **5**，学习档案仍为 **v2**；没有把角色选择或聊天塞入课程状态，因此不需要档案迁移，也不会因清空对话改动学习证据。
-- 新增两条 Host 路由：`POST /study-buddy/role/companion`、`POST /study-buddy/role/mentor`。它们只读 store 快照、调用 DSH 当前模型并返回普通文本；不写状态。
+- 三条 Host 路由：`POST /study-buddy/role/companion`、`POST /study-buddy/role/mentor`、`POST /study-buddy/role/examiner-voice`。它们只读 store 快照、调用 DSH 当前模型并返回不可信文本／经结构校验的转述；不写学习状态。
 - 路由输入有字符与数组上限；模型无工具。角色语气是呈现，严格边界在系统提示与固定评价机制中，不依赖角色卡遵守。
 - 书页、阅读舞台、旁批回信仍是阅读与复盘界面；**合卷首屏的盲复述规则没有放宽**。旧合卷反馈页外观暂未全部改成纸感，但功能与证据规则保持。
 - v1.1.1 起：删除用户课程或重置内置课程进度时，会同时清除该课程的同行者线程、该课程全部导师复盘线程、阅读书签与「今天的小步」本机偏好；内置课程重置确认文案说明这一项。全局的「谁陪我读／谁帮我复盘」角色分配保留，不清空。

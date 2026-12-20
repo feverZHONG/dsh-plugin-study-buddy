@@ -143,6 +143,11 @@
 .sb-roleCompose .sb-textarea { min-height:62px; resize:vertical; font-size:13px; }
 .sb-mentorPick { flex:none; }
 .sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+.sb-voiceBadge { display:inline-block; padding:1px 7px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); font-size:10px; white-space:nowrap; }
+.sb-examinerNeutral { margin-top:10px; padding:8px 10px; border:1px dashed var(--dsw-alias-border-l2); border-radius:9px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-examinerNeutral summary { cursor:pointer; }
+.sb-examinerNeutral p { margin:7px 0 0; white-space:pre-wrap; }
+.sb-examinerNeutral ul { margin:7px 0 0; padding-left:18px; }
 
 @media (max-width: 1100px) {
   .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }

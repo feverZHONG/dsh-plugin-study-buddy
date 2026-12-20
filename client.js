@@ -400,7 +400,7 @@ function round1(value) {
     Object.assign(DICTIONARY.zh, {
       'role.title':'角色、档位与三套呈现',
       'role.kicker':'可选 · 默认保守',
-      'role.lead':'同行者陪伴或共读辅导，导师按需选择上下文，考官只换呈现。档位与角色都可分别选择，也可以复用同一个人设。',
+      'role.lead':'同行者陪伴或共读辅导，导师按需选择上下文，考官可用角色语气转述同一份已校验反馈。档位与角色都可分别选择，也可以复用同一个人设。',
       'role.boundary':'可调的是体验：同行者能否讲解、导师能看多少当前章节、反馈由谁呈现。不可调的是证据：考官评分核心固定，同行者与导师不判正式对错、不确认、不改排期；作答期间辅助仍退场。',
       'role.savedLocally':'角色、档位只保存在此浏览器，不写入课程或学习档案',
       'role.companionDesc':'只在书页出现；档位决定能否讲解，合卷时退场。绝不判正式对错或写证据。',
@@ -420,22 +420,24 @@ function round1(value) {
       'role.mentorContextNote.frozen':'只给冻结回答、考官参考与被引用的原文。',
       'role.mentorContextNote.chapter':'额外给当前节点的概述、详解与来源，仍不读其他章节、同伴聊天或排期。只有发送时才会把这些内容交给模型。',
       'role.examinerTitle':'考官呈现',
-      'role.examinerDesc':'只自定义反馈卡的名字与头像；评分核心固定，无工具、严格结构化输出与引用校验。',
+      'role.examinerDesc':'自定义反馈卡的名字、头像与转述语气；评分核心固定，结构化输出、缺口与引用校验不变。',
       'role.examinerPick':'谁的名字出现在考官反馈上',
       'role.examinerNeutral':'中性考官（默认）',
-      'role.examinerNote':'人设的 prompt、背景、语气不送入考官请求；它不参与评分，也不改变结论。',
-      'role.examinerChosen':'考官呈现：{name}。只影响反馈卡的呈现，不进入评分。',
+      'role.examinerNote':'人设的 prompt、背景、关系不送入评分；只用有限语气字段做独立的角色转述。转述不改 verdict、缺口、引用或 followUp，仍可展开「看中性原文」。',
+      'role.examinerChosen':'考官呈现：{name}。评分不变，只把已校验的反馈按角色语气转述。',
       'role.examinerDefault':'中性考官；评分规则保持固定。',
       'retell.examinerReference':'考官参考 · {name}',
       'mentor.scopeChapter':'含当前章节全文的复盘：只在本轮结束后，或进行中的带提示陪练已评估后开放。会读冻结回答、考官参考、必要原文与当前节点概述／详解／来源；不读其他章节、同伴聊天或排期。不改判、不确认、不改排期。',
       'mentor.activePractice':'这一轮是进行中的带提示练习轮；复盘不会使它变成独立证据，也不会改变本轮后续作答的性质。',
       'mentor.inProgress':'进行中 · 仍不计独立证据',
+      'retell.examinerVoiceBadge':'角色语气转述 · 评分依据未变',
+      'retell.neutralOriginal':'看中性原文',
     })
 
     Object.assign(DICTIONARY.en, {
       'role.title':'Roles, modes, and presentation',
       'role.kicker':'Optional · conservative by default',
-      'role.lead':'A companion to accompany or coach, a mentor with configurable context, and an examiner whose presentation can change. Choose each independently or reuse one persona.',
+      'role.lead':'A companion to accompany or coach, a mentor with configurable context, and an examiner that can retell validated feedback in a character voice. Choose each independently or reuse one persona.',
       'role.boundary':'You can tune the experience: whether the companion explains, how much of the current chapter the mentor sees, and who presents feedback. You cannot tune evidence: the examiner core is fixed; companion and mentor never give formal grades, confirm gaps, or change schedules; support still steps away during answer attempts.',
       'role.savedLocally':'Roles and modes stay in this browser only; they are not saved to courses or the study archive',
       'role.companionDesc':'Appears only on Pages; the mode decides whether it may explain, and it steps away for a retell. Never gives formal grades or writes evidence.',
@@ -455,16 +457,18 @@ function round1(value) {
       'role.mentorContextNote.frozen':'Only frozen answers, examiner reference, and cited passages.',
       'role.mentorContextNote.chapter':'Adds the current node’s summary, explanation, and sources; still no other chapters, companion chat, or scheduling. Content is sent to the model only when you send a message.',
       'role.examinerTitle':'Examiner presentation',
-      'role.examinerDesc':'Customize only the name and avatar on feedback cards; the grading core stays fixed with no tools, strict structured output, and citation validation.',
+      'role.examinerDesc':'Customize the feedback-card name, avatar, and voice style; the grading core stays fixed with structured output, gaps, and citation validation unchanged.',
       'role.examinerPick':'Whose name appears on examiner feedback',
       'role.examinerNeutral':'Neutral examiner (default)',
-      'role.examinerNote':'Persona prompt, background, and tone never enter the examiner request; it takes no part in grading and cannot change conclusions.',
-      'role.examinerChosen':'Examiner presentation: {name}. Affects feedback-card presentation only, not grading.',
+      'role.examinerNote':'Persona prompt, background, and relationships never enter grading; only limited style fields feed a separate character-voice pass. It cannot change verdict, gaps, citations, or followUp, and the neutral original remains expandable.',
+      'role.examinerChosen':'Examiner presentation: {name}. Grading is unchanged; validated feedback is retold in the character’s voice.',
       'role.examinerDefault':'Neutral examiner; grading rules stay fixed.',
       'retell.examinerReference':'Examiner reference · {name}',
       'mentor.scopeChapter':'Review with the full current chapter: opens after the round, or after an assessed answer in an ongoing targeted practice. Reads frozen answers, examiner reference, cited passages, and the current node’s summary/explanation/sources; never other chapters, companion chat, or scheduling. No re-grading, confirming, or schedule changes.',
       'mentor.activePractice':'This is an ongoing targeted practice round. Review chat neither turns it into independent evidence nor changes the nature of later answers in this round.',
       'mentor.inProgress':'In progress · still not independent evidence',
+      'retell.examinerVoiceBadge':'Character voice · grading basis unchanged',
+      'retell.neutralOriginal':'Show neutral original',
     })
 
     const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v2'
@@ -473,6 +477,8 @@ function round1(value) {
     const ROLE_MESSAGE_LIMIT = 2400
     const ROLE_COMPANION_MODES = ['companion', 'coach']
     const ROLE_MENTOR_CONTEXTS = ['frozen', 'chapter']
+    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
+    const examinerVoicePending = new Map()
 
     function cleanRoleText(value, max = 320) {
       return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ').trim().slice(0, max)
@@ -543,6 +549,65 @@ function round1(value) {
       return personas.find(persona => persona.id === id) ?? null
     }
 
+    function examinerVoiceCacheKey(courseId, attemptId) {
+      return `${EXAMINER_VOICE_PREFIX}${courseId}.${attemptId}`
+    }
+
+    function readExaminerVoice(courseId, attempt, examiner) {
+      if (!courseId || !attempt?.id || !attempt?.evaluation || !examiner?.id) return null
+      const persona = projectRolePersona(examiner, 'examiner')
+      if (!persona) return null
+      try {
+        const cached = JSON.parse(window.localStorage.getItem(examinerVoiceCacheKey(courseId, attempt.id)) || 'null')
+        if (!cached || cached.personaId !== examiner.id || cached.generatedAt !== (attempt.evaluation.generatedAt ?? '')
+          || cached.signature !== JSON.stringify(persona) || !cached.presentation) return null
+        return cached.presentation
+      } catch { return null }
+    }
+
+    function writeExaminerVoice(courseId, attempt, examiner, presentation) {
+      try {
+        const persona = projectRolePersona(examiner, 'examiner')
+        window.localStorage.setItem(examinerVoiceCacheKey(courseId, attempt.id), JSON.stringify({
+          personaId:examiner.id,
+          generatedAt:attempt.evaluation.generatedAt ?? '',
+          signature:JSON.stringify(persona),
+          presentation,
+        }))
+      } catch { /* voice presentation is an optional local cache */ }
+    }
+
+    function useExaminerVoice(courseId, attempt, examiner) {
+      const evaluation = attempt?.evaluation
+      const persona = examiner ? projectRolePersona(examiner, 'examiner') : null
+      const signature = persona ? JSON.stringify(persona) : ''
+      const requestKey = courseId && attempt?.id && evaluation && examiner?.id
+        ? `${courseId}|${attempt.id}|${evaluation.generatedAt ?? ''}|${examiner.id}|${signature}` : ''
+      const [state, setState] = useState(() => ({ key:requestKey, presentation:readExaminerVoice(courseId, attempt, examiner) }))
+      useEffect(() => {
+        if (!requestKey) { setState({ key:'', presentation:null }); return undefined }
+        const cached = readExaminerVoice(courseId, attempt, examiner)
+        if (cached) { setState({ key:requestKey, presentation:cached }); return undefined }
+        setState({ key:requestKey, presentation:null })
+        let alive = true
+        let pending = examinerVoicePending.get(requestKey)
+        if (!pending) {
+          pending = studyApi.examinerVoice({ courseId, attemptId:attempt.id, persona })
+            .then(data => {
+              const presentation = data?.presentation ?? null
+              if (presentation) writeExaminerVoice(courseId, attempt, examiner, presentation)
+              return presentation
+            })
+            .catch(() => null)
+            .finally(() => { examinerVoicePending.delete(requestKey) })
+          examinerVoicePending.set(requestKey, pending)
+        }
+        void pending.then(presentation => { if (alive && presentation) setState({ key:requestKey, presentation }) })
+        return () => { alive = false }
+      }, [requestKey])
+      return state.key === requestKey ? state.presentation : null
+    }
+
     function roleThreadKey(courseId, role, sessionId = '') {
       return role === 'companion'
         ? `dsh.study-buddy.companion.v1.${courseId}`
@@ -573,7 +638,8 @@ function round1(value) {
         for (let index = 0; index < window.localStorage.length; index += 1) {
           const key = window.localStorage.key(index)
           if (!key) continue
-          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)) remove.push(key)
+          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)
+            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }
@@ -888,6 +954,7 @@ function round1(value) {
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
       companionChat: (body, signal) => apiRequest('/role/companion', { method: 'POST', body, signal }),
       mentorChat: (body, signal) => apiRequest('/role/mentor', { method: 'POST', body, signal }),
+      examinerVoice: (body, signal) => apiRequest('/role/examiner-voice', { method: 'POST', body, signal }),
     }
 
     const CSS = `
@@ -1383,6 +1450,11 @@ function round1(value) {
 .sb-roleCompose .sb-textarea { min-height:62px; resize:vertical; font-size:13px; }
 .sb-mentorPick { flex:none; }
 .sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+.sb-voiceBadge { display:inline-block; padding:1px 7px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); font-size:10px; white-space:nowrap; }
+.sb-examinerNeutral { margin-top:10px; padding:8px 10px; border:1px dashed var(--dsw-alias-border-l2); border-radius:9px; color:var(--dsw-alias-label-secondary); font-size:12px; }
+.sb-examinerNeutral summary { cursor:pointer; }
+.sb-examinerNeutral p { margin:7px 0 0; white-space:pre-wrap; }
+.sb-examinerNeutral ul { margin:7px 0 0; padding-left:18px; }
 
 @media (max-width: 1100px) {
   .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }
@@ -2617,20 +2689,31 @@ function round1(value) {
 
     function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
       const evaluation = attempt.evaluation
+      const styled = useExaminerVoice(course.id, attempt, examiner)
       if (!evaluation) return null
+      const shown = styled ? {
+        ...evaluation,
+        overview: styled.overview,
+        strengths: styled.strengths,
+        gaps: evaluation.gaps.map(gap => ({
+          ...gap,
+          point: styled.gaps.find(item => item.id === gap.id)?.point ?? gap.point,
+        })),
+      } : evaluation
       return h('div', { className:'sb-retellFeedback' },
         h('div', { className:'sb-retellExaminer' },
           examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
-          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') }))),
+          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') })),
+          styled ? h('span', { className:'sb-voiceBadge' }, t('retell.examinerVoiceBadge')) : null),
         h('div', { className:'sb-retellVerdict' }, t(`retell.verdict.${evaluation.verdict}`)),
-        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, evaluation.overview),
-        evaluation.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
+        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, shown.overview),
+        shown.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.strengths')),
-          h('ul', { className:'sb-bullets' }, evaluation.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
+          h('ul', { className:'sb-bullets' }, shown.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
         h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.gaps')),
-          evaluation.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
-            h('div', { className:'sb-stack', style:{ gap:'8px' } }, evaluation.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
+          shown.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
+            h('div', { className:'sb-stack', style:{ gap:'8px' } }, shown.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
               h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'7px' } },
                 h('span', { className:'sb-retellKind' }, t(`retell.kind.${gap.kind}`)),
                 gap.learnerVerdict === 'accepted' ? h('span', { className:'sb-retellGapState' }, gap.learnerVerifiedAt ? t('retell.verifiedGap') : gap.modelStatus === 'resolved' ? t('retell.awaitingCheckGap') : t('retell.stillOpen')) : null),
@@ -2644,7 +2727,12 @@ function round1(value) {
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'dismissed') }, t('retell.dismiss'))) :
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'unreviewed') }, t('retell.undo'))) : null))),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.sourcesNote'))),
-        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')))
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')),
+        styled ? h('details', { className:'sb-examinerNeutral' },
+          h('summary', null, t('retell.neutralOriginal')),
+          h('p', null, evaluation.overview),
+          evaluation.gaps.length > 0 ? h('ul', null, evaluation.gaps.map(gap => h('li', { key:gap.id }, gap.point))) : null,
+          evaluation.followUp ? h('p', null, evaluation.followUp) : null) : null)
     }
 
     function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
@@ -2697,6 +2785,7 @@ function round1(value) {
       const abortRef = useRef(null)
       const pendingRef = useRef(null)
       const latest = attempts.at(-1) ?? null
+      const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
       const nodeTitle = course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt
 
@@ -2793,7 +2882,7 @@ function round1(value) {
       const waiting = latest?.status === 'waiting'
       const failed = latest?.status === 'failed'
       const assessed = latest?.status === 'assessed'
-      const followUp = assessed && canMore ? latest.evaluation?.followUp ?? '' : ''
+      const followUp = assessed && canMore ? (styledLatest?.followUp || latest.evaluation?.followUp || '') : ''
       const inputAllowed = !waiting && (attempts.length === 0 || (assessed && canMore && Boolean(followUp)))
       const focusItems = session.mode === 'targeted'
         ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)

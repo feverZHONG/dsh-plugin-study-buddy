@@ -4,6 +4,8 @@
     const ROLE_MESSAGE_LIMIT = 2400
     const ROLE_COMPANION_MODES = ['companion', 'coach']
     const ROLE_MENTOR_CONTEXTS = ['frozen', 'chapter']
+    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
+    const examinerVoicePending = new Map()
 
     function cleanRoleText(value, max = 320) {
       return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ').trim().slice(0, max)
@@ -74,6 +76,65 @@
       return personas.find(persona => persona.id === id) ?? null
     }
 
+    function examinerVoiceCacheKey(courseId, attemptId) {
+      return `${EXAMINER_VOICE_PREFIX}${courseId}.${attemptId}`
+    }
+
+    function readExaminerVoice(courseId, attempt, examiner) {
+      if (!courseId || !attempt?.id || !attempt?.evaluation || !examiner?.id) return null
+      const persona = projectRolePersona(examiner, 'examiner')
+      if (!persona) return null
+      try {
+        const cached = JSON.parse(window.localStorage.getItem(examinerVoiceCacheKey(courseId, attempt.id)) || 'null')
+        if (!cached || cached.personaId !== examiner.id || cached.generatedAt !== (attempt.evaluation.generatedAt ?? '')
+          || cached.signature !== JSON.stringify(persona) || !cached.presentation) return null
+        return cached.presentation
+      } catch { return null }
+    }
+
+    function writeExaminerVoice(courseId, attempt, examiner, presentation) {
+      try {
+        const persona = projectRolePersona(examiner, 'examiner')
+        window.localStorage.setItem(examinerVoiceCacheKey(courseId, attempt.id), JSON.stringify({
+          personaId:examiner.id,
+          generatedAt:attempt.evaluation.generatedAt ?? '',
+          signature:JSON.stringify(persona),
+          presentation,
+        }))
+      } catch { /* voice presentation is an optional local cache */ }
+    }
+
+    function useExaminerVoice(courseId, attempt, examiner) {
+      const evaluation = attempt?.evaluation
+      const persona = examiner ? projectRolePersona(examiner, 'examiner') : null
+      const signature = persona ? JSON.stringify(persona) : ''
+      const requestKey = courseId && attempt?.id && evaluation && examiner?.id
+        ? `${courseId}|${attempt.id}|${evaluation.generatedAt ?? ''}|${examiner.id}|${signature}` : ''
+      const [state, setState] = useState(() => ({ key:requestKey, presentation:readExaminerVoice(courseId, attempt, examiner) }))
+      useEffect(() => {
+        if (!requestKey) { setState({ key:'', presentation:null }); return undefined }
+        const cached = readExaminerVoice(courseId, attempt, examiner)
+        if (cached) { setState({ key:requestKey, presentation:cached }); return undefined }
+        setState({ key:requestKey, presentation:null })
+        let alive = true
+        let pending = examinerVoicePending.get(requestKey)
+        if (!pending) {
+          pending = studyApi.examinerVoice({ courseId, attemptId:attempt.id, persona })
+            .then(data => {
+              const presentation = data?.presentation ?? null
+              if (presentation) writeExaminerVoice(courseId, attempt, examiner, presentation)
+              return presentation
+            })
+            .catch(() => null)
+            .finally(() => { examinerVoicePending.delete(requestKey) })
+          examinerVoicePending.set(requestKey, pending)
+        }
+        void pending.then(presentation => { if (alive && presentation) setState({ key:requestKey, presentation }) })
+        return () => { alive = false }
+      }, [requestKey])
+      return state.key === requestKey ? state.presentation : null
+    }
+
     function roleThreadKey(courseId, role, sessionId = '') {
       return role === 'companion'
         ? `dsh.study-buddy.companion.v1.${courseId}`
@@ -104,7 +165,8 @@
         for (let index = 0; index < window.localStorage.length; index += 1) {
           const key = window.localStorage.key(index)
           if (!key) continue
-          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)) remove.push(key)
+          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)
+            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }
