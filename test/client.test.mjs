@@ -55,6 +55,19 @@ test('error codes become localized, actionable messages', () => {
   assert.equal(apiErrorText(t, { code: 'unknown-code', message: 'raw text' }), 'raw text')
 })
 
+test('the subtracted tutor and progress dashboard stay out of the bundle while practice and review remain', () => {
+  const bundle = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
+  const host = fs.readFileSync(path.join(ROOT, 'index.js'), 'utf8')
+  for (const removed of ['studyApi.tutor', 'TutorDrawer', 'ProgressPane', 'tabs.progress', 'sb-msgRole', 'sb-progressGrid']) {
+    assert.equal(bundle.includes(removed), false, `${removed} should not return to the generated client`)
+  }
+  assert.equal(host.includes("register('/tutor'"), false, 'the tutor route should not be registered')
+  assert.equal(host.includes("register('/course/update'"), false, 'the dashboard-only course update route should not be registered')
+  assert.equal(bundle.includes('function PracticePane'), true)
+  assert.equal(bundle.includes('function ReviewPane'), true)
+  assert.equal(Object.keys(languages.zh).some(key => key.startsWith('tutor.') || key.startsWith('progress.')), false)
+})
+
 test('tree helpers support the hierarchy and display helpers never expose raw ids as answers', () => {
   const nodes = [{ id: 'root', parentId: null, title: 'Root' }, { id: 'child', parentId: 'root', title: 'Child' }, { id: 'leaf', parentId: 'child', title: 'Leaf' }]
   assert.deepEqual([...descendantIds({ nodes }, 'root')], ['root', 'child', 'leaf'])

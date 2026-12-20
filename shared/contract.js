@@ -25,8 +25,6 @@ export const LIMITS = Object.freeze({
   maxOptions: 8,
   maxQuestionPrompt: 6000,
   maxExplanationChars: 40000,
-  maxTutorQuestion: 4000,
-  maxTutorHistory: 8,
   maxRetellAnswer: 8000,
   maxRetellAttempts: 3,
   maxRetellContext: 18000,

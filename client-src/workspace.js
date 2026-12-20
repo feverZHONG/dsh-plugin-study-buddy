@@ -10,7 +10,7 @@
       return { left:286, right:334 }
     }
 
-    function Workspace({ course, t, language, onBack, onSnapshot, onDelete, onResetBuiltin }) {
+    function Workspace({ course, t, language, onBack, onSnapshot }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
       const [tab, setTab] = useState('retell')
@@ -20,8 +20,6 @@
       const [widths, setWidths] = useState(loadPaneWidths)
       const [sourceOpen, setSourceOpen] = useState(false)
       const [mapOpen, setMapOpen] = useState(false)
-      const [tutorOpen, setTutorOpen] = useState(false)
-      const [tutorSeed, setTutorSeed] = useState(null)
       const [practiceRequest, setPracticeRequest] = useState(null)
       const nonceRef = useRef(0)
       const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
@@ -56,12 +54,6 @@
         setSelectedChunkId(chunkId)
         if (mode !== 'wide') setSourceOpen(true)
         else setTab('learn')
-      }
-
-      function openTutor(text, nodeId) {
-        if (nodeId) setSelectedNodeId(nodeId)
-        setTutorSeed({ text:text || '', nonce:++nonceRef.current })
-        setTutorOpen(true)
       }
 
       function startQuiz(modeName, nodeId) {
@@ -117,7 +109,7 @@
         : mode === 'medium' ? `${widths.left}px 6px minmax(0,1fr)` : 'minmax(0,1fr)'
       const selectedNode = course.nodes.find(node => node.id === selectedNodeId)
       const mapPane = h(MapPane, { course, selectedNodeId, onSelect:selectNode, onChapterTest:nodeId => startQuiz('chapter', nodeId), t })
-      const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz, onAsk:openTutor })
+      const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz })
       const sourcePane = h(SourcePane, { course, selectedChunkId, onCite:cite, t })
       const tabDefs = [
         ['retell', t('tabs.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
@@ -125,7 +117,6 @@
         ['learn', t('tabs.learn'), null],
         ['practice', t('tabs.practice'), null],
         ['review', t('tabs.review'), course.stats.due],
-        ['progress', t('tabs.progress'), `${course.stats.masteredPercent}%`],
       ]
       return h('div', { ref:rootRef, className:'sb-workspace' },
         h('div', { className:'sb-courseBar' },
@@ -134,8 +125,7 @@
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
             mode === 'narrow' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
-            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null,
-            tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, variant:'primary', onClick:() => openTutor('', selectedNodeId) }, `✦ ${t('workspace.ask')}`) : null)),
+            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
           h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active'), onClick:() => setTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
         h('div', { className:'sb-workspaceBody' },
@@ -151,9 +141,7 @@
           h('div', { style:{ display:tab === 'practice' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => setTab('learn'), onOpenNode:openNode })),
           h('div', { style:{ display:tab === 'review' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode })),
-          h('div', { style:{ display:tab === 'progress' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(ProgressPane, { course, t, language, onSnapshot, onOpenNode:openNode, onDelete, onResetBuiltin }))),
+            h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode }))),
         mode !== 'wide' && sourceOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.sources')), h('button', { type:'button', className:'sb-closeX', onClick:() => setSourceOpen(false), 'aria-label':t('common.close') }, '×')),
@@ -161,6 +149,5 @@
         mode === 'narrow' && mapOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
-            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
-        tutorOpen ? h(TutorDrawer, { course, nodeId:selectedNodeId, t, language, seed:tutorSeed, onCite:id => { cite(id); setTutorOpen(false) }, onClose:() => setTutorOpen(false) }) : null)
+            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null)
     }

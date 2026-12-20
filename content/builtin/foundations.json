@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packId": "study-buddy-foundations",
-  "packRevision": 4,
-  "updatedForVersion": "0.6.0",
+  "packRevision": 5,
+  "updatedForVersion": "1.0.0",
   "changeSummary": {
-    "zh": "内容包 r4 为每个可反讲知识点补写一种带新情境的「延迟变式复验」提示，并说明复验后仍需你亲自核对；原有题目、卡片、反讲版本与学习记录保持兼容。",
-    "en": "Content pack r4 adds an authored delayed-variant retest cue for each retell point and notes that you still check the new evidence yourself. Existing questions, cards, retell versions, and progress remain compatible."
+    "zh": "内容包 r5 随 v1.0.0 的减法更新：内置课程不再讲「问搭子」与进度仪表盘，把复习一节改为 FSRS 回忆卡与学习档案的边界；改写的卡片与题目语义版本加一，其余进度保持兼容。",
+    "en": "Content pack r5 follows the v1.0.0 subtraction: the bundled course no longer covers Ask Buddy or the progress dashboard, and the review lesson now explains FSRS recall cards and the study archive boundary. Rewritten card and question semantics increment their versions; other progress stays compatible."
   },
   "content": {
     "title": {
@@ -17,8 +17,8 @@
       "en": "This short course ships with the plugin and does not call a model. Learn how sources become practice, what counts as mastery, and how version updates treat your answers and reviews."
     },
     "goal": {
-      "zh": "能独立完成资料导入、课程学习、小测、复习和进度判断，并理解版本更新对内置课程与个人课程的不同影响。",
-      "en": "Use sources, lessons, quizzes, reviews, and progress on your own, and understand how updates affect the built-in course versus your own courses."
+      "zh": "能独立完成资料导入、课程学习、小测与复习，并理解版本更新对内置课程与个人课程的不同影响。",
+      "en": "Use sources, lessons, quizzes, and reviews on your own, and understand how updates affect the built-in course versus your own courses."
     },
     "weeklyGoal": 3,
     "sources": [
@@ -30,8 +30,8 @@
         },
         "kind": "handbook",
         "text": {
-          "zh": "学习搭子把学习看成一次循环：先理解，再尝试回忆，用题目检查，最后按真实回忆安排复习。知识地图把一门课拆成上级章节和具体知识点；只有带有题目的具体知识点才会参与掌握统计与回忆卡。打开课程不需要模型，已有课程即使模型不可用也仍可学习、答题、复习和查看进度。插件把资料、课程、作答、自评和排期保存在本机 DSH 的 study_buddy 存储域，不自动同步到其他设备。每个知识点至少有两个不同题目最近答对，并且最近一次作答也是正确的，才会标为已掌握。答对一题不会把整章直接变成已掌握；简答题在自评前不算正确。进度是学习反馈，不是成绩，模型不能直接改动掌握状态或 FSRS 排期。",
-          "en": "Study Buddy treats learning as a loop: understand first, try to recall, check with questions, then schedule reviews from actual recall. A knowledge map divides a course into higher-level chapters and concrete points; only concrete points with questions take part in mastery totals and recall cards. Opening a course needs no model, and existing courses remain available for study, answers, reviews, and progress even when no model is available. Sources, courses, answers, self-assessments, and scheduling stay in DSH's local study_buddy storage domain and are not synced to other devices. A point is marked mastered only when at least two different questions were most recently answered correctly and the latest answer was also correct. One correct answer does not turn a whole chapter into mastered content, and a short answer does not count as correct before self-assessment. Progress is feedback, not a grade; the model cannot directly change mastery or the FSRS schedule."
+          "zh": "学习搭子把学习看成一次循环：先理解，再尝试回忆，用题目检查，最后按真实回忆安排复习。知识地图把一门课拆成上级章节和具体知识点；只有带有题目的具体知识点才会参与掌握统计与回忆卡。打开课程不需要模型，已有课程即使模型不可用也仍可学习、答题、复习和查看课程库里的掌握记录。插件把资料、课程、作答、自评和排期保存在本机 DSH 的 study_buddy 存储域，不自动同步到其他设备。每个知识点至少有两个不同题目最近答对，并且最近一次作答也是正确的，才会标为已掌握。答对一题不会把整章直接变成已掌握；简答题在自评前不算正确。掌握记录是学习反馈，不是成绩，模型不能直接改动掌握状态或 FSRS 排期。",
+          "en": "Study Buddy treats learning as a loop: understand first, try to recall, check with questions, then schedule reviews from actual recall. A knowledge map divides a course into higher-level chapters and concrete points; only concrete points with questions take part in mastery totals and recall cards. Opening a course needs no model, and existing courses remain available for study, answers, reviews, and course mastery records even when no model is available. Sources, courses, answers, self-assessments, and scheduling stay in DSH's local study_buddy storage domain and are not synced to other devices. A point is marked mastered only when at least two different questions were most recently answered correctly and the latest answer was also correct. One correct answer does not turn a whole chapter into mastered content, and a short answer does not count as correct before self-assessment. Mastery records are feedback, not a grade; the model cannot directly change mastery or the FSRS schedule."
         }
       },
       {
@@ -49,13 +49,13 @@
       {
         "id": "src-3",
         "name": {
-          "zh": "课程手册 03 · 复习、问搭子与版本",
-          "en": "Course handbook 03 · Reviews, tutor, and versions"
+          "zh": "课程手册 03 · 复习与学习档案",
+          "en": "Course handbook 03 · Reviews and study archives"
         },
         "kind": "handbook",
         "text": {
-          "zh": "复习页的每张回忆卡按 FSRS 安排下一次到期时间；只有你在 Again、Hard、Good、Easy 中给出的真实回忆评分会推进排期。问搭子只在你点击提问后调用模型，默认只发送当前知识点和关联原文，也可以明确切换到整门课程；回答会用类似 [src-1-c0] 的段落编号标记依据，问答不会写进 DSH 会话日志。内置课程与用户课程不同：它由插件随包附带，不需要先生成，不允许普通删除，可以重置学习进度。插件升级时，内置课程在原课程上更新；普通的文字修正保留作答、掌握和复习排期，显式标记为语义变化的题目或卡片会让对应进度重新开始。旧记录保留为历史，但不再计入新题目的掌握。用户自己的课程不受内置课程更新影响，仍各自保留原来的删除规则。",
-          "en": "Each recall card on the Review page gets its next due date from FSRS; only your actual Again, Hard, Good, or Easy rating advances the schedule. Ask Buddy calls a model only after your click. It sends the current point and related source passages by default, and you can explicitly switch to the entire course; answers mark evidence with passage ids such as [src-1-c0], and the conversation is not written to the DSH session log. A built-in course differs from a user course: it ships with the plugin, needs no prior generation, cannot be deleted normally, and offers a learning-progress reset. When the plugin upgrades, bundled content is updated on the same course. Ordinary wording fixes keep answers, mastery, and review schedules, while questions or cards explicitly marked with a semantic change restart the affected progress. Old records remain as history but no longer count toward mastery of a changed question. Your own courses are untouched by built-in updates and keep their normal delete rules."
+          "zh": "复习页的每张回忆卡按 FSRS 安排下一次到期时间；只有你在 Again、Hard、Good、Easy 中给出的真实回忆评分会推进排期。学习档案只在你主动操作时使用：插件把全部课程、回答、反讲与误解记录写入本机受管目录下的新 JSON 文件，不覆盖旧导出，也不会上传；文件未加密，包含私人回答和弱点。恢复前会校验格式、版本与 SHA-256 并展示预览，确认后整份替换，保留一次撤销机会。内置课程与用户课程不同：它由插件随包附带，不需要先生成，不允许普通删除，可以重置学习记录。插件升级时，内置课程在原课程上更新；普通的文字修正保留作答、掌握和复习排期，显式标记为语义变化的题目或卡片会让对应记录重新开始。旧记录保留为历史，但不再计入新题目的掌握。用户自己的课程不受内置课程更新影响，仍各自保留原来的删除规则。",
+          "en": "Each recall card on the Review page gets its next due date from FSRS; only your actual Again, Hard, Good, or Easy rating advances the schedule. The study archive works only when you choose it: the plugin writes all courses, answers, retells, and misconception records into a new JSON file in a managed local folder. It never overwrites older exports or uploads them; the file is unencrypted and contains private answers and weaknesses. Restore checks format, version, and SHA-256, shows a preview, then replaces the whole state after confirmation and keeps one undo slot. A built-in course differs from a user course: it ships with the plugin, needs no prior generation, cannot be deleted normally, and offers a learning-record reset. When the plugin upgrades, bundled content is updated on the same course. Ordinary wording fixes keep answers, mastery, and review schedules, while questions or cards explicitly marked with a semantic change restart the affected records. Old records remain as history but no longer count toward mastery of a changed question. Your own courses are untouched by built-in updates and keep their normal delete rules."
         }
       },
       {
@@ -112,8 +112,8 @@
             "en": "Does an unavailable model block studying, answering, or reviewing an existing course?"
           },
           "back": {
-            "zh": "不会。课程学习、本地判分、自评、FSRS 复习与进度都仍可使用；模型只参与主动触发的生成与问搭子。",
-            "en": "No. Studying, local grading, self-assessment, FSRS review, and progress remain available; a model is used only for explicitly triggered generation and Ask Buddy."
+            "zh": "不会。课程学习、本地判分、自评和 FSRS 复习都仍可使用；模型只参与主动触发的课程草稿生成和考官反馈。",
+            "en": "No. Studying, local grading, self-assessment, and FSRS review remain available; a model is used only for explicitly triggered course-draft generation and examiner feedback."
           }
         },
         "explanation": [
@@ -152,8 +152,8 @@
           {
             "type": "callout",
             "text": {
-              "zh": "本地优先不等于所有功能都离线：只有主动触发的生成和问搭子可能把内容发送给所选模型。",
-              "en": "Local-first does not mean every feature is offline: only explicitly triggered generation and Ask Buddy may send content to the selected model."
+              "zh": "本地优先不等于所有功能都离线：只有主动触发的课程草稿生成和请考官看回答可能把内容发送给所选模型。",
+              "en": "Local-first does not mean every feature is offline: only explicitly triggered course-draft generation and examiner feedback may send content to the selected model."
             }
           }
         ],
@@ -564,27 +564,27 @@
         "id": "node-review",
         "parentId": "chapter-grow",
         "title": {
-          "zh": "复习、目标与问搭子",
-          "en": "Reviews, goals, and Ask Buddy"
+          "zh": "复习与学习档案",
+          "en": "Reviews and study archives"
         },
         "summary": {
-          "zh": "FSRS 只按你的真实回忆评分排期；问搭子默认只发送当前知识点及关联原文。",
-          "en": "FSRS schedules from your actual recall ratings; Ask Buddy sends only the current point and related sources by default."
+          "zh": "FSRS 只按你的真实回忆评分排期；学习档案在你主动操作时把完整记录保存到本机。",
+          "en": "FSRS schedules from your actual recall ratings; the study archive saves complete records locally when you choose."
         },
         "thinkPrompt": {
           "zh": "如果翻卡时觉得很难却勉强想起来了，更接近“完全忘了”还是“想起来但很费力”？为什么如实评分重要？",
           "en": "If recall was difficult but you got there, is that closer to Forgot it or Recalled with effort? Why should you rate honestly?"
         },
-        "flashcardVersion": 1,
+        "flashcardVersion": 2,
         "semanticVersion": 1,
         "flashcard": {
           "front": {
-            "zh": "问搭子默认会发送哪些范围给模型？能改成整门课吗？",
-            "en": "What does Ask Buddy send to the model by default, and can you switch to the whole course?"
+            "zh": "学习档案什么时候保存，会保存到哪里？",
+            "en": "When does the study archive save, and where does it go?"
           },
           "back": {
-            "zh": "默认只发送当前知识点及关联原文；你可以明确切换到整门课程。只在点击提问后发送，不会自动发送。",
-            "en": "By default only the current point and related sources; you can explicitly switch to the whole course. Sending happens only after you click Ask."
+            "zh": "只在你主动点击后保存；写入本机 DSH 主目录的 study-buddy/exports/ 下新 JSON 文件，不覆盖旧导出，也不上传或自动同步。",
+            "en": "Only when you choose it: a new JSON file under study-buddy/exports/ in your local DSH home. Older exports are never overwritten, and nothing is uploaded or synced automatically."
           }
         },
         "explanation": [
@@ -607,12 +607,12 @@
                 "en": "FSRS next due dates come from actual recall ratings, not directly from quiz accuracy or the model."
               },
               {
-                "zh": "每周学习目标可选 3、5 或 7 天，只是可见的目标，不设连续打卡惩罚或排行榜。",
-                "en": "The weekly goal is 3, 5, or 7 days. It is a visible goal with no streak penalty or leaderboard."
+                "zh": "学习档案不会自动保存：需要你在课程库点击「学习档案」；导出文件是未加密 JSON，包含私人回答，请只在本机复制保管。",
+                "en": "The study archive never saves automatically: open Study archive in the library. Its unencrypted JSON contains private answers; keep copies on your own machine."
               },
               {
-                "zh": "问搭子用段落编号标出依据；对话留在当前页面，不写入 DSH 会话日志。",
-                "en": "Ask Buddy marks evidence with passage ids. The conversation stays on the page and is not written to the DSH session log."
+                "zh": "回忆卡排期只由真实回忆评分推进；学习档案和误解确认不会修改卡片到期时间或客观题掌握。",
+                "en": "Recall-card scheduling advances only from actual recall ratings; the study archive and misconception confirmations never change card due times or quiz mastery."
               },
               {
                 "zh": "资料、自评、排期和统计保存在本机，不会自动同步到其他设备。",
@@ -768,8 +768,8 @@
         },
         "answer": "false",
         "explanation": {
-          "zh": "答题判分、简答自评、FSRS 复习和进度都在本地工作；模型只参与主动触发的生成和问搭子。",
-          "en": "Grading, short-answer self-assessment, FSRS reviews, and progress work locally. A model is used only for explicitly triggered generation and Ask Buddy."
+          "zh": "答题判分、简答自评和 FSRS 复习都在本地工作；模型只参与主动触发的课程草稿生成和考官反馈。",
+          "en": "Grading, short-answer self-assessment, and FSRS reviews work locally. A model is used only for explicitly triggered course-draft generation and examiner feedback."
         },
         "sourceIds": [
           "src-1-c0"
@@ -1026,45 +1026,45 @@
         "nodeId": "node-review",
         "type": "single",
         "order": 1,
-        "semanticVersion": 1,
+        "semanticVersion": 2,
         "prompt": {
-          "zh": "第一次打开问搭子时，默认的回答范围是什么？",
-          "en": "When you first open Ask Buddy, what answer scope is used by default?"
+          "zh": "想保全完整学习记录时，学习档案会怎样保存？",
+          "en": "When you want to preserve complete learning records, how does the study archive save them?"
         },
         "options": [
           {
             "id": "a",
             "text": {
-              "zh": "当前知识点及关联原文",
-              "en": "The current knowledge point and related source passages"
+              "zh": "写入本机受管目录下的新校验档案，不覆盖旧导出",
+              "en": "Write a new checked archive in a managed local folder without overwriting older exports"
             }
           },
           {
             "id": "b",
             "text": {
-              "zh": "整门课程",
-              "en": "The entire course"
+              "zh": "上传到云端账号并自动同步所有设备",
+              "en": "Upload to a cloud account and sync every device automatically"
             }
           },
           {
             "id": "c",
             "text": {
-              "zh": "全部 DSH 会话日志",
-              "en": "All DSH session logs"
+              "zh": "覆盖插件安装目录里的唯一备份",
+              "en": "Overwrite the single backup inside the plugin installation folder"
             }
           },
           {
             "id": "d",
             "text": {
-              "zh": "这台电脑上的所有文件",
-              "en": "Every file on this computer"
+              "zh": "只保存当前界面的截图",
+              "en": "Save only a screenshot of the current screen"
             }
           }
         ],
         "answer": "a",
         "explanation": {
-          "zh": "默认只发送当前知识点及关联原文，你可以明确切换到整门课程；只有点击提问后才会发送。",
-          "en": "By default only the current point and related source passages are sent. You can explicitly switch to the whole course, and nothing is sent until you click Ask."
+          "zh": "学习档案由你主动导出到本机受管目录，使用新文件名并带 SHA-256 校验；它不会覆盖旧导出、上传或自动同步。文件未加密，含私人回答与弱点。",
+          "en": "You explicitly export the archive into a managed local folder; it gets a new filename and a SHA-256 check. It does not overwrite older exports, upload, or sync. The file is unencrypted and contains private answers and weaknesses."
         },
         "sourceIds": [
           "src-3-c0"

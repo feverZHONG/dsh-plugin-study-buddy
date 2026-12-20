@@ -106,7 +106,7 @@
         content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
-          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept, onDelete:course => deleteCourse(course, true), onResetBuiltin:course => resetBuiltin(course, true) }))
+          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
       } else {
         content = h('div', { className:'sb-root' },
           h('header', { className:'sb-topbar' },

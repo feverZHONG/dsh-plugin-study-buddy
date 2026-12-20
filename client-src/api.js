@@ -98,7 +98,6 @@
       },
       generate: (body, onEvent, signal) => streamRequest('/generate', body, onEvent, signal),
       createCourse: draft => apiRequest('/courses', { method: 'POST', body: { draft } }),
-      updateCourse: body => apiRequest('/course/update', { method: 'POST', body }),
       deleteCourse: body => apiRequest('/course/delete', { method: 'POST', body }),
       setQuestionActive: body => apiRequest('/question/active', { method: 'POST', body }),
       startSession: body => apiRequest('/session/start', { method: 'POST', body }),
@@ -115,5 +114,4 @@
       verifyDelayedRetellGap: body => apiRequest('/retell/verify-delayed', { method: 'POST', body }),
       rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
-      tutor: (body, onEvent, signal) => streamRequest('/tutor', body, onEvent, signal),
     }

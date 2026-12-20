@@ -101,11 +101,10 @@
           body))
     }
 
-    function CardPane({ course, nodeId, t, onSelect, onCite, onStartQuiz, onAsk }) {
+    function CardPane({ course, nodeId, t, onSelect, onCite, onStartQuiz }) {
       const node = course.nodes.find(item => item.id === nodeId)
       const [revealed, setRevealed] = useState(false)
-      const [thought, setThought] = useState('')
-      useEffect(() => { setRevealed(false); setThought('') }, [nodeId])
+      useEffect(() => { setRevealed(false) }, [nodeId])
       if (!node) return h('div', { className:'sb-centerPane' }, h('div', { className:'sb-empty' }, h('div', null, h('h2', null, t('workspace.untitled')), h('p', null, t('workspace.choosePoint')))))
       const status = course.statuses[node.id] || 'new'
       const evidence = course.mastery[node.id]
@@ -134,11 +133,7 @@
             h(CitationButtons, { sourceIds:node.sourceIds, course, onCite, t })) : h('div', { className:'sb-warn sb-small', style:{ marginTop:'10px' } }, t('card.sourceMissing'))),
         h('section', { className:'sb-section' },
           h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '2'), t('card.think')),
-          h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('card.thinkHint')),
-          h('div', { className:'sb-callout', style:{ marginBottom:'10px' } }, node.thinkPrompt || node.flashcard?.front || t('card.think')),
-          h('div', { className:'sb-thinkRow' },
-            h('textarea', { className:'sb-textarea', value:thought, placeholder:t('practice.placeholderShort'), onChange:event => setThought(event.target.value) }),
-            h(Btn, { onClick:() => onAsk(thought.trim() || node.thinkPrompt || t('card.thinkHint'), node.id) }, t('card.ask')))),
+          h('div', { className:'sb-callout' }, node.thinkPrompt || node.flashcard?.front || t('card.think'))),
         h('section', { className:'sb-section' },
           h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '3'), t('card.flash')),
           h('div', { className:'sb-flashWrap' }, h('div', { className:'sb-flash', 'aria-live':'polite' },

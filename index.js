@@ -2,7 +2,7 @@ import { ApiError } from './lib/errors.js'
 import { isOwner, parseJsonBody, readBoundedBody, readBoundedBytes, sendJson, sendMethodNotAllowed } from './lib/http.js'
 import { extractSource } from './lib/extract.js'
 import { openStudyStore } from './lib/store.js'
-import { examineRetell, generateCourse, listModels, tutor } from './lib/ai.js'
+import { examineRetell, generateCourse, listModels } from './lib/ai.js'
 import { API_BASE, ARCHIVE_MAX_BYTES, LIMITS } from './shared/contract.js'
 
 export const name = 'study-buddy'
@@ -100,7 +100,6 @@ export async function apply(ctx) {
     return { draft }
   }, { ndjson: true })
   register('/courses', 'POST', async body => store.createCourse(body.draft))
-  register('/course/update', 'POST', async body => store.updateCourse(body))
   register('/course/delete', 'POST', async body => store.deleteCourse(body))
   register('/question/active', 'POST', async body => store.setQuestionActive(body))
   register('/session/start', 'POST', async body => store.startSession(body))
@@ -133,10 +132,4 @@ export async function apply(ctx) {
       throw error
     }
   })
-  register('/tutor', 'POST', async (body, signal, emit) => {
-    const text = await tutor(ctx, store, body, signal,
-      delta => emit({ type: 'delta', text: delta }),
-      stage => emit({ type: 'progress', stage }))
-    return { text }
-  }, { ndjson: true })
 }

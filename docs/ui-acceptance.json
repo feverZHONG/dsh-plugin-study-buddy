@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-21T00:06:00+08:00",
+  "checkedAt": "2026-12-21T01:20:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "v0.5.0 evidence: saved, previewed, restored and undid on the real DSH UI against the unmodified user course and built-in course. Initial export of the real pre-existing state wrote a new study-buddy archive JSON to the DSH home managed exports folder; the saved preview screenshot shows both sides with 2 courses, 13 points, 34 questions, 3 practice answers and 0 retell answers, with incoming warning for 0 unfinished practice and 1 unfinished retell. Both sides matched at that first preview. Built-in progress was then reset to create a controlled difference (user course was not modified); the archive was selected again through the system Open dialog, restored (success shows 2 courses, 3 answers) and undone. A post-undo export got a distinct timestamped filename and 63,646 bytes versus first 63,881; its metadata showed built-in activeRetell 0, user course still 3 answers. Test-created export files and download artifacts were removed after validation. Export was intentionally changed from a browser blob download to Host-written files in a managed folder because the browser path surfaced a separate download interaction; the final screenshots show the working managed-folder flow. Existing v0.4/v0.3/v0.1 surfaces are retained historical evidence for unchanged features; some library screenshots still show older pack/version labels. Checks below are observations from the saved PNGs and live interaction, not automated pixel assertions. v0.6.0 delayed-variant evidence: DSH actually loaded v0.6.0 with built-in pack r4. To reach the 24h+ state without waiting a day, a controlled fixture was made by loading the real exported schema-5 state into the production store in memory, running immediate cold verification on the built-in node-cycle, backdating only learnerVerifiedAt by 25.5 hours, then running a variant round and saving synthetic examiner feedback (deliberately open) through store methods. The user-owned course was untouched; fixture archives were imported through the real UI. Clicking \"做延迟变式复验\" created the real variant session in running Host and the captured screen shows the authored cue with no old answer, gap wording, or sources. The awaiting screenshot came from the completed fixture, then the real UI invoked \"我确认延迟复验也通过\" while examiner opinion was still open; the confirmed screenshot shows the delayed badge and separate undo controls. Clicking \"撤销延迟复验确认\" in the real UI returned to immediate-only with delayed evidence still offered. No real-model evaluation was run for the v0.6 variant fixture; those model opinions are synthetic test inputs, not proof of examiner accuracy. Built-in progress was reset via real UI afterwards to remove synthetic records. Earlier v0.5 real export/preview/restore fixtures and v0.4/v0.3/v0.1 surfaces are retained; old screenshots may show older versions. Checks are observations from saved PNGs and live interaction.",
+  "notes": "v0.5.0 evidence: saved, previewed, restored and undid on the real DSH UI against the unmodified user course and built-in course. Initial export of the real pre-existing state wrote a new study-buddy archive JSON to the DSH home managed exports folder; the saved preview screenshot shows both sides with 2 courses, 13 points, 34 questions, 3 practice answers and 0 retell answers, with incoming warning for 0 unfinished practice and 1 unfinished retell. Both sides matched at that first preview. Built-in progress was then reset to create a controlled difference (user course was not modified); the archive was selected again through the system Open dialog, restored (success shows 2 courses, 3 answers) and undone. A post-undo export got a distinct timestamped filename and 63,646 bytes versus first 63,881; its metadata showed built-in activeRetell 0, user course still 3 answers. Test-created export files and download artifacts were removed after validation. Export was intentionally changed from a browser blob download to Host-written files in a managed folder because the browser path surfaced a separate download interaction; the final screenshots show the working managed-folder flow. Existing v0.4/v0.3/v0.1 surfaces are retained historical evidence for unchanged features; some library screenshots still show older pack/version labels. Checks below are observations from the saved PNGs and live interaction, not automated pixel assertions. v0.6.0 delayed-variant evidence: DSH actually loaded v0.6.0 with built-in pack r4. To reach the 24h+ state without waiting a day, a controlled fixture was made by loading the real exported schema-5 state into the production store in memory, running immediate cold verification on the built-in node-cycle, backdating only learnerVerifiedAt by 25.5 hours, then running a variant round and saving synthetic examiner feedback (deliberately open) through store methods. The user-owned course was untouched; fixture archives were imported through the real UI. Clicking \"做延迟变式复验\" created the real variant session in running Host and the captured screen shows the authored cue with no old answer, gap wording, or sources. The awaiting screenshot came from the completed fixture, then the real UI invoked \"我确认延迟复验也通过\" while examiner opinion was still open; the confirmed screenshot shows the delayed badge and separate undo controls. Clicking \"撤销延迟复验确认\" in the real UI returned to immediate-only with delayed evidence still offered. No real-model evaluation was run for the v0.6 variant fixture; those model opinions are synthetic test inputs, not proof of examiner accuracy. Built-in progress was reset via real UI afterwards to remove synthetic records. Earlier v0.5 real export/preview/restore fixtures and v0.4/v0.3/v0.1 surfaces are retained; old screenshots may show older versions. Checks are observations from saved PNGs and live interaction.\n\nv1.0.0 subtraction check: after rebuilding client.js and reloading the running desktop UI, a clean fixture archive made with content-pack r5 by the updated store was restored through the real archive dialog (user-owned course was not included or edited). The real Retell home and Learn map showed exactly five tabs — 反讲, 误解, 学习地图, 练习, 复习 — with no 进度 dashboard and no 问搭子 button; the renamed node 复习与学习档案 and its updated archive explanation were visible. wide-workspace, wide-retell-home and the README workspace-wide.png were recaptured at 1478x912 from these real screens; the supplied user state was then restored from its real export (2 courses, 0 answers). Surfaces not recaptured remain historical captures from v0.3–v0.6 and may show the now-removed Progress tab or Ask Buddy button; do not read them as current v1.0.0 UI evidence. No real-model evaluation or user learning outcome was measured.",
   "surfaces": [
     {
       "id": "wide-delayed-ready",
@@ -234,13 +234,13 @@
       "width": 1478,
       "height": 912,
       "pixelRatio": 1,
-      "state": "Retell home after one completed round and page reload; seven concrete points, persisted schedule and history",
+      "state": "Clean built-in content-pack r5 fixture restored through the real archive dialog; Retell home in v1.0.0 after subtraction",
       "method": "manual",
       "screenshot": "docs/images/acceptance/wide-retell-home.png",
       "checks": [
-        "Retell is the selected first tab; 学习地图, 练习, 复习 and 进度 remain available without 问搭子 acting as the opening action.",
-        "The page shows the v0.3 tagline, seven concrete points including the new 先反讲，再对照反馈, one recorded point, next retell time, and a completed-round history row.",
-        "Only titles, dates and status badges appear before starting; no overview, detailed explanation, source passage, quiz answer or previous answer is expanded."
+        "Retell is the selected first tab; 误解, 学习地图, 练习 and 复习 7 remain available, with no 进度 tab and no 问搭子 button.",
+        "Seven concrete points are shown, including the rewritten 复习与学习档案; this clean fixture has no recorded retell round or history rows.",
+        "Before starting only titles and status badges appear; no overview, detailed explanation, source passage, quiz answer or previous answer is expanded."
       ]
     },
     {
@@ -274,15 +274,16 @@
     {
       "id": "wide-workspace",
       "width": 1478,
-      "height": 913,
+      "height": 912,
       "pixelRatio": 1,
-      "state": "Saved course, study map tab, populated content, dark theme, Simplified Chinese",
+      "state": "Clean built-in content-pack r5 fixture restored through the real archive dialog; Learn map tab shows the updated v1.0.0 workspace in dark theme, Simplified Chinese",
       "method": "manual",
       "screenshot": "docs/images/acceptance/wide-workspace.png",
       "checks": [
-        "The plugin pane fills its allocated main area from the app bar to the bottom edge without blank outer gutters or a page-level horizontal scrollbar.",
+        "The plugin pane fills its allocated main area without blank outer gutters or a page-level horizontal scrollbar.",
         "Knowledge map, study card, and source pane are simultaneously visible; text wraps inside each column and each pane can scroll independently.",
-        "The selected leaf, mastery counts, AI explanation table, source passage [src-1-c0], and toolbar controls are readable and not overlapping at 1478x913."
+        "The tab row shows only 反讲, 误解, 学习地图, 练习, 复习 7: there is no 进度 tab and no 问搭子 button in the course bar.",
+        "The center explanation and right-hand course handbook show the updated r5 wording: model calls are limited to explicit course-draft generation and examiner feedback; the selected built-in node is readable at 1478x912."
       ]
     },
     {
@@ -336,7 +337,7 @@
       "method": "manual",
       "screenshot": "docs/images/acceptance/narrow-study.png",
       "checks": [
-        "Only the study card occupies the body; 地图, 原文, and 问搭子 controls remain visible in the course bar.",
+        "Only the study card occupies the body; 地图 and 原文 controls remain visible in the course bar.",
         "Title, status, summary box, guided explanation, comparison table, and action text wrap inside the 744px window without horizontal scrolling.",
         "Touch targets and text remain readable; the layout is not a squeezed three-column grid."
       ]
@@ -378,8 +379,8 @@
       "method": "manual",
       "screenshot": "docs/images/acceptance/narrow-retell-home.png",
       "checks": [
-        "At narrow width reference buttons (地图/原文) and 问搭子 are hidden during retell; only the two-column point cards and tabs remain in the body.",
-        "All tabs, the long explanation-first tagline, point titles, next-retell time and progress note wrap or fit without horizontal scrolling.",
+        "At narrow width reference buttons (地图/原文) are hidden during retell; only the point cards and tabs remain in the body.",
+        "All remaining tabs, the long explanation-first tagline, point titles, next-retell time and progress note wrap or fit without horizontal scrolling.",
         "The screenshot was captured with one built-in retell record; that record and its schedule were subsequently reset through the built-in progress control."
       ]
     }

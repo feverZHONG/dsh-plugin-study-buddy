@@ -34,8 +34,6 @@ const LIMITS = Object.freeze({
   maxOptions: 8,
   maxQuestionPrompt: 6000,
   maxExplanationChars: 40000,
-  maxTutorQuestion: 4000,
-  maxTutorHistory: 8,
   maxRetellAnswer: 8000,
   maxRetellAttempts: 3,
   maxRetellContext: 18000,
@@ -59,15 +57,12 @@ function round1(value) {
         'library.title':'我的学习', 'library.emptyTitle':'先讲出来，才知道自己会不会', 'library.emptyBody':'不用先导入资料：随包课程可以直接开始反讲。也可以导入笔记或文档生成自己的课程，再合上资料讲给考官听。', 'library.import':'导入资料', 'library.courseCount':'{n} 门课程', 'library.open':'开始反讲', 'library.due':'{n} 张待复习', 'library.retellDue':'{n} 个点待重讲', 'library.misconceptions':'{n} 条误解待处理', 'library.questions':'{n} 道题', 'library.mastered':'已掌握 {done}/{total}', 'library.delete':'删除课程', 'library.deleteConfirm':'删除“{title}”以及它的全部资料、题目、反讲与误解记录、复习安排？此操作无法撤销。', 'library.continue':'进入课程', 'library.noDue':'今日复习已清空', 'library.new':'新建课程', 'library.builtinBadge':'内置课程', 'library.builtinFor':'适配 v{version} · 内容包 r{revision}', 'library.resetProgress':'重置进度', 'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。', 'library.builtinUpdated':'内置课程已更新到内容包 r{version}。{summary}', 'library.builtinDeferred':'内置课程有更新，但你还有未结束的练习或反讲；结束本轮后刷新页面即可应用，正在作答的内容不会中途消失。', 'library.builtinError':'内置课程包未能通过校验，本次没有改动已有课程；你仍可继续使用自己的课程。请更新或重新安装插件后再试。',
         'import.title':'导入资料，生成课程草稿', 'import.hint':'资料只在提取和生成时使用。点击生成会把下面的内容交给所选模型；生成结果先预览，保存前不会入库。', 'import.files':'选择文档', 'import.drop':'也可以把文件拖到这里', 'import.formats':'Markdown、TXT、HTML、带文字层的 PDF、DOCX、PPTX、EPUB', 'import.paste':'或者直接粘贴笔记', 'import.pastePlaceholder':'在这里粘贴学习资料…', 'import.addPaste':'加入这段文字', 'import.pastedName':'粘贴的笔记', 'import.sources':'已准备的资料', 'import.chars':'{n} 字', 'import.totalChars':'合计字数', 'import.limit':'项目合计最多 {n} 字', 'import.titleLabel':'课程标题（可选）', 'import.titlePlaceholder':'例如：数据库索引基础', 'import.goalLabel':'学习目标（可选）', 'import.goalPlaceholder':'我想能解释……并解决……', 'import.modelLabel':'使用的模型', 'import.followDefault':'跟随 DSH 默认模型', 'import.generate':'生成课程草稿', 'import.generating':'正在生成', 'import.cancel':'取消生成', 'import.preview':'课程草稿预览', 'import.previewHint':'这是模型草稿，还没有保存。内容可能出错；请对照原文，移除不想学习的知识点后保存。', 'import.saveCourse':'保存课程', 'import.saving':'保存中…', 'import.nodeTitle':'知识点', 'import.toggleNode':'保留此知识点', 'import.noNodes':'至少保留一个带题目的知识点。', 'import.retry':'重新生成', 'import.readError':'无法读取这份资料：{message}', 'import.addMore':'添加资料', 'import.needSources':'至少添加一份有文字的资料来源。', 'import.modelUnavailable':'当前没有可调用模型，资料仍可保留，但生成不可用。', 'import.building':'模型正在阅读并设计课程。可以先看进度，也可以随时停止；取消不会留下半份课程。',
         'stage.waiting':'等待模型响应', 'stage.reasoning':'模型正在梳理资料', 'stage.generating':'正在组织讲解、题目与闪卡', 'stage.finalizing':'正在完成输出', 'stage.preparing':'正在检查原文分段', 'stage.condensing':'正在分段归纳', 'stage.outlining':'正在整理知识地图', 'stage.validating':'正在校验引用与题目', 'stage.connecting':'正在准备请求',
-        'tabs.retell':'反讲', 'tabs.misconceptions':'误解', 'tabs.learn':'学习地图', 'tabs.practice':'练习', 'tabs.review':'复习', 'tabs.progress':'进度',
-        'workspace.map':'知识框架', 'workspace.outline':'文字大纲', 'workspace.mapHint':'点击知识点打开学习卡片。', 'workspace.expand':'展开全部', 'workspace.collapse':'收起全部', 'workspace.zoomIn':'放大地图', 'workspace.zoomOut':'缩小地图', 'workspace.sources':'原文资料', 'workspace.openSources':'原文', 'workspace.openMap':'地图', 'workspace.ask':'问搭子', 'workspace.untitled':'未选择知识点', 'workspace.choosePoint':'从左侧知识地图选择一个知识点开始。', 'workspace.chooseLeaf':'可以阅读概述；小测会在有题目的具体知识点上开放。', 'workspace.chapterTest':'章节检测', 'workspace.startPointQuiz':'小测这个知识点', 'workspace.fullCourse':'整门课程',
+        'tabs.retell':'反讲', 'tabs.misconceptions':'误解', 'tabs.learn':'学习地图', 'tabs.practice':'练习', 'tabs.review':'复习', 'workspace.map':'知识框架', 'workspace.outline':'文字大纲', 'workspace.mapHint':'点击知识点打开学习卡片。', 'workspace.expand':'展开全部', 'workspace.collapse':'收起全部', 'workspace.zoomIn':'放大地图', 'workspace.zoomOut':'缩小地图', 'workspace.sources':'原文资料', 'workspace.openSources':'原文', 'workspace.openMap':'地图', 'workspace.untitled':'未选择知识点', 'workspace.choosePoint':'从左侧知识地图选择一个知识点开始。', 'workspace.chooseLeaf':'可以阅读概述；小测会在有题目的具体知识点上开放。', 'workspace.chapterTest':'章节检测', 'workspace.startPointQuiz':'小测这个知识点', 'workspace.fullCourse':'整门课程',
         'status.new':'待学习', 'status.practicing':'练习中', 'status.weak':'需加强', 'status.mastered':'已掌握', 'status.legend':'按答题证据计算：至少两个不同题目最近答对，且最近一次答对，才算这个知识点已掌握。',
-        'card.summary':'先用自己的话理解', 'card.explanation':'AI 详解', 'card.authoredExplanation':'结构化详解', 'card.think':'思考一下', 'card.flash':'知识闪卡', 'card.flashReveal':'翻面看答案', 'card.flashHide':'收回答案', 'card.thinkHint':'不用打分。把想法写下来，或带着它去问搭子。', 'card.ask':'带着想法问搭子', 'card.source':'回看原文', 'card.quiz':'去小测', 'card.quizHint':'学完再提取一次，比再读一遍更有用。', 'card.noExplain':'这份内容没有为这个知识点提供结构化详解，可以先看概述和原文。', 'card.sourceMissing':'这份内容没有可用的原文引用，请谨慎判断。', 'card.count':'这道题将用于检验：{title}', 'card.evidence':'作答 {attempts} 次 · {correct} 个题目最近答对（共 {total} 题）',
+        'card.summary':'先用自己的话理解', 'card.explanation':'AI 详解', 'card.authoredExplanation':'结构化详解', 'card.think':'思考一下', 'card.flash':'知识闪卡', 'card.flashReveal':'翻面看答案', 'card.flashHide':'收回答案', 'card.source':'回看原文', 'card.quiz':'去小测', 'card.quizHint':'学完再提取一次，比再读一遍更有用。', 'card.noExplain':'这份内容没有为这个知识点提供结构化详解，可以先看概述和原文。', 'card.sourceMissing':'这份内容没有可用的原文引用，请谨慎判断。', 'card.count':'这道题将用于检验：{title}', 'card.evidence':'作答 {attempts} 次 · {correct} 个题目最近答对（共 {total} 题）',
         'source.title':'学习源文件', 'source.pick':'点击原文引用或知识点回溯，会定位到对应段落。', 'source.empty':'还没有选中的段落。', 'source.chunk':'段落 {n}', 'source.noRefs':'这个知识点暂无直接引用。可以在右侧全文里核对。', 'source.truncated':'仅显示原文资料。生成、回答和保存都在本地由你主动触发。',
         'practice.heading':'练习与检测', 'practice.hint':'先独立作答，再看解析。章节检测的回顾会保留未答题。', 'practice.choose':'选择一个知识点开始小测，或在上级章节开始章节检测。', 'practice.start':'开始练习', 'practice.active':'正在作答', 'practice.answered':'已作答 {done}/{total}', 'practice.single':'单选题', 'practice.multi':'多选题（选出所有正确选项）', 'practice.truefalse':'判断题', 'practice.fill':'填空题', 'practice.short':'简答题', 'practice.yourAnswer':'你的作答', 'practice.placeholderChoice':'请选择一个选项', 'practice.placeholderMulti':'可多选', 'practice.placeholderFill':'填写答案', 'practice.placeholderShort':'用你自己的话解释，不要求逐字一致…', 'practice.true':'正确', 'practice.false':'错误', 'practice.submit':'提交作答', 'practice.submitting':'提交中…', 'practice.correct':'答对了', 'practice.incorrect':'答错了', 'practice.partial':'部分答到', 'practice.pending':'先对照参考答案自评', 'practice.reference':'参考答案 / 评分依据', 'practice.expected':'正确答案', 'practice.explanation':'解析', 'practice.related':'回看原文', 'practice.self':'你刚才的作答与参考要点相比如何？', 'practice.got':'答到了要点', 'practice.missed':'还没答到', 'practice.next':'下一题', 'practice.finish':'结束并查看回顾', 'practice.finishEarly':'结束练习', 'practice.review':'测验回顾', 'practice.accuracy':'正确率 {n}%', 'practice.summaryCounts':'答对 {correct} · 答错/未掌握 {wrong} · 未作答 {blank}', 'practice.retryWeak':'只重测薄弱点', 'practice.back':'返回学习', 'practice.noMore':'这个范围暂时没有更多题目。', 'practice.ended':'本次练习已结束', 'practice.correctLabel':'你的答案', 'practice.answerMissing':'未作答', 'practice.weakNone':'本次没有需要重测的题。', 'practice.startChapter':'章节检测从这里开始', 'practice.note':'简答题由你对照参考要点自评；模型只帮助解释，不替代你的判断。', 'practice.recorded':'作答已记录', 'practice.deferred':'完成本轮后，在测验回顾中统一查看正确答案、解析和未答题。',
         'review.heading':'到期复习', 'review.sub':'这些回忆卡按 FSRS 安排。先在心里回答，再显示答案，按真实难易自评。', 'review.due':'今天到期 {n} 张', 'review.none':'现在没有到期回忆卡。复习安排会随真实作答不断调整。', 'review.start':'开始复习', 'review.card':'回忆卡', 'review.front':'问题', 'review.back':'答案', 'review.show':'显示答案', 'review.rate':'这次想起来的难度如何？', 'review.again':'完全忘了', 'review.hard':'想起来但很费力', 'review.good':'正常想起来', 'review.easy':'毫不费力', 'review.left':'本轮还剩 {n} 张', 'review.done':'这一轮复习完成', 'review.doneBody':'下一次到期时间已经按你的真实回忆结果安排。', 'review.againTop':'返回复习', 'review.frontHint':'先不要看答案，试着完整回忆。', 'review.source':'对照知识点',
-        'progress.heading':'学习进展', 'progress.overview':'掌握概览', 'progress.points':'个知识点', 'progress.goal':'每周学习目标', 'progress.goalHint':'选择一个你觉得可持续的天数，不做连续打卡施压。', 'progress.days':'每周 {n} 天', 'progress.activity':'最近学习活动（UTC 日期分组）', 'progress.activityEmpty':'还没有作答记录。完成一次练习或复习后会出现在这里。', 'progress.weak':'需要再练的知识点', 'progress.weakNone':'目前没有标记为需加强的知识点。', 'progress.reviewThisWeek':'本周已学习 {n} 天', 'progress.answers':'作答 {n} 次', 'progress.reviews':'复习 {n} 次', 'progress.criterion':'进度是学习反馈，不是成绩。它只读取你的作答与自评记录，模型不会直接修改掌握状态。', 'progress.settings':'课程设置', 'progress.rename':'课程标题', 'progress.saveSettings':'保存设置', 'progress.delete':'删除这门课程', 'progress.data':'资料与答题记录保存在本机 DSH 的 study_buddy 存储域，不会自动同步到其他设备。', 'progress.reset':'重置学习进度', 'progress.builtinInfo':'内置课程 · 适配 v{version} · 内容包 r{revision}',
-        'tutor.title':'问搭子', 'tutor.scope':'回答范围', 'tutor.node':'当前知识点', 'tutor.course':'整门课程', 'tutor.clear':'清空对话', 'tutor.placeholder':'哪里没想通？可以问概念、区别或一道题…', 'tutor.send':'提问', 'tutor.stop':'停止生成', 'tutor.thinking':'正在读原文并组织回答…', 'tutor.intro':'我会优先结合原文回答，并用 [段落编号] 标出依据。这个范围只在你点击提问时发送给模型。', 'tutor.failed':'回答没有完成。可以重试；已输入的问题会留在这里。', 'tutor.citations':'点击引用可回看原文', 'tutor.noNode':'选择知识点后可使用“当前知识点”范围，也可以直接问整门课程。',
         'misconceptions.title':'误解本', 'misconceptions.tagline':'只有你确认过的缺口才会留在这里。考官说“补上了”不是结案。', 'misconceptions.intro':'待修补的记录可以直接带提示练习，也可以再脱稿讲一次。只有确认之后、不显示误解提示的新一轮反讲，才能作为你亲自确认补上的依据。', 'misconceptions.needsWork':'待修补', 'misconceptions.awaiting':'待你核对', 'misconceptions.verified':'已确认补上', 'misconceptions.needsWorkHint':'这些是你认可、还没有独立脱稿复验证据的误解。', 'misconceptions.awaitingHint':'后来有一次脱稿反讲留下了回答，考官意见只是参考；由你看过之后决定是否确认补上。', 'misconceptions.verifiedHint':'你曾亲自确认补上。记录保留供以后回看，也可以撤销。', 'misconceptions.emptyTitle':'还没有确认的误解', 'misconceptions.emptyBody':'在反讲反馈里把确实漏了或说错的点记下来，它们就会出现在这里。', 'misconceptions.emptyPending':'现在没有待处理的误解。已确认补上的记录在下面。', 'misconceptions.noVerified':'还没有已确认补上的记录。', 'misconceptions.examinerStillOpen':'考官仍认为这里有问题', 'misconceptions.examinerResolved':'考官认为这次补上了', 'misconceptions.originAnswer':'你当时的回答', 'misconceptions.acceptedAt':'确认于 {date}', 'misconceptions.verifiedAt':'你于 {date} 确认补上', 'misconceptions.evidenceTitle':'可用来核对的脱稿回答', 'misconceptions.evidenceAnswer':'这次你怎么讲', 'misconceptions.evidenceMissing':'还没有可用的独立复验：需要在确认这条误解之后，重新开始一轮不展示提示的反讲并拿到考官反馈。', 'misconceptions.evidenceReady':'这次反讲没有展示这条误解。下面的回答和考官意见由你核对。', 'misconceptions.confirm':'我确认已补上', 'misconceptions.confirmHint':'确认会记录你的判断和所依据的回答，不是让考官替你决定；你可以随时撤销。', 'misconceptions.confirmOpenHint':'考官仍认为需修补。你看过上面的新回答后，仍可由自己确认已补上；也可以继续修补。', 'misconceptions.repairOne':'针对这个点修补', 'misconceptions.repairAll':'修补这个节点的全部误解（{n}）', 'misconceptions.rechallenge':'再脱稿复验', 'misconceptions.undoVerify':'撤销确认', 'misconceptions.stopTracking':'不再追踪', 'misconceptions.removeConfirm':'不再追踪这条误解？原始回答、考官反馈和引用仍会留在本轮历史里。', 'misconceptions.pendingCount':'待处理 {n}', 'misconceptions.sourcesNote':'点击引用核对原文。', 'misconceptions.targetedPracticeNote':'定向修补带提示，只用于练习，不算独立复验。', 'misconceptions.finishActive':'还有一轮反讲没有结束。先完成或放弃当前轮，再从误解本开始新的练习或复验。', 'misconceptions.counts':'待修补 {needs} · 待核对 {awaiting} · 已确认 {verified}', 'misconceptions.noNode':'这个知识点已不在当前版本。', 'misconceptions.noEvidenceBadge':'还缺脱稿复验', 'misconceptions.evidenceBadge':'已有脱稿证据', 'misconceptions.targetedNote':'带提示练习', 'misconceptions.verifiedCount':'已确认补上 {n}', 'toast.saved':'设置已保存', 'toast.deleted':'课程已删除', 'toast.savedCourse':'课程已保存', 'toast.builtinReset':'内置课程的学习进度已重置', 'error.conflict':'这门课程在另一个标签页更新过，已经为你刷新，请再试一次。', 'error.ai-unavailable':'没有可用模型。请先在 DSH 配置默认模型或选择其他模型。', 'error.ai-cancelled':'已停止，本次结果没有保存。', 'error.ai-invalid-output':'模型输出未通过校验，本次没有保存。可以重试或换一个模型。', 'error.ai-rate-limited':'模型服务暂时限流或额度不足，请稍后再试。', 'error.ai-timeout':'模型服务报告超时，本次没有保存。', 'error.ai-truncated':'模型输出在完成前被截断，本次没有保存。请减少资料或换用输出更长的模型。', 'error.unauthorized':'当前不是 DSH 的所有者会话，无法读取学习资料。', 'error.network':'无法连接 DSH 服务，请确认应用仍在运行。', 'error.fallback':'操作没有完成。原有数据和课程没有被覆盖。', 'error.builtin-course-readonly':'内置课程内容随插件版本更新，不能在这里改名、停用题目或删除；可以调整每周目标或重置学习进度。', 'error.not-builtin-course':'只有内置课程可以使用这个重置操作。',
         'retell.variantBanner':'延迟变式复验', 'retell.variantBadge':'满 24 小时后 · 另一种问法', 'retell.variantHint':'这轮不展示旧回答、误解文字或参考资料，只换一种问法再讲。考官意见仍是参考，是否通过由你核对后亲自确认；普通练习排期不能代替这里的延迟证据。', 'retell.variantAskTitle':'换一种问法，再脱稿讲一次', 'retell.variantAskBody':'按上面的新情境重新组织解释。不要找旧答案；这轮的回答只用于你确认这条误解是否经得起时间。', 'misconceptions.delayedVerified':'已确认 · 延迟复验通过', 'misconceptions.delayedLevel':'延迟变式复验已确认', 'misconceptions.immediateLevel':'即时脱稿复验', 'misconceptions.delayedVerifiedHint':'你在 {date} 亲自确认：隔了至少 24 小时的变式回答仍能讲清。', 'misconceptions.delayedEvidenceTitle':'隔一段时间、换一种问法的回答', 'misconceptions.delayedEvidenceReadyBadge':'待你核对延迟证据', 'misconceptions.delayedEvidenceConfirmed':'你已确认', 'misconceptions.delayedEvidenceReady':'距你确认补上 {hours} 小时后的回答（{source}）；这不是今天重讲，也不是定向修补。', 'misconceptions.cueAuthored':'作者预写变式提示', 'misconceptions.cueDerived':'按课程标题生成的应用提示，没有让模型补写知识', 'misconceptions.cueLabel':'这轮的新问法', 'misconceptions.delayedAnswerLabel':'你隔了一段时间的回答', 'misconceptions.delayedExaminerResolved':'考官参考：这次变式也讲到了这个点', 'misconceptions.delayedExaminerOpen':'考官参考：仍认为这里没讲清', 'misconceptions.delayedExaminerUnknown':'考官没有对这个跟踪点给出意见', 'misconceptions.confirmDelayedHint':'确认只记录你的判断与这次延迟回答，不改变原先的确认时间；可单独撤销延迟确认。', 'misconceptions.confirmDelayedOpenHint':'考官仍保留意见。你看过新回答后，可以不确认，继续修补或以后再试；也可以根据自己的判断确认延迟复验通过。', 'misconceptions.delayedReadyBadge':'已满 24 小时 · 可以开始延迟变式复验', 'misconceptions.delayedWaitingBadge':'延迟变式复验尚未到期', 'misconceptions.delayedReadyHint':'从你确认补上的时间起已满 24 小时。本轮会换一种问法，不展示旧回答或误解提示；考官意见只供你核对，不会自动结案。', 'misconceptions.delayedWaitingHint':'即时确认仍然有效。要等到 {date}（确认补上满 24 小时后）才能做延迟变式复验；FSRS 的练习排期只是复习节奏，不充当这个时间门槛。', 'misconceptions.confirmDelayed':'我确认延迟复验也通过', 'misconceptions.startDelayed':'做延迟变式复验', 'misconceptions.undoDelayedVerify':'撤销延迟复验确认',
         'retell.heading':'反讲教练', 'retell.targetedTitle':'定向修补（带提示）', 'retell.targetedHint':'这一轮会展示你确认过的误解和引用，只用于练习，不算脱稿复验证据。', 'retell.verifiedGap':'你已确认补上', 'retell.awaitingCheckGap':'考官认为补上了 · 待你脱稿核对', 'retell.targetedBadge':'带提示练习', 'retell.tagline':'合上资料，先讲给一个没学过的人听。', 'retell.intro':'反讲不展示概述、详解、答案或原文。先凭自己的理解讲出来，再请考官对照资料追问。', 'retell.closedBook':'关卷提示', 'retell.dueTitle':'今天到期重讲', 'retell.allPoints':'其他可反讲的知识点', 'retell.dueBadge':'今天重讲', 'retell.newBadge':'还没反讲', 'retell.start':'开始反讲', 'retell.continue':'继续这一轮', 'retell.chooseHint':'选择具体知识点；上级章节会通过其中内容一起被检验。', 'retell.empty':'这门课程暂时没有具体知识点可反讲。', 'retell.promptLabel':'这次要讲清', 'retell.promptTitle':'如果你对面坐着一个完全没学过它的人，你会怎么讲？', 'retell.promptBody':'说清它是什么、为什么成立或重要、怎样用，以及容易误解的边界。不要照读原文，也不要先找答案。', 'retell.placeholder':'合上资料，用你自己的话讲出来…', 'retell.charCount':'{n} / {max} 字', 'retell.submit':'请考官看看', 'retell.saving':'正在保存你的回答…', 'retell.evaluating':'考官正在对照资料，想一个追问…', 'retell.retry':'重试考官', 'retell.waiting':'回答已保存在本机。考官还没有反馈。', 'retell.failed':'这次没有拿到考官反馈；你的回答已经保存，可以重试。', 'retell.selfRate':'不等反馈，直接自评', 'retell.openReference':'去看参考资料', 'retell.returnToRetell':'回到反讲', 'retell.referenceNote':'现在看资料属于准备，不会让刚才的回答变成开卷证据。', 'retell.evidenceNote':'考官反馈只供参考，不是掌握判定，也不会直接改变题目掌握度或闪卡排期。只有你确认的缺口才记入自己的误解记录。', 'retell.turns':'本轮第 {n} / {max} 次回答', 'retell.answerN':'第 {n} 次回答', 'retell.yourExplanation':'你的回答', 'retell.verdict.clear':'考官参考：讲得较完整', 'retell.verdict.partial':'考官参考：主干有了，还缺一些关键处', 'retell.verdict.unclear':'考官参考：还需要重新组织', 'retell.strengths':'你讲到的', 'retell.gaps':'考官想再听清的', 'retell.noGaps':'考官没有标出具体缺口。', 'retell.followUp':'考官追问', 'retell.followUpHint':'只追一个问题。可以接着写，不必先逐条接受反馈。', 'retell.followUpPlaceholder':'接着回答这个追问…', 'retell.sendFollowUp':'提交追问回答', 'retell.rateTitle':'下次什么时候再脱稿重讲？', 'retell.rateHint':'下一次排期只根据你自己的掌握感，不按考官的判断。','retell.rateAgain':'仍要从头讲', 'retell.rateHard':'能讲但总卡住', 'retell.rateGood':'基本能脱稿讲清', 'retell.rateEasy':'能讲给别人并举例子', 'retell.endRound':'这轮先到这里', 'retell.rateNow':'选择掌握感并安排下次', 'retell.rateLater':'先继续看反馈，暂不排期', 'retell.roundDone':'这轮反讲已记录', 'retell.roundDoneBody':'下一次重讲已按你的自评安排。这里保存的是表述练习，不会把考官意见写进客观题掌握度。', 'retell.nextDue':'下次重讲：{date}', 'retell.newRound':'再开一轮', 'retell.chooseAnother':'选择其他知识点', 'retell.viewRound':'查看这轮回答与反馈', 'retell.recentRounds':'已经结束的反讲', 'retell.historyTitle':'本轮回答与反馈', 'retell.historyEmpty':'提交后会保留每次回答、考官反馈和你的确认。', 'retell.abandon':'放弃本轮', 'retell.abandonConfirm':'放弃本轮？已经获得考官反馈的回答会保留为历史；尚未提交的草稿和还没有成功评价的回答会移除。已有重讲排期不会被清空。', 'retell.accept':'确实如此，记下', 'retell.dismiss':'我不同意，忽略', 'retell.accepted':'已记入误解记录', 'retell.dismissed':'已忽略这条意见', 'retell.undo':'重新判断', 'retell.resolved':'考官认为这次补上了', 'retell.stillOpen':'考官认为还没补上', 'retell.unreviewed':'待你核对', 'retell.kind.missing':'遗漏', 'retell.kind.misconception':'误解', 'retell.kind.imprecise':'不够准确', 'retell.kind.unsupported':'资料不支持', 'retell.noFeedback':'这轮没有保存考官反馈', 'retell.savedAt':'保存于 {date}', 'retell.sourcesNote':'点击段落编号可核对原文。', 'retell.error.savedOnly':'回答已经保存在本地；考官反馈失败不会丢失你的作答。', 'retell.draftNote':'未提交的草稿只留在当前页面或浏览器本地。', 'retell.finishedNote':'这轮已结束，不会在首屏显示旧答案。', 'retell.chooseAgain':'从下面选一个点，重新开始不看资料的反讲。', 'retell.acceptedCount':'待处理误解：{n}', 'retell.practicedCount':'已留下 {n} 个点的反讲记录', 'retell.noSchedule':'还没有重讲排期记录。', 'retell.error.retell-in-progress':'还有一轮反讲没有结束。先完成或放弃它，再选其他知识点。', 'retell.error.retell-closed':'这一轮已经结束。可以回到反讲首页重新开始。', 'retell.error.retell-awaiting-feedback':'上一条回答还在等考官反馈；先等待或重试。', 'retell.error.retell-round-full':'本轮已有三次回答。先结束并自评，再开新一轮。', 'retell.error.retell-evaluation-pending':'考官还没有完成这一条回答。请等待、重试，或放弃本轮。', 'retell.error.retell-answer-required':'先写下你的解释，再请考官看。', 'retell.error.retell-answer-too-long':'单次回答太长了。请压缩到 {max} 字以内，讲清主干和关键边界即可。', 'retell.error.retell-already-assessed':'这条回答已经有考官反馈。重试不会重复生成。', 'retell.error.node-not-found':'这个知识点已经不在当前课程里。', 'retell.error.retell-node-missing':'这一轮对应的知识点已不可用，可以放弃本轮后重新选择。', 'retell.sourceMissing':'这条反馈没有可用的原文引用。', 'retell.error.retell-focus-invalid':'只能选择这个知识点下已确认且未结案的误解。', 'retell.error.retell-gap-not-accepted':'只有你确认过的误解才能标记为已补上。', 'retell.error.retell-verification-unavailable':'还没有可用的独立证据。先完成一轮不展示提示的脱稿反讲，再自己确认。', 'retell.error.retell-gap-not-found':'这条误解记录已经不存在，可能在其他页面更新过。', 'retell.error.retell-gap-mismatch':'考官反馈指向了无法匹配的旧误解，本次没有保存。请重试。', 'retell.error.retell-point-only':'请选择带问题的具体知识点。', 'retell.error.retell-session-not-found':'没有找到这一轮反讲，请回到反讲首页重新开始。', 'retell.error.retell-attempt-not-found':'没有找到这条已保存的回答。',
@@ -80,15 +75,12 @@ function round1(value) {
         'library.title':'My learning', 'library.emptyTitle':'You only know it once you can explain it', 'library.emptyBody':'Start retelling the bundled course without importing anything. You can also turn your own notes into a course, then close the material and explain it to the examiner.', 'library.import':'Import material', 'library.courseCount':'{n} courses', 'library.open':'Start retelling', 'library.due':'{n} due for review', 'library.retellDue':'{n} due to retell', 'library.misconceptions':'{n} misconceptions to work on', 'library.questions':'{n} questions', 'library.mastered':'{done}/{total} mastered', 'library.delete':'Delete course', 'library.deleteConfirm':'Delete “{title}”, including its sources, questions, retell and misconception records, and review schedule? This cannot be undone.', 'library.continue':'Open course', 'library.noDue':'No reviews left for today', 'library.new':'New course', 'library.builtinBadge':'Built-in course', 'library.builtinFor':'For v{version} · content pack r{revision}', 'library.resetProgress':'Reset progress', 'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, and sessions for “{title}”? The course content and your own courses stay. This cannot be undone.', 'library.builtinUpdated':'The built-in course was updated to content pack r{version}. {summary}', 'library.builtinDeferred':'The built-in course has an update, but an unfinished practice or retell round is still open. Finish it and refresh to apply the update; current work will not disappear mid-round.', 'library.builtinError':'The built-in course pack did not pass validation, so existing courses were not changed. Your own courses still work. Update or reinstall the plugin and try again.',
         'import.title':'Turn material into a course draft', 'import.hint':'Sources are used for extraction and generation. Clicking generate sends the content below to the selected model. The result is only a preview until you save it.', 'import.files':'Choose documents', 'import.drop':'or drop files here', 'import.formats':'Markdown, TXT, HTML, text-layer PDF, DOCX, PPTX, EPUB', 'import.paste':'Or paste notes directly', 'import.pastePlaceholder':'Paste your study material here…', 'import.addPaste':'Add this text', 'import.pastedName':'Pasted note', 'import.sources':'Prepared sources', 'import.chars':'{n} characters', 'import.totalChars':'Total characters', 'import.limit':'Up to {n} characters per project', 'import.titleLabel':'Course title (optional)', 'import.titlePlaceholder':'e.g. Database indexing fundamentals', 'import.goalLabel':'Learning goal (optional)', 'import.goalPlaceholder':'I want to be able to explain… and use it to…', 'import.modelLabel':'Model', 'import.followDefault':'Follow my DSH default', 'import.generate':'Generate course draft', 'import.generating':'Generating', 'import.cancel':'Cancel generation', 'import.preview':'Course draft preview', 'import.previewHint':'This is an unsaved model draft and may contain mistakes. Check it against the sources. Remove any point you do not want, then save.', 'import.saveCourse':'Save course', 'import.saving':'Saving…', 'import.nodeTitle':'Knowledge point', 'import.toggleNode':'Keep this point', 'import.noNodes':'Keep at least one point that contains questions.', 'import.retry':'Generate again', 'import.readError':'Could not read this material: {message}', 'import.addMore':'Add more material', 'import.needSources':'Add at least one source with readable text.', 'import.modelUnavailable':'No model is available right now. You can keep your sources, but generation is unavailable.', 'import.building':'The model is reading and designing the course. Watch the progress or stop at any time; cancelling never leaves half a course behind.',
         'stage.waiting':'Waiting for the model', 'stage.reasoning':'The model is thinking through the material', 'stage.generating':'Drafting explanations, questions, and cards', 'stage.finalizing':'Finishing the response', 'stage.preparing':'Checking source passages', 'stage.condensing':'Condensing longer sources', 'stage.outlining':'Building the knowledge map', 'stage.validating':'Checking citations and questions', 'stage.connecting':'Preparing the request',
-        'tabs.retell':'Retell', 'tabs.misconceptions':'Gaps', 'tabs.learn':'Learn', 'tabs.practice':'Practice', 'tabs.review':'Review', 'tabs.progress':'Progress',
-        'workspace.map':'Knowledge map', 'workspace.outline':'Text outline', 'workspace.mapHint':'Select a knowledge point to open its study card.', 'workspace.expand':'Expand all', 'workspace.collapse':'Collapse all', 'workspace.zoomIn':'Zoom in on map', 'workspace.zoomOut':'Zoom out on map', 'workspace.sources':'Sources', 'workspace.openSources':'Sources', 'workspace.openMap':'Map', 'workspace.ask':'Ask buddy', 'workspace.untitled':'No point selected', 'workspace.choosePoint':'Choose a knowledge point in the map to begin.', 'workspace.chooseLeaf':'Read the overview here. Practice opens on specific points that contain questions.', 'workspace.chapterTest':'Chapter test', 'workspace.startPointQuiz':'Quiz this point', 'workspace.fullCourse':'Entire course',
+        'tabs.retell':'Retell', 'tabs.misconceptions':'Gaps', 'tabs.learn':'Learn', 'tabs.practice':'Practice', 'tabs.review':'Review', 'workspace.map':'Knowledge map', 'workspace.outline':'Text outline', 'workspace.mapHint':'Select a knowledge point to open its study card.', 'workspace.expand':'Expand all', 'workspace.collapse':'Collapse all', 'workspace.zoomIn':'Zoom in on map', 'workspace.zoomOut':'Zoom out on map', 'workspace.sources':'Sources', 'workspace.openSources':'Sources', 'workspace.openMap':'Map', 'workspace.untitled':'No point selected', 'workspace.choosePoint':'Choose a knowledge point in the map to begin.', 'workspace.chooseLeaf':'Read the overview here. Practice opens on specific points that contain questions.', 'workspace.chapterTest':'Chapter test', 'workspace.startPointQuiz':'Quiz this point', 'workspace.fullCourse':'Entire course',
         'status.new':'Not started', 'status.practicing':'Practising', 'status.weak':'Needs work', 'status.mastered':'Mastered', 'status.legend':'Based on evidence: at least two different questions most recently answered correctly, including the latest answer, mark this point as mastered.',
-        'card.summary':'Understand it in your own words', 'card.explanation':'Guided explanation', 'card.authoredExplanation':'Structured explanation', 'card.think':'Think about it', 'card.flash':'Recall card', 'card.flashReveal':'Show answer', 'card.flashHide':'Hide answer', 'card.thinkHint':'No grade here. Write down your idea, or take it to the tutor.', 'card.ask':'Ask about my idea', 'card.source':'Trace the source', 'card.quiz':'Take a quiz', 'card.quizHint':'Retrieving after study beats reading it again.', 'card.noExplain':'This content has no structured explanation for this point yet. Start with the summary and source.', 'card.sourceMissing':'This content has no usable source citation. Judge it with care.', 'card.count':'This question checks: {title}', 'card.evidence':'{attempts} attempts · {correct} questions last answered correctly (of {total})',
+        'card.summary':'Understand it in your own words', 'card.explanation':'Guided explanation', 'card.authoredExplanation':'Structured explanation', 'card.think':'Think about it', 'card.flash':'Recall card', 'card.flashReveal':'Show answer', 'card.flashHide':'Hide answer', 'card.source':'Trace the source', 'card.quiz':'Take a quiz', 'card.quizHint':'Retrieving after study beats reading it again.', 'card.noExplain':'This content has no structured explanation for this point yet. Start with the summary and source.', 'card.sourceMissing':'This content has no usable source citation. Judge it with care.', 'card.count':'This question checks: {title}', 'card.evidence':'{attempts} attempts · {correct} questions last answered correctly (of {total})',
         'source.title':'Study sources', 'source.pick':'Click a citation or “Trace the source” to locate its passage here.', 'source.empty':'No passage selected yet.', 'source.chunk':'Passage {n}', 'source.noRefs':'This point has no direct citations. Check the full source on the right.', 'source.truncated':'Only source text is shown here. Generation, questions, and saving are always triggered by you.',
         'practice.heading':'Practice and tests', 'practice.hint':'Answer independently, then read the explanation. Chapter-test reviews keep unanswered questions visible.', 'practice.choose':'Quiz a knowledge point, or start a chapter test from a higher-level chapter.', 'practice.start':'Start practice', 'practice.active':'Answering', 'practice.answered':'{done}/{total} answered', 'practice.single':'Single choice', 'practice.multi':'Multiple choice (select all that apply)', 'practice.truefalse':'True or false', 'practice.fill':'Fill in the blank', 'practice.short':'Short answer', 'practice.yourAnswer':'Your answer', 'practice.placeholderChoice':'Choose one option', 'practice.placeholderMulti':'Select all that apply', 'practice.placeholderFill':'Type your answer', 'practice.placeholderShort':'Explain it in your own words. Exact wording is not required…', 'practice.true':'True', 'practice.false':'False', 'practice.submit':'Submit answer', 'practice.submitting':'Submitting…', 'practice.correct':'Correct', 'practice.incorrect':'Not quite', 'practice.partial':'Partly there', 'practice.pending':'Compare with the reference, then assess yourself', 'practice.reference':'Reference answer / scoring points', 'practice.expected':'Correct answer', 'practice.explanation':'Explanation', 'practice.related':'View source', 'practice.self':'How did your answer compare with the key points?', 'practice.got':'Covered the key points', 'practice.missed':'Missed the key points', 'practice.next':'Next question', 'practice.finish':'Finish and review', 'practice.finishEarly':'End practise', 'practice.review':'Session review', 'practice.accuracy':'{n}% correct', 'practice.summaryCounts':'Correct {correct} · Incorrect/not yet mastered {wrong} · Unanswered {blank}', 'practice.retryWeak':'Retry weak points only', 'practice.back':'Back to study', 'practice.noMore':'No more questions in this scope yet.', 'practice.ended':'This practice session has ended', 'practice.correctLabel':'Your answer', 'practice.answerMissing':'Unanswered', 'practice.weakNone':'Nothing needs a retry from this session.', 'practice.startChapter':'Start a chapter test here', 'practice.note':'You assess short answers against the reference points. Model feedback may help explain, but does not replace your judgement.', 'practice.recorded':'Answer recorded', 'practice.deferred':'Finish this round to see the correct answers, explanations, and unanswered questions together in the session review.',
         'review.heading':'Due reviews', 'review.sub':'These recall cards are scheduled by FSRS. Answer mentally, reveal the answer, then rate how it actually felt.', 'review.due':'{n} due today', 'review.none':'No recall cards are due right now. The schedule adapts to your real reviews.', 'review.start':'Start review', 'review.card':'Recall card', 'review.front':'Prompt', 'review.back':'Answer', 'review.show':'Show answer', 'review.rate':'How difficult was it to recall?', 'review.again':'Forgot it', 'review.hard':'Recalled with effort', 'review.good':'Recalled normally', 'review.easy':'Easy', 'review.left':'{n} cards left in this round', 'review.done':'Review round complete', 'review.doneBody':'The next due time has been scheduled from your actual recall.', 'review.againTop':'Back to review', 'review.frontHint':'Try to recall the whole answer before revealing it.', 'review.source':'Open the knowledge point',
-        'progress.heading':'Learning progress', 'progress.overview':'Mastery at a glance', 'progress.points':'knowledge points', 'progress.goal':'Weekly learning goal', 'progress.goalHint':'Choose a number of days you can sustain. There is no pressure to keep an artificial streak.', 'progress.days':'{n} days a week', 'progress.activity':'Recent activity (grouped by UTC date)', 'progress.activityEmpty':'No answers yet. Practice and reviews will appear here.', 'progress.weak':'Points to revisit', 'progress.weakNone':'No points are currently marked as needing work.', 'progress.reviewThisWeek':'Studied {n} days this week', 'progress.answers':'{n} answers', 'progress.reviews':'{n} reviews', 'progress.criterion':'Progress is feedback, not a grade. It reads only your answers and self-assessments; the model never directly changes mastery.', 'progress.settings':'Course settings', 'progress.rename':'Course title', 'progress.saveSettings':'Save settings', 'progress.delete':'Delete this course', 'progress.data':'Sources and answer records stay in this computer’s local DSH study_buddy storage domain. They are not synced to other devices.', 'progress.reset':'Reset learning progress', 'progress.builtinInfo':'Built-in course · for v{version} · content pack r{revision}',
-        'tutor.title':'Ask your buddy', 'tutor.scope':'Answer scope', 'tutor.node':'Current point', 'tutor.course':'Entire course', 'tutor.clear':'Clear conversation', 'tutor.placeholder':'What is still unclear? Ask about a concept, a distinction, or a question…', 'tutor.send':'Ask', 'tutor.stop':'Stop generating', 'tutor.thinking':'Reading the sources and preparing an answer…', 'tutor.intro':'I will ground the answer in your sources and mark evidence like [passage id]. Only this selected scope is sent to the model when you click Ask.', 'tutor.failed':'The answer did not finish. You can retry; your question is still here.', 'tutor.citations':'Click a citation to view its passage', 'tutor.noNode':'Choose a knowledge point to use the current-point scope, or ask about the entire course.',
         'misconceptions.title':'Misconceptions', 'misconceptions.tagline':'Only gaps you confirm stay here. An examiner saying “addressed” is not closure.', 'misconceptions.intro':'You can practise a pending gap with hints, or retell again from memory. Only a new cold round after confirmation, with no gap cues shown, can support your own decision to mark it resolved.', 'misconceptions.needsWork':'Needs repair', 'misconceptions.awaiting':'Awaiting your check', 'misconceptions.verified':'Confirmed resolved', 'misconceptions.needsWorkHint':'These are gaps you accepted without later independent retell evidence.', 'misconceptions.awaitingHint':'A later cold retell left an answer. Examiner feedback is advisory; review it and decide whether to confirm this as resolved.', 'misconceptions.verifiedHint':'You personally confirmed this as resolved. The record remains for review and can be undone.', 'misconceptions.emptyTitle':'No confirmed misconceptions yet', 'misconceptions.emptyBody':'When you record a gap that was genuinely missing or wrong in retell feedback, it will appear here.', 'misconceptions.emptyPending':'Nothing is pending. Confirmed resolved records are below.', 'misconceptions.noVerified':'No confirmed resolved records yet.', 'misconceptions.examinerStillOpen':'Examiner still sees a problem', 'misconceptions.examinerResolved':'Examiner thinks this was addressed', 'misconceptions.originAnswer':'Your answer at the time', 'misconceptions.acceptedAt':'Confirmed {date}', 'misconceptions.verifiedAt':'You confirmed this resolved on {date}', 'misconceptions.evidenceTitle':'Cold retell answer available for your check', 'misconceptions.evidenceAnswer':'How you explained it this time', 'misconceptions.evidenceMissing':'No independent evidence yet: after confirming this gap, start a new retell with no hints and receive examiner feedback.', 'misconceptions.evidenceReady':'This retell did not show the gap cue. Compare the answer and examiner opinion below yourself.', 'misconceptions.confirm':'I confirm this is resolved', 'misconceptions.confirmHint':'Confirming records your judgement and the answer you relied on; the examiner does not decide for you. You can undo it.', 'misconceptions.confirmOpenHint':'The examiner still sees a problem. After reading the new answer above, you may still confirm it yourself or keep working on it.', 'misconceptions.repairOne':'Repair this gap with hints', 'misconceptions.repairAll':'Repair all gaps for this point ({n})', 'misconceptions.rechallenge':'Retell cold again', 'misconceptions.undoVerify':'Undo confirmation', 'misconceptions.stopTracking':'Stop tracking', 'misconceptions.removeConfirm':'Stop tracking this gap? The original answer, examiner feedback, and citations stay in the round history.', 'misconceptions.pendingCount':'{n} pending', 'misconceptions.sourcesNote':'Click a citation to check the source.', 'misconceptions.targetedPracticeNote':'Targeted repair uses hints. It is practice, not independent verification.', 'misconceptions.finishActive':'A retell round is still open. Finish or abandon it before starting new practice or verification from this notebook.', 'misconceptions.counts':'{needs} need repair · {awaiting} await your check · {verified} confirmed', 'misconceptions.noNode':'This point is no longer in the current version.', 'misconceptions.noEvidenceBadge':'Needs a cold retell', 'misconceptions.evidenceBadge':'Cold-retell evidence available', 'misconceptions.targetedNote':'Practice with hints', 'misconceptions.verifiedCount':'{n} confirmed resolved', 'toast.saved':'Settings saved', 'toast.deleted':'Course deleted', 'toast.savedCourse':'Course saved', 'toast.builtinReset':'Learning progress for the built-in course was reset', 'error.conflict':'This course changed in another tab. Your view was refreshed; try once more.', 'error.ai-unavailable':'No model is available. Configure a DSH default model first or choose another model.', 'error.ai-cancelled':'Stopped. This result was not saved.', 'error.ai-invalid-output':'The model response did not pass validation and nothing was saved. Try again or switch models.', 'error.ai-rate-limited':'The model service is rate-limited or out of quota. Try again later.', 'error.ai-timeout':'The model service reported a timeout. Nothing was saved.', 'error.ai-truncated':'The model stopped before its response was complete. Nothing was saved. Try fewer sources or a model with more output room.', 'error.unauthorized':'This is not an owner DSH session, so study data cannot be read.', 'error.network':'Could not reach the DSH service. Check that the app is still running.', 'error.fallback':'The action did not finish. Your existing courses and data were not overwritten.', 'error.builtin-course-readonly':'Built-in course content changes with plugin versions and cannot be renamed, disabled, or deleted here. Adjust the weekly goal or reset learning progress instead.', 'error.not-builtin-course':'Only a built-in course can use this reset action.',
         'retell.variantBanner':'Delayed variant retest', 'retell.variantBadge':'24h+ · a different cue', 'retell.variantHint':'This round hides your old answer, the misconception wording, and the reference material. Only the cue changes. Examiner feedback remains advisory; you decide whether the delayed evidence is enough. Practice scheduling alone does not count as delayed evidence.', 'retell.variantAskTitle':'Explain again from a different cue', 'retell.variantAskBody':'Reorganise your explanation for the new situation above. Do not look for the old answer. This round only tests whether your earlier confirmation holds up later.', 'misconceptions.delayedVerified':'Confirmed · passed delayed check', 'misconceptions.delayedLevel':'Delayed variant retest confirmed', 'misconceptions.immediateLevel':'Immediate cold retest', 'misconceptions.delayedVerifiedHint':'On {date} you confirmed that a different cue at least 24 hours later still produced a clear explanation.', 'misconceptions.delayedEvidenceTitle':'An answer later, from a different cue', 'misconceptions.delayedEvidenceReadyBadge':'Delayed evidence awaiting your check', 'misconceptions.delayedEvidenceConfirmed':'You confirmed this', 'misconceptions.delayedEvidenceReady':'Answered {hours} hours after you confirmed resolution ({source}). This is neither today’s retell nor hinted targeted practice.', 'misconceptions.cueAuthored':'author-written variant cue', 'misconceptions.cueDerived':'an application cue derived from the course title; no model wrote new knowledge', 'misconceptions.cueLabel':'The new cue for this round', 'misconceptions.delayedAnswerLabel':'Your answer after the interval', 'misconceptions.delayedExaminerResolved':'Examiner reference: this variant still covered the point', 'misconceptions.delayedExaminerOpen':'Examiner reference: still sees this as unclear', 'misconceptions.delayedExaminerUnknown':'Examiner did not report on this tracked point', 'misconceptions.confirmDelayedHint':'Confirming records only your judgement and this delayed answer. It leaves the original confirmation time unchanged and can be undone separately.', 'misconceptions.confirmDelayedOpenHint':'The examiner still has reservations. After reading the answer you can decline to confirm, keep repairing, or try again later; or confirm the delayed check yourself.', 'misconceptions.delayedReadyBadge':'24 hours passed · delayed variant available', 'misconceptions.delayedWaitingBadge':'Delayed variant not available yet', 'misconceptions.delayedReadyHint':'At least 24 hours have passed since you confirmed this resolved. The round uses a different cue without showing the old answer or gap hints; examiner feedback is only for your check and cannot close it automatically.', 'misconceptions.delayedWaitingHint':'Your immediate confirmation still stands. You can try a delayed variant on {date}, at least 24 hours after you confirmed it resolved. The FSRS practice schedule is only a study rhythm and does not define this threshold.', 'misconceptions.confirmDelayed':'I confirm the delayed retest too', 'misconceptions.startDelayed':'Do a delayed variant retest', 'misconceptions.undoDelayedVerify':'Undo delayed confirmation',
         'retell.heading':'Retell coach', 'retell.targetedTitle':'Targeted repair (with hints)', 'retell.targetedHint':'This round shows the gaps and citations you confirmed. It is practice, not independent retell evidence.', 'retell.verifiedGap':'You confirmed this is resolved', 'retell.awaitingCheckGap':'Examiner says addressed · awaiting your check after a cold retell', 'retell.targetedBadge':'Practice with hints', 'retell.tagline':'Close the notes. Explain it to someone who has not learned it.', 'retell.intro':'Retelling hides the overview, explanations, answers, and sources. Explain from memory first, then ask the examiner to follow up against the material.', 'retell.closedBook':'Closed-book cue', 'retell.dueTitle':'Due to retell today', 'retell.allPoints':'Other points you can retell', 'retell.dueBadge':'Due today', 'retell.newBadge':'Not retold yet', 'retell.start':'Start retelling', 'retell.continue':'Continue this round', 'retell.chooseHint':'Choose a concrete knowledge point; higher chapters are checked through their contents.', 'retell.empty':'This course has no concrete knowledge points to retell yet.', 'retell.promptLabel':'Explain this from memory', 'retell.promptTitle':'If someone who has never studied this were sitting across from you, how would you explain it?', 'retell.promptBody':'Say what it is, why it holds or matters, how to use it, and where it is easy to misunderstand. Do not read the source or look for the answer first.', 'retell.placeholder':'Close the notes and explain it in your own words…', 'retell.charCount':'{n} / {max} characters', 'retell.submit':'Ask the examiner', 'retell.saving':'Saving your explanation…', 'retell.evaluating':'The examiner is checking the material and thinking of a follow-up…', 'retell.retry':'Retry the examiner', 'retell.waiting':'Your explanation is saved on this computer. There is no examiner feedback yet.', 'retell.failed':'The examiner did not return feedback this time. Your explanation is saved and you can retry.', 'retell.selfRate':'Self-rate without feedback', 'retell.openReference':'Open the reference', 'retell.returnToRetell':'Back to retell', 'retell.referenceNote':'Looking at the material now is preparation; it does not turn the previous answer into open-book evidence.', 'retell.evidenceNote':'Examiner feedback is advisory, not a mastery verdict, and never directly changes question mastery or recall-card schedules. Only gaps you confirm enter your misconception record.', 'retell.turns':'Answer {n} of {max} this round', 'retell.answerN':'Answer {n}', 'retell.yourExplanation':'Your explanation', 'retell.verdict.clear':'Examiner reference: fairly complete', 'retell.verdict.partial':'Examiner reference: the core is there, with key gaps', 'retell.verdict.unclear':'Examiner reference: needs to be reorganised', 'retell.strengths':'What you explained', 'retell.gaps':'What the examiner wants to hear more clearly', 'retell.noGaps':'The examiner did not identify a specific gap.', 'retell.followUp':'Examiner follow-up', 'retell.followUpHint':'One question only. You can answer it without first accepting each feedback item.', 'retell.followUpPlaceholder':'Answer this follow-up…', 'retell.sendFollowUp':'Send follow-up', 'retell.rateTitle':'When will you retell this from memory next?', 'retell.rateHint':'The next schedule uses only your own sense of how well you explained it, not the examiner’s verdict.', 'retell.rateAgain':'I still need to start over', 'retell.rateHard':'I can explain it, but keep getting stuck', 'retell.rateGood':'I can mostly explain it from memory', 'retell.rateEasy':'I can teach it and give examples', 'retell.endRound':'End this round', 'retell.rateNow':'Choose a rating and schedule next time', 'retell.rateLater':'Review the feedback first, do not schedule yet', 'retell.roundDone':'This retell round is saved', 'retell.roundDoneBody':'Your next retell is scheduled from your own rating. This is explanation practice; examiner opinions do not change objective question mastery.', 'retell.nextDue':'Next retell: {date}', 'retell.newRound':'Start another round', 'retell.chooseAnother':'Choose another point', 'retell.viewRound':'View this round’s answers and feedback', 'retell.recentRounds':'Completed retell rounds', 'retell.historyTitle':'Answers and feedback from this round', 'retell.historyEmpty':'Answers, examiner feedback, and your confirmations will be kept after submission.', 'retell.abandon':'Abandon this round', 'retell.abandonConfirm':'Abandon this round? Answers that received examiner feedback remain in history; unsent drafts and answers without successful feedback are removed. Existing retell schedules stay.', 'retell.accept':'That is accurate, record it', 'retell.dismiss':'I disagree, dismiss it', 'retell.accepted':'Recorded as a gap to work on', 'retell.dismissed':'This feedback was dismissed', 'retell.undo':'Change my decision', 'retell.resolved':'The examiner thinks you addressed this', 'retell.stillOpen':'The examiner thinks this is still open', 'retell.unreviewed':'Waiting for your check', 'retell.kind.missing':'Missing', 'retell.kind.misconception':'Misconception', 'retell.kind.imprecise':'Imprecise', 'retell.kind.unsupported':'Not supported by the material', 'retell.noFeedback':'No examiner feedback was saved for this round', 'retell.savedAt':'Saved {date}', 'retell.sourcesNote':'Click a passage id to check the source.', 'retell.error.savedOnly':'Your explanation is saved locally; failed examiner feedback never discards what you wrote.', 'retell.draftNote':'Unsent drafts stay only in this page or local browser storage.', 'retell.finishedNote':'This round is over. Old answers are not shown on the opening screen.', 'retell.chooseAgain':'Choose a point below for a new closed-book retell.', 'retell.acceptedCount':'Misconceptions to work on: {n}', 'retell.practicedCount':'Retell records from {n} points', 'retell.noSchedule':'No retell schedule yet.', 'retell.error.retell-in-progress':'Another retell round is still open. Finish or abandon it before choosing a different point.', 'retell.error.retell-closed':'This round has ended. Go back to the retell home and start again.', 'retell.error.retell-awaiting-feedback':'The previous answer is still waiting for the examiner. Wait or retry first.', 'retell.error.retell-round-full':'This round already has three answers. End it with a self-rating, then start another round.', 'retell.error.retell-evaluation-pending':'The examiner has not finished this answer. Wait or retry; if needed, abandon the round.', 'retell.error.retell-answer-required':'Write your explanation before asking the examiner to read it.', 'retell.error.retell-answer-too-long':'This answer is too long. Keep it within {max} characters and focus on the main idea and key limits.', 'retell.error.retell-already-assessed':'This answer already has examiner feedback. Retrying will not generate it twice.', 'retell.error.node-not-found':'This knowledge point is no longer in the current course.', 'retell.error.retell-node-missing':'The point for this round is no longer available. Abandon the round and choose another.', 'retell.sourceMissing':'No usable source passage was cited for this item.', 'retell.error.retell-focus-invalid':'Choose confirmed unresolved gaps for this knowledge point.', 'retell.error.retell-gap-not-accepted':'Only a gap you confirmed can be marked as resolved.', 'retell.error.retell-verification-unavailable':'There is no independent evidence yet. Finish a cold retell with no hints, then confirm it yourself.', 'retell.error.retell-gap-not-found':'This misconception record no longer exists; it may have changed in another tab.', 'retell.error.retell-gap-mismatch':'The examiner feedback referred to a gap that could not be matched, so nothing was saved. Try again.', 'retell.error.retell-point-only':'Choose a concrete knowledge point with questions.', 'retell.error.retell-session-not-found':'That retell round was not found. Return to the retell home and start again.', 'retell.error.retell-attempt-not-found':'The saved answer was not found.',
@@ -227,7 +219,6 @@ function round1(value) {
       },
       generate: (body, onEvent, signal) => streamRequest('/generate', body, onEvent, signal),
       createCourse: draft => apiRequest('/courses', { method: 'POST', body: { draft } }),
-      updateCourse: body => apiRequest('/course/update', { method: 'POST', body }),
       deleteCourse: body => apiRequest('/course/delete', { method: 'POST', body }),
       setQuestionActive: body => apiRequest('/question/active', { method: 'POST', body }),
       startSession: body => apiRequest('/session/start', { method: 'POST', body }),
@@ -244,7 +235,6 @@ function round1(value) {
       verifyDelayedRetellGap: body => apiRequest('/retell/verify-delayed', { method: 'POST', body }),
       rateRetell: body => apiRequest('/retell/rate', { method: 'POST', body }),
       abandonRetell: body => apiRequest('/retell/abandon', { method: 'POST', body }),
-      tutor: (body, onEvent, signal) => streamRequest('/tutor', body, onEvent, signal),
     }
 
     const CSS = `
@@ -398,8 +388,6 @@ function round1(value) {
 .sb-flash { min-height:136px; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:19px; border:1px solid var(--dsw-alias-border-l2); border-radius:15px; background:linear-gradient(135deg,color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1)); }
 .sb-flashLabel { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--dsw-alias-brand-primary); }
 .sb-flashText { font-size:16px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
-.sb-thinkRow { display:flex; align-items:flex-end; gap:8px; }
-.sb-thinkRow .sb-textarea { min-height:74px; flex:1; }
 .sb-practiceView { flex:1; min-height:0; overflow:auto; padding:clamp(20px,3.5vw,44px); }
 .sb-practiceInner { width:100%; max-width:1060px; margin:0 auto; }
 .sb-practiceHead { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:15px; }
@@ -410,26 +398,11 @@ function round1(value) {
 .sb-dueNumber { flex:none; display:grid; place-items:center; width:65px; height:65px; border-radius:20px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); font-size:27px; font-weight:750; }
 .sb-ratingGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:13px; }
 .sb-ratingGrid .sb-btn { height:auto; min-height:56px; flex-direction:column; align-items:flex-start; white-space:normal; text-align:left; }
-.sb-progressGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0 22px; }
-.sb-stat { padding:16px; border:1px solid var(--dsw-alias-border-l1); border-radius:14px; background:var(--dsw-alias-bg-layer-1); }
-.sb-statNum { font-size:28px; line-height:1.2; font-weight:750; letter-spacing:-.03em; }
-.sb-statLabel { display:flex; align-items:center; gap:7px; margin-top:4px; color:var(--dsw-alias-label-secondary); font-size:12px; }
-.sb-activity { display:flex; align-items:flex-end; gap:5px; height:86px; padding:8px 0; overflow-x:auto; }
-.sb-activityBar { min-width:12px; flex:1; max-width:25px; border-radius:4px 4px 2px 2px; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 60%, transparent); display:flex; align-items:flex-end; }
-.sb-activityBar span { display:block; width:100%; border-radius:inherit; background:var(--dsw-alias-brand-primary); }
 .sb-kv { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--dsw-alias-border-l1); }
 .sb-kv:last-child { border-bottom:0; }
 .sb-overlay { position:absolute; inset:0; z-index:35; display:flex; background:var(--dsw-alias-bg-base); }
-.sb-overlayDim { background:color-mix(in srgb, var(--dsw-alias-bg-base) 25%, rgba(0,0,0,.37)); align-items:stretch; justify-content:flex-end; }
 .sb-overlayPanel { min-width:0; min-height:0; display:flex; flex-direction:column; flex:1; overflow:hidden; }
-.sb-drawer { width:min(450px,94vw); height:100%; display:flex; flex-direction:column; border-left:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); box-shadow:-12px 0 40px rgba(0,0,0,.16); }
 .sb-drawerHead { flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 15px; border-bottom:1px solid var(--dsw-alias-border-l1); }
-.sb-drawerBody { flex:1; min-height:0; overflow:auto; padding:15px; display:flex; flex-direction:column; gap:10px; }
-.sb-drawerFoot { flex:none; padding:12px; border-top:1px solid var(--dsw-alias-border-l1); }
-.sb-msg { max-width:92%; padding:10px 12px; border:1px solid var(--dsw-alias-border-l1); border-radius:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
-.sb-msg.user { align-self:flex-end; border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, var(--dsw-alias-bg-base)); }
-.sb-msg.assistant { align-self:flex-start; background:var(--dsw-alias-bg-base); }
-.sb-msgRole { display:block; margin-bottom:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--dsw-alias-label-secondary); }
 .sb-spinner { display:inline-block; width:15px; height:15px; border:2px solid var(--dsw-alias-border-l2); border-top-color:var(--dsw-alias-brand-primary); border-radius:50%; animation:sbSpin .8s linear infinite; vertical-align:middle; }
 .sb-loading { display:flex; align-items:center; justify-content:center; gap:10px; min-height:220px; color:var(--dsw-alias-label-secondary); }
 .sb-toast { position:absolute; z-index:80; left:50%; bottom:22px; transform:translateX(-50%); max-width:calc(100% - 30px); padding:9px 14px; border:1px solid var(--dsw-alias-border-l2); border-radius:10px; background:var(--dsw-alias-bg-overlay); box-shadow:0 8px 24px rgba(0,0,0,.18); }
@@ -445,7 +418,6 @@ function round1(value) {
 @media (prefers-reduced-motion: reduce) { .sb-root *, .sb-root *::before, .sb-root *::after { animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; } }
 @media (max-width: 900px) {
   .sb-importGrid { grid-template-columns:minmax(0,1fr); }
-  .sb-progressGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sb-ratingGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sb-hero { flex-direction:column; }
 }
@@ -454,8 +426,6 @@ function round1(value) {
   .sb-topbar { padding:10px 14px; align-items:flex-start; }
   .sb-brandTag { display:none; }
   .sb-drop { flex-direction:column; align-items:stretch; }
-  .sb-thinkRow { align-items:stretch; flex-direction:column; }
-  .sb-progressGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sb-courseBar { padding:8px 10px; gap:5px; }
   .sb-tabs { padding:0 6px; }
   .sb-tab { padding:9px 8px; font-size:12px; }
@@ -1129,11 +1099,10 @@ function round1(value) {
           body))
     }
 
-    function CardPane({ course, nodeId, t, onSelect, onCite, onStartQuiz, onAsk }) {
+    function CardPane({ course, nodeId, t, onSelect, onCite, onStartQuiz }) {
       const node = course.nodes.find(item => item.id === nodeId)
       const [revealed, setRevealed] = useState(false)
-      const [thought, setThought] = useState('')
-      useEffect(() => { setRevealed(false); setThought('') }, [nodeId])
+      useEffect(() => { setRevealed(false) }, [nodeId])
       if (!node) return h('div', { className:'sb-centerPane' }, h('div', { className:'sb-empty' }, h('div', null, h('h2', null, t('workspace.untitled')), h('p', null, t('workspace.choosePoint')))))
       const status = course.statuses[node.id] || 'new'
       const evidence = course.mastery[node.id]
@@ -1162,11 +1131,7 @@ function round1(value) {
             h(CitationButtons, { sourceIds:node.sourceIds, course, onCite, t })) : h('div', { className:'sb-warn sb-small', style:{ marginTop:'10px' } }, t('card.sourceMissing'))),
         h('section', { className:'sb-section' },
           h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '2'), t('card.think')),
-          h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('card.thinkHint')),
-          h('div', { className:'sb-callout', style:{ marginBottom:'10px' } }, node.thinkPrompt || node.flashcard?.front || t('card.think')),
-          h('div', { className:'sb-thinkRow' },
-            h('textarea', { className:'sb-textarea', value:thought, placeholder:t('practice.placeholderShort'), onChange:event => setThought(event.target.value) }),
-            h(Btn, { onClick:() => onAsk(thought.trim() || node.thinkPrompt || t('card.thinkHint'), node.id) }, t('card.ask')))),
+          h('div', { className:'sb-callout' }, node.thinkPrompt || node.flashcard?.front || t('card.think'))),
         h('section', { className:'sb-section' },
           h('h2', { className:'sb-sectionTitle' }, h('span', { className:'sb-stepNo' }, '3'), t('card.flash')),
           h('div', { className:'sb-flashWrap' }, h('div', { className:'sb-flash', 'aria-live':'polite' },
@@ -1544,190 +1509,6 @@ function round1(value) {
             h('div', { className:'sb-dueNumber' }, String(dueCards.length)),
             h('div', { style:{ flex:1 } }, h('h3', { style:{ margin:'0 0 3px' } }, t('review.due', { n:dueCards.length })), h('p', { className:'sb-muted', style:{ margin:0 } }, dueCards.length > 0 ? t('app.local') : t('review.none'))),
             h(Btn, { variant:'primary', disabled:dueCards.length === 0, onClick:start }, t('review.start')))))
-    }
-
-    function ProgressPane({ course, t, language, onSnapshot, onOpenNode, onDelete, onResetBuiltin }) {
-      const [goalBusy, setGoalBusy] = useState(false)
-      const [title, setTitle] = useState(course.title)
-      const [busy, setBusy] = useState(false)
-      const [error, setError] = useState(null)
-      const [toast, setToast] = useState('')
-      const [showDelete, setShowDelete] = useState(false)
-      const [showReset, setShowReset] = useState(false)
-      const builtin = course.origin === 'builtin'
-      useEffect(() => { setTitle(course.title) }, [course.id, course.title])
-      const stats = course.stats
-      const weakNodes = course.nodes.filter(node => course.statuses[node.id] === 'weak' && !course.nodes.some(child => child.parentId === node.id))
-      const recent = Array.isArray(course.weeklyActivity) ? course.weeklyActivity.slice(-14) : []
-      const maxActivity = Math.max(1, ...recent.map(day => day.answers + day.reviews))
-      const activeDaysLast7 = (() => {
-        const days = new Set()
-        const cutoff = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10)
-        for (const day of course.weeklyActivity ?? []) if (day.date >= cutoff) days.add(day.date)
-        return days.size
-      })()
-
-      async function saveGoal(n) {
-        setGoalBusy(true); setError(null); setToast('')
-        try {
-          const data = await studyApi.updateCourse({ courseId:course.id, weeklyGoal:n, expectedRevision:course.revision })
-          onSnapshot(data); setToast(t('toast.saved'))
-        } catch (err) {
-          setError(studyError(t, err))
-          if (err.code === 'conflict') onSnapshot(await studyApi.state())
-        } finally { setGoalBusy(false); setTimeout(() => setToast(''), 2200) }
-      }
-
-      async function saveTitle() {
-        if (!title.trim()) return
-        setBusy(true); setError(null); setToast('')
-        try {
-          const data = await studyApi.updateCourse({ courseId:course.id, title, expectedRevision:course.revision })
-          onSnapshot(data); setToast(t('toast.saved'))
-        } catch (err) {
-          setError(studyError(t, err))
-          if (err.code === 'conflict') onSnapshot(await studyApi.state())
-        } finally { setBusy(false); setTimeout(() => setToast(''), 2200) }
-      }
-
-      const statCards = [['mastered', t('status.mastered')], ['practicing', t('status.practicing')], ['weak', t('status.weak')], ['new', t('status.new')]].map(([key, label]) =>
-        h('div', { key, className:'sb-stat' },
-          h('div', { className:'sb-statNum' }, String(stats[key])),
-          h('div', { className:'sb-statLabel' }, h('span', { className:classNames('sb-dot', key) }), label)))
-      const goalButtons = [3, 5, 7].map(n => h(Btn, { key:n, small:true, variant:course.weeklyGoal === n ? 'primary' : 'default', disabled:goalBusy, onClick:() => void saveGoal(n) }, t('progress.days', { n })))
-      const goalPanel = h('section', { className:'sb-panel' },
-        h('h3', null, t('progress.goal')),
-        h('p', { className:'sb-small sb-muted' }, t('progress.goalHint')),
-        h('div', { className:'sb-row' }, goalButtons),
-        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('progress.reviewThisWeek', { n:activeDaysLast7 })))
-      const activityBars = recent.map(day => {
-        const total = day.answers + day.reviews
-        const tip = `${day.date}: ${t('progress.answers', { n:day.answers })} · ${t('progress.reviews', { n:day.reviews })}`
-        const fill = h('span', { style:{ height:`${Math.max(7, (total / maxActivity) * 100)}%` } })
-        return h('div', { key:day.date, className:'sb-activityBar', title:tip, style:{ height:'100%' } }, fill)
-      })
-      const activityPanel = h('section', { className:'sb-panel' },
-        h('h3', null, t('progress.activity')),
-        recent.length === 0 ? h('p', { className:'sb-small sb-muted' }, t('progress.activityEmpty')) : h('div', { className:'sb-activity', 'aria-label':t('progress.activity') }, activityBars),
-        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('progress.criterion')))
-      const weakPanel = h('section', { className:'sb-panel', style:{ marginTop:'14px' } },
-        h('h3', null, t('progress.weak')),
-        weakNodes.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('progress.weakNone')) : h('div', { className:'sb-row' }, weakNodes.map(node => h(Btn, { key:node.id, small:true, onClick:() => onOpenNode(node.id) }, node.title))))
-      const deleteConfirmation = showDelete ? h('div', { className:'sb-row' },
-        h('span', { className:'sb-small sb-errorText' }, t('library.deleteConfirm', { title:course.title })),
-        h(Btn, { variant:'primary', onClick:() => { setShowDelete(false); onDelete(course) } }, t('common.confirm')),
-        h(Btn, { small:true, onClick:() => setShowDelete(false) }, t('common.no'))) : null
-      const resetConfirmation = showReset ? h('div', { className:'sb-row' },
-        h('span', { className:'sb-small sb-errorText' }, t('library.builtinResetConfirm', { title:course.title })),
-        h(Btn, { variant:'primary', onClick:() => { setShowReset(false); onResetBuiltin(course) } }, t('common.confirm')),
-        h(Btn, { small:true, onClick:() => setShowReset(false) }, t('common.no'))) : null
-      const settingsPanel = h('section', { className:'sb-panel', style:{ marginTop:'14px' } },
-        h('h3', null, t('progress.settings')),
-        builtin
-          ? h('div', { className:'sb-stack', style:{ gap:'5px' } },
-              h('p', { className:'sb-small', style:{ margin:0 } }, t('progress.builtinInfo', { version:course.updatedForVersion, revision:course.packRevision })),
-              course.changeSummary ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, course.changeSummary) : null)
-          : h('div', { className:'sb-row', style:{ alignItems:'flex-end' } },
-              h('label', { className:'sb-field', style:{ flex:'1', minWidth:'220px' } },
-                h('span', null, t('progress.rename')),
-                h('input', { className:'sb-input', value:title, maxLength:200, onChange:event => setTitle(event.target.value) })),
-              h(Btn, { onClick:saveTitle, disabled:busy || !title.trim() }, busy ? t('common.loading') : t('progress.saveSettings'))),
-        h('p', { className:'sb-small sb-muted' }, t('progress.data')),
-        h('div', { className:'sb-row', style:{ justifyContent:'space-between' } },
-          builtin
-            ? h(Btn, { variant:'danger', onClick:() => setShowReset(true) }, t('progress.reset'))
-            : h(Btn, { variant:'danger', onClick:() => setShowDelete(true) }, t('progress.delete')),
-          builtin ? resetConfirmation : deleteConfirmation))
-      return h('div', { className:'sb-practiceView' },
-        h('div', { className:'sb-practiceInner' },
-          h('div', { className:'sb-practiceHead' }, h('div', null, h('p', { className:'sb-kicker' }, t('tabs.progress')), h('h2', null, t('progress.heading')))),
-          error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
-          toast ? h(Banner, { tone:'info' }, toast) : null,
-          h('h3', { style:{ marginTop:'16px' } }, t('progress.overview')),
-          h('div', { className:'sb-progressGrid' }, statCards),
-          h('p', { className:'sb-small sb-muted', style:{ marginTop:'-10px' } }, t('status.legend')),
-          h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:'14px', marginTop:'18px' } }, goalPanel, activityPanel),
-          weakPanel,
-          settingsPanel))
-    }
-
-    function TutorMessage({ text, onCite }) {
-      const plain = String(text ?? '')
-        .replace(/\*\*(.+?)\*\*/g, '$1')
-        .replace(/__(.+?)__/g, '$1')
-        .replace(/`([^`]+)`/g, '$1')
-        .replace(/^#{1,6}\s+/gm, '')
-      const segments = plain.split(/(\[src-\d+-c\d+\])/g)
-      return segments.map((segment, i) => {
-        const match = segment.match(/^\[(src-\d+-c\d+)\]$/)
-        return match ? h('button', { key:i, type:'button', className:'sb-citation', onClick:() => onCite?.(match[1]) }, segment) : h(React.Fragment, { key:i }, segment)
-      })
-    }
-
-    function TutorDrawer({ course, nodeId, t, language, seed, onCite, onClose }) {
-      const hasNode = Boolean(course.nodes.some(node => node.id === nodeId))
-      const [scope, setScope] = useState(hasNode ? 'node' : 'course')
-      const [messages, setMessages] = useState([])
-      const [input, setInput] = useState('')
-      const [busy, setBusy] = useState(false)
-      const [error, setError] = useState(null)
-      const abortRef = useRef(null)
-      const listRef = useRef(null)
-      const seedSeen = useRef(0)
-      useEffect(() => {
-        if (seed && seed.nonce !== seedSeen.current) { seedSeen.current = seed.nonce; setInput(seed.text || '') }
-      }, [seed?.nonce])
-      useEffect(() => () => abortRef.current?.abort(), [])
-      useEffect(() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [messages, busy])
-
-      async function send() {
-        const question = input.trim()
-        if (!question || busy) return
-        setError(null)
-        const history = messages.slice(-LIMITS.maxTutorHistory).map(message => ({ role:message.role, text:message.text }))
-        setMessages(current => [...current, { role:'user', text:question }, { role:'assistant', text:'' }])
-        setInput('')
-        setBusy(true)
-        abortRef.current = new AbortController()
-        try {
-          await studyApi.tutor({ courseId:course.id, nodeId:scope === 'node' ? nodeId : undefined, scope, question, history, model:undefined }, event => {
-            if (event.type === 'delta') setMessages(current => {
-              const next = [...current]
-              const last = next[next.length - 1]
-              if (last?.role === 'assistant') next[next.length - 1] = { ...last, text:last.text + event.text }
-              return next
-            })
-          }, abortRef.current.signal)
-        } catch (err) {
-          if (err.code !== 'ai-cancelled') { setError(t('tutor.failed')); setMessages(current => current.filter((message, i) => !(i === current.length - 1 && message.role === 'assistant' && !message.text))) }
-        } finally { setBusy(false); abortRef.current = null }
-      }
-
-      function changeScope(next) { setScope(next); setMessages([]); setError(null) }
-      const intro = t('tutor.intro')
-      return h('div', { className:'sb-overlay sb-overlayDim', onMouseDown:event => { if (event.target === event.currentTarget) onClose() } },
-        h('aside', { className:'sb-drawer', role:'dialog', 'aria-modal':'true', 'aria-label':t('tutor.title') },
-          h('div', { className:'sb-drawerHead' },
-            h('div', null, h('strong', null, t('tutor.title')), h('div', { className:'sb-small sb-muted' }, course.title)),
-            h('div', { className:'sb-row' }, h(Btn, { small:true, variant:'ghost', disabled:busy || messages.length === 0, onClick:() => setMessages([]) }, t('tutor.clear')), h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×'))),
-          h('div', { className:'sb-drawerBody' },
-            h('div', { className:'sb-field' }, h('span', null, t('tutor.scope')),
-              h('div', { className:'sb-seg' },
-                h('button', { type:'button', disabled:!hasNode || busy, className:scope === 'node' ? 'active' : '', onClick:() => changeScope('node') }, `${t('tutor.node')}${hasNode ? '' : ' —'}`),
-                h('button', { type:'button', disabled:busy, className:scope === 'course' ? 'active' : '', onClick:() => changeScope('course') }, t('tutor.course')))),
-            !hasNode && scope === 'node' ? h('div', { className:'sb-small sb-muted' }, t('tutor.noNode')) : null,
-            error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
-            h('div', { ref:listRef, className:'sb-stack', style:{ flex:1 } },
-              h('div', { className:'sb-msg assistant' }, h('span', { className:'sb-msgRole' }, t('app.name')), intro),
-              messages.map((message, i) => h('div', { key:i, className:`sb-msg ${message.role}` },
-                h('span', { className:'sb-msgRole' }, message.role === 'user' ? t('tutor.send') : t('app.name')),
-                message.role === 'assistant' ? h(TutorMessage, { text:message.text || (busy ? t('tutor.thinking') : ''), onCite }) : message.text))),
-            busy ? h('div', { className:'sb-small sb-muted' }, h(Spinner, { label:t('tutor.thinking') })) : null),
-          h('div', { className:'sb-drawerFoot' },
-            h('textarea', { className:'sb-textarea', style:{ minHeight:'70px' }, value:input, maxLength:LIMITS.maxTutorQuestion, disabled:busy, placeholder:t('tutor.placeholder'), onChange:event => setInput(event.target.value), onKeyDown:event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') void send() } }),
-            h('div', { className:'sb-row', style:{ justifyContent:'space-between', marginTop:'8px' } },
-              h('span', { className:'sb-small sb-muted' }, t('tutor.citations')),
-              busy ? h(Btn, { small:true, onClick:() => abortRef.current?.abort() }, t('tutor.stop')) : h(Btn, { small:true, variant:'primary', disabled:!input.trim(), onClick:send }, t('tutor.send'))))))
     }
 
     function retellDate(value, language) {
@@ -2413,7 +2194,7 @@ function round1(value) {
       return { left:286, right:334 }
     }
 
-    function Workspace({ course, t, language, onBack, onSnapshot, onDelete, onResetBuiltin }) {
+    function Workspace({ course, t, language, onBack, onSnapshot }) {
       const rootRef = useRef(null)
       const [width, setWidth] = useState(1400)
       const [tab, setTab] = useState('retell')
@@ -2423,8 +2204,6 @@ function round1(value) {
       const [widths, setWidths] = useState(loadPaneWidths)
       const [sourceOpen, setSourceOpen] = useState(false)
       const [mapOpen, setMapOpen] = useState(false)
-      const [tutorOpen, setTutorOpen] = useState(false)
-      const [tutorSeed, setTutorSeed] = useState(null)
       const [practiceRequest, setPracticeRequest] = useState(null)
       const nonceRef = useRef(0)
       const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
@@ -2459,12 +2238,6 @@ function round1(value) {
         setSelectedChunkId(chunkId)
         if (mode !== 'wide') setSourceOpen(true)
         else setTab('learn')
-      }
-
-      function openTutor(text, nodeId) {
-        if (nodeId) setSelectedNodeId(nodeId)
-        setTutorSeed({ text:text || '', nonce:++nonceRef.current })
-        setTutorOpen(true)
       }
 
       function startQuiz(modeName, nodeId) {
@@ -2520,7 +2293,7 @@ function round1(value) {
         : mode === 'medium' ? `${widths.left}px 6px minmax(0,1fr)` : 'minmax(0,1fr)'
       const selectedNode = course.nodes.find(node => node.id === selectedNodeId)
       const mapPane = h(MapPane, { course, selectedNodeId, onSelect:selectNode, onChapterTest:nodeId => startQuiz('chapter', nodeId), t })
-      const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz, onAsk:openTutor })
+      const cardPane = h(CardPane, { course, nodeId:selectedNodeId, t, onSelect:selectNode, onCite:cite, onStartQuiz:startQuiz })
       const sourcePane = h(SourcePane, { course, selectedChunkId, onCite:cite, t })
       const tabDefs = [
         ['retell', t('tabs.retell'), course.stats.retellDue > 0 ? course.stats.retellDue : null],
@@ -2528,7 +2301,6 @@ function round1(value) {
         ['learn', t('tabs.learn'), null],
         ['practice', t('tabs.practice'), null],
         ['review', t('tabs.review'), course.stats.due],
-        ['progress', t('tabs.progress'), `${course.stats.masteredPercent}%`],
       ]
       return h('div', { ref:rootRef, className:'sb-workspace' },
         h('div', { className:'sb-courseBar' },
@@ -2537,8 +2309,7 @@ function round1(value) {
             h('h1', { className:'sb-courseBarTitle', title:course.title }, course.title)),
           h('div', { className:'sb-topbarActions' },
             mode === 'narrow' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setMapOpen(true), 'aria-expanded':mapOpen }, t('workspace.openMap')) : null,
-            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null,
-            tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, variant:'primary', onClick:() => openTutor('', selectedNodeId) }, `✦ ${t('workspace.ask')}`) : null)),
+            mode !== 'wide' && tab !== 'retell' && tab !== 'misconceptions' ? h(Btn, { small:true, onClick:() => setSourceOpen(true), 'aria-expanded':sourceOpen }, t('workspace.openSources')) : null)),
         h('nav', { className:'sb-tabs', role:'tablist', 'aria-label':t('app.name') }, tabDefs.map(([id, label, extra]) =>
           h('button', { key:id, type:'button', role:'tab', 'aria-selected':tab === id, className:classNames('sb-tab', tab === id && 'active'), onClick:() => setTab(id) }, label, extra !== null && extra !== undefined ? h('span', { className:'sb-tabCount' }, String(extra)) : null))),
         h('div', { className:'sb-workspaceBody' },
@@ -2554,9 +2325,7 @@ function round1(value) {
           h('div', { style:{ display:tab === 'practice' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(PracticePane, { course, t, language, onSnapshot, request:practiceRequest, selectedNodeId, onCite:cite, onBackToLearn:() => setTab('learn'), onOpenNode:openNode })),
           h('div', { style:{ display:tab === 'review' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode })),
-          h('div', { style:{ display:tab === 'progress' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(ProgressPane, { course, t, language, onSnapshot, onOpenNode:openNode, onDelete, onResetBuiltin }))),
+            h(ReviewPane, { course, t, onSnapshot, onOpenNode:openNode }))),
         mode !== 'wide' && sourceOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.sources')), h('button', { type:'button', className:'sb-closeX', onClick:() => setSourceOpen(false), 'aria-label':t('common.close') }, '×')),
@@ -2564,8 +2333,7 @@ function round1(value) {
         mode === 'narrow' && mapOpen ? h('div', { className:'sb-overlay' },
           h('div', { className:'sb-overlayPanel' },
             h('div', { className:'sb-drawerHead' }, h('strong', null, t('workspace.map')), h('button', { type:'button', className:'sb-closeX', onClick:() => setMapOpen(false), 'aria-label':t('common.close') }, '×')),
-            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null,
-        tutorOpen ? h(TutorDrawer, { course, nodeId:selectedNodeId, t, language, seed:tutorSeed, onCite:id => { cite(id); setTutorOpen(false) }, onClose:() => setTutorOpen(false) }) : null)
+            h('div', { style:{ flex:1, minHeight:0, overflow:'auto', padding:'14px 14px' } }, mapPane))) : null)
     }
 
     function StudyBuddyPage(props) {
@@ -2676,7 +2444,7 @@ function round1(value) {
         content = h(ImportFlow, { t, language, models, onBack:() => setImporting(false), onSaved:(data, createdCourseId) => { accept(data); setImporting(false); setActiveCourseId(createdCourseId); notify(t('toast.savedCourse')) } })
       } else if (activeCourse) {
         content = h('div', { className:'sb-root' },
-          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept, onDelete:course => deleteCourse(course, true), onResetBuiltin:course => resetBuiltin(course, true) }))
+          h(Workspace, { course:activeCourse, t, language, onBack:() => { setActiveCourseId(null); void studyApi.state().then(accept).catch(() => {}) }, onSnapshot:accept }))
       } else {
         content = h('div', { className:'sb-root' },
           h('header', { className:'sb-topbar' },
