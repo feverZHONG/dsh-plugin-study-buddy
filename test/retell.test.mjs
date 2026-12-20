@@ -274,8 +274,8 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   const evidenceDue = stored.retellSchedules['node-evidence'].due
 
   let pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 4
-  pack.updatedForVersion = '0.4.1'
+  pack.packRevision = 5
+  pack.updatedForVersion = '0.6.1'
   pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const updated = await store.syncBuiltin({ locale: 'zh' })
@@ -289,18 +289,18 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   started = await store.startRetell({ courseId: course.id, nodeId: 'node-cycle' })
   attempt = (await store.submitRetell({ courseId: course.id, sessionId: started.retellSession.id, text: '新版本也要先回忆再检查。' })).retellAttempt
   pack = structuredClone(pack)
-  pack.packRevision = 5
-  pack.updatedForVersion = '0.4.2'
+  pack.packRevision = 6
+  pack.updatedForVersion = '0.6.2'
   pack.changeSummary.zh = '再次更新。'
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const deferred = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(deferred.builtinSync.action, 'deferred')
-  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 4)
+  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 5)
   await store.failRetellEvaluation({ courseId: course.id, attemptId: attempt.id, code: 'ai-failed' })
   await store.abandonRetell({ courseId: course.id, sessionId: started.retellSession.id })
   const applied = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(applied.builtinSync.action, 'updated')
-  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 5)
+  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 6)
   assert.equal(memory.state.courses.find(item => item.origin === 'builtin').retellSchedules['node-evidence'].due, evidenceDue)
   assert.ok(cycleDue)
 })
@@ -390,7 +390,7 @@ test('misconception lifecycle requires a later cold round and lets the learner d
   assert.equal(derived.stats.misconceptionsPending, 0)
   assert.equal(derived.stats.misconceptionsVerified, 0)
   assert.deepEqual(derived.misconceptions.items, [])
-  assert.equal(memory.state.schemaVersion, 4)
+  assert.equal(memory.state.schemaVersion, 5)
 })
 
 test('v0.3 accepted gaps migrate conservatively and become verifiable only after a new cold round', async () => {
@@ -420,7 +420,7 @@ test('v0.3 accepted gaps migrate conservatively and become verifiable only after
   assert.equal(derived.misconceptions.items[0].canVerify, false, 'legacy model-resolved is not proof')
   await assert.rejects(() => store.verifyRetellGap({ courseId, gapId:'gap-old', verified:true }), error => error.code === 'retell-verification-unavailable')
   const fresh = (await store.startRetell({ courseId, nodeId:'node-evidence' })).retellSession
-  assert.equal(memory.state.schemaVersion, 4)
+  assert.equal(memory.state.schemaVersion, 5)
   const recheck = (await store.submitRetell({ courseId, sessionId:fresh.id, text:'至少两个不同题目最近答对，而且最近一次正确，才算掌握。' })).retellAttempt
   await store.saveRetellEvaluation({ courseId, attemptId:recheck.id, evaluation:evaluation({ verdict:'clear', overview:'这次说清了掌握条件。', gaps:[], gapUpdates:[{ gapId:'gap-old', status:'resolved' }] }) })
   snapshot = await store.snapshot()
@@ -442,8 +442,8 @@ test('a changed built-in retell version removes old-version gaps from the active
   await store.rateRetell({ courseId, sessionId:session.id, rating:'good' })
   assert.equal((await store.snapshot()).courses.find(item => item.id === courseId).stats.misconceptionsPending, 1)
   const pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 4
-  pack.updatedForVersion = '0.4.1'
+  pack.packRevision = 5
+  pack.updatedForVersion = '0.6.1'
   pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
   store = await openStudyStore(storageContext(memory), { builtinPack:pack })
   const updated = await store.syncBuiltin({ locale:'zh' })

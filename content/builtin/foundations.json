@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packId": "study-buddy-foundations",
-  "packRevision": 3,
-  "updatedForVersion": "0.4.0",
+  "packRevision": 4,
+  "updatedForVersion": "0.6.0",
   "changeSummary": {
-    "zh": "新增个人误解本与脱稿复验说明：认可考官缺口后，可在误解本做定向练习或再脱稿反讲；只有你亲自核对后来的表现，才算确认补上。原有知识点、题目、卡片和学习记录保持不变。",
-    "en": "Adds the misconception notebook and cold-retell verification: after accepting a gap you can practise with hints or explain again cold; only you can confirm it resolved. Existing points, questions, cards, and progress are unchanged."
+    "zh": "内容包 r4 为每个可反讲知识点补写一种带新情境的「延迟变式复验」提示，并说明复验后仍需你亲自核对；原有题目、卡片、反讲版本与学习记录保持兼容。",
+    "en": "Content pack r4 adds an authored delayed-variant retest cue for each retell point and notes that you still check the new evidence yourself. Existing questions, cards, retell versions, and progress remain compatible."
   },
   "content": {
     "title": {
@@ -159,6 +159,10 @@
         ],
         "sourceIds": [
           "src-1-c0"
+        ],
+        "retellVariants": [
+          "同学说 AI 讲得很清楚，想只反复看详解来复习。请用一个具体场景，按学习循环的步骤说明他应在哪一步先尝试提取、在哪一步用题目检查，以及模型离线时哪些步骤仍可做。",
+          "A classmate says the AI explanation is clear and plans to study by rereading it. Use a concrete situation to walk through the learning loop: where should they try retrieval first, where should a question check understanding, and which steps still work with no model?"
         ]
       },
       {
@@ -283,6 +287,10 @@
         ],
         "sourceIds": [
           "src-1-c0"
+        ],
+        "retellVariants": [
+          "朋友把同一章的小测连做三次都答对，就说整章已经掌握，却没做简答题。请用「至少两个不同题目最近答对，且最近一次答对」的规则评析，并说明简答题何时才算答对。",
+          "A friend answers the same chapter-test questions correctly three times and says the whole chapter is mastered, without trying a short answer. Evaluate that using “at least two different questions most recently correct, including the latest answer,” and explain when a short answer counts as correct."
         ]
       },
       {
@@ -360,6 +368,10 @@
         ],
         "sourceIds": [
           "src-4-c0"
+        ],
+        "retellVariants": [
+          "你刚看完一段很流畅的 AI 详解，觉得已经懂了。请设计一个一分钟内能做的检查，用来区分熟悉感和真正能脱稿讲清，并说明考官意见与你的亲自确认各起什么作用。",
+          "You have just read a fluent AI explanation and feel you understand it. Design a check you could do in one minute to separate familiarity from explaining without notes, and explain what the examiner opinion and your own confirmation each contribute."
         ]
       },
       {
@@ -449,6 +461,10 @@
         ],
         "sourceIds": [
           "src-2-c0"
+        ],
+        "retellVariants": [
+          "同组同学把一篇长 PDF 和一份带页码的讲义交给课程工具，请说明它们怎样变成带引用的课程、哪些步骤需要模型、哪些仍可本地完成，以及怎样核对一段引用。",
+          "A teammate gives the course tool a long PDF and paged handout. Explain how they become a course with citations, which steps require a model, which still work locally, and how to check one cited passage."
         ]
       },
       {
@@ -521,6 +537,10 @@
         ],
         "sourceIds": [
           "src-2-c0"
+        ],
+        "retellVariants": [
+          "新同学答对一张回忆卡上的选择题后说自己已经掌握整章。请区分理解、回忆与测验，说明选择题、简答题各自怎样算答对，以及为什么一次答对还不能说明掌握。",
+          "A new learner answers one multiple-choice recall card correctly and says they mastered the chapter. Distinguish understanding, recall, and testing; explain how objective questions and short answers count as correct and why one success is not mastery."
         ]
       },
       {
@@ -603,6 +623,10 @@
         ],
         "sourceIds": [
           "src-3-c0"
+        ],
+        "retellVariants": [
+          "你下周有考试，但间隔复习显示有些卡还没到期，另有一个知识点总想不起来。请说明 FSRS 怎样根据真实回忆安排到期，为什么不该用“考试近了”代替评级，并区分卡片复习、重测和脱稿重讲。",
+          "Your exam is next week, but the spaced-review schedule says some cards are not due, and one point is hard to recall. Explain how FSRS schedules from actual recall, why exam proximity is not a rating, and distinguish recall-card review, retesting, and retelling."
         ]
       },
       {
@@ -675,6 +699,10 @@
         ],
         "sourceIds": [
           "src-3-c0"
+        ],
+        "retellVariants": [
+          "升级插件后，你发现一张卡片又变成待学，旧简答还留在历史里却不再计分。请解释版本变化怎样保留旧记录、什么时候会重置对应进度，以及已停用内容和记录为什么不自动同步。",
+          "After a plugin upgrade one card returns to not started, while an old short answer remains in history but no longer counts. Explain how version changes preserve old records, when the relevant progress resets, and why retired content and records are not automatically synced."
         ]
       }
     ],

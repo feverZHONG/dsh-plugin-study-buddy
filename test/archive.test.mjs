@@ -93,8 +93,8 @@ test('archive is self-describing, checksummed, tolerant of formatting, and resto
   assert.equal(before.courses.find(course => course.id === builtinId).stats.misconceptionsVerified, 1)
   const archive = store.exportArchive()
   assert.equal(archive.format, 'study-buddy.archive')
-  assert.equal(archive.formatVersion, 1)
-  assert.equal(archive.payload.schemaVersion, 4)
+  assert.equal(archive.formatVersion, 2)
+  assert.equal(archive.payload.schemaVersion, 5)
   assert.equal(archive.createdBy.package, '@feverZHONG/dsh-plugin-study-buddy')
   assert.match(archive.integrity.digest, /^[a-f0-9]{64}$/)
   assert.equal(archive.payload.courses.find(course => course.id === userId).title, 'Memory')
@@ -195,7 +195,7 @@ test('host writes a new local archive file without overwriting earlier exports',
     const first = await store.writeArchiveFile()
     assert.equal(dirname(first.path), directory)
     assert.match(first.name, /^study-buddy-.*\.json$/)
-    assert.equal(first.formatVersion, 1)
+    assert.equal(first.formatVersion, 2)
     assert.equal(first.courses, 2)
     const firstOnDisk = JSON.parse(readFileSync(first.path, 'utf8'))
     assert.equal(firstOnDisk.format, 'study-buddy.archive')
@@ -244,7 +244,7 @@ test('corrupt, mismatched, future, and structurally unsafe archives are rejected
   assert.throws(() => parseArchive(JSON.stringify(resign(missingArray))), error => error.code === 'invalid-archive')
 
   const badFormat = JSON.parse(JSON.stringify(original))
-  badFormat.payload.schemaVersion = 5
+  badFormat.payload.schemaVersion = 6
   assert.throws(() => parseArchive(JSON.stringify(resign(badFormat))), error => error.code === 'invalid-archive')
 
   assert.throws(() => parseArchive('{not json'), error => error.code === 'invalid-archive')
@@ -255,4 +255,45 @@ test('corrupt, mismatched, future, and structurally unsafe archives are rejected
   const preview = store.previewArchive(JSON.stringify(resign(legacy)))
   assert.equal(preview.summary.totals.courses, 2)
   assert.equal(JSON.stringify(memory.state), before)
+})
+
+test('v0.5 archive format 1 (schema 4) is accepted and migrated to schema 5 without losing records', async () => {
+  const memory = {}
+  const { store, builtinId, userId } = await richStore(memory)
+  const current = store.exportArchive()
+  const old = JSON.parse(JSON.stringify(current))
+  old.formatVersion = 1
+  old.createdBy.version = '0.5.0'
+  old.payload.schemaVersion = 4
+  for (const course of old.payload.courses) {
+    for (const session of course.retellSessions) {
+      delete session.verifiedGapIds
+      delete session.variantCue
+      delete session.variantSource
+    }
+    for (const attempt of course.retellAttempts) {
+      for (const gap of attempt.evaluation?.gaps ?? []) {
+        delete gap.learnerVerifiedRevision
+        delete gap.learnerDelayedVerifiedAt
+        delete gap.delayedVerifiedBySessionId
+        delete gap.delayedVerifiedByAttemptId
+        delete gap.delayedExaminerStatus
+        delete gap.delayedExaminerAt
+        delete gap.delayedExaminerSessionId
+      }
+    }
+  }
+  const text = JSON.stringify(resign(old))
+  assert.equal(parseArchive(text).formatVersion, 1)
+  const preview = store.previewArchive(text)
+  assert.equal(preview.migratedFromVersion, 1)
+  assert.equal(preview.summary.totals.courses, 2)
+  assert.equal(preview.summary.totals.verifiedMisconceptions, 1)
+  const restored = await store.restoreArchive({ token:preview.token })
+  assert.equal(memory.state.schemaVersion, 5)
+  assert.equal(restored.courses.find(course => course.id === builtinId).stats.misconceptionsVerified, 1)
+  assert.equal(restored.courses.find(course => course.id === userId).title, 'Memory')
+  const migratedGap = memory.state.courses.find(course => course.id === builtinId).retellAttempts.flatMap(attempt => attempt.evaluation?.gaps ?? []).find(gap => gap.learnerVerifiedAt)
+  assert.equal(migratedGap.learnerVerifiedRevision, 0)
+  assert.equal(memory.state.courses.find(course => course.id === builtinId).retellSessions.every(session => Array.isArray(session.verifiedGapIds)), true)
 })

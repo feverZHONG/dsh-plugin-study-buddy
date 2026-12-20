@@ -37,6 +37,16 @@
           await refresh()
         } finally { setBusy(null) }
       }
+      async function verifyDelayed(item, value) {
+        setBusy(`verify-delayed-${item.id}`)
+        setError(null)
+        try {
+          onSnapshot(await studyApi.verifyDelayedRetellGap({ courseId:course.id, gapId:item.id, verified:value, expectedRevision:course.revision }))
+        } catch (err) {
+          setError(studyError(t, err))
+          await refresh()
+        } finally { setBusy(null) }
+      }
       async function stopTracking(item) {
         if (!window.confirm(t('misconceptions.removeConfirm'))) return
         setBusy(`stop-${item.id}`)
@@ -51,7 +61,7 @@
 
       function gapCard(item) {
         const evidence = item.evidence
-        const statusLabel = item.status === 'verified' ? t('misconceptions.verified') : item.status === 'awaiting-check' ? t('misconceptions.awaiting') : t('misconceptions.needsWork')
+        const statusLabel = item.delayedVerifiedAt ? t('misconceptions.delayedVerified') : item.status === 'verified' ? t('misconceptions.verified') : item.status === 'awaiting-check' ? t('misconceptions.awaiting') : t('misconceptions.needsWork')
         return h('article', { key:item.id, className:`sb-misCard ${item.status}` },
           h('div', { className:'sb-misCardHead' },
             h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'6px' } },
@@ -69,9 +79,31 @@
           item.status !== 'verified' ? h('div', { className:'sb-misExaminer' },
             h('span', { className:`sb-dot ${item.examinerStatus === 'resolved' ? 'mastered' : 'weak'}`, 'aria-hidden':'true' }),
             h('span', null, item.examinerStatus === 'resolved' ? t('misconceptions.examinerResolved') : t('misconceptions.examinerStillOpen'))) : null,
-          item.status === 'verified' ? h('div', { className:'sb-misVerifiedMeta' },
-            h('strong', null, t('misconceptions.verifiedAt', { date:retellDate(item.verifiedAt, language) })),
-            h('span', { className:'sb-small sb-muted' }, t('misconceptions.verifiedHint'))) : null,
+          item.status === 'verified' ? h(React.Fragment, null,
+            h('div', { className:'sb-misVerifiedMeta' },
+              h('div', { className:'sb-row', style:{ gap:'7px' } },
+                h('span', { className:`sb-misBadge ${item.delayedVerifiedAt ? 'sb-misDelayedBadge' : ''}` }, item.delayedVerifiedAt ? t('misconceptions.delayedLevel') : t('misconceptions.immediateLevel')),
+                h('strong', null, t('misconceptions.verifiedAt', { date:retellDate(item.verifiedAt, language) }))),
+              h('span', { className:'sb-small sb-muted' }, item.delayedVerifiedAt
+                ? t('misconceptions.delayedVerifiedHint', { date:retellDate(item.delayedVerifiedAt, language) })
+                : t('misconceptions.verifiedHint'))),
+            item.delayedEvidence ? h('div', { className:'sb-misEvidence sb-misDelayedEvidence' },
+              h('div', { className:'sb-misEvidenceHead' },
+                h('strong', null, t('misconceptions.delayedEvidenceTitle')),
+                h('span', { className:'sb-misBadge sb-misDelayedBadge' }, item.delayedVerifiedAt ? t('misconceptions.delayedEvidenceConfirmed') : t('misconceptions.delayedEvidenceReadyBadge'))),
+              h('p', { className:'sb-small sb-muted', style:{ margin:'4px 0' } }, t('misconceptions.delayedEvidenceReady', { hours:Math.round(item.delayedEvidence.delayMs / 3600000), source:t(item.delayedEvidence.cueSource === 'authored' ? 'misconceptions.cueAuthored' : 'misconceptions.cueDerived') })),
+              h('span', { className:'sb-small sb-muted' }, t('misconceptions.cueLabel')),
+              h('p', { className:'sb-prose sb-misAnswer' }, item.delayedEvidence.cue),
+              h('span', { className:'sb-small sb-muted' }, `${t('misconceptions.delayedAnswerLabel')} · ${retellDate(item.delayedEvidence.assessedAt, language)}`),
+              h('p', { className:'sb-prose sb-misAnswer' }, item.delayedEvidence.answer),
+              h('div', { className:'sb-misExaminer' },
+                h('span', { className:`sb-dot ${item.delayedEvidence.examinerStatus === 'resolved' ? 'mastered' : 'weak'}`, 'aria-hidden':'true' }),
+                h('span', null, item.delayedEvidence.examinerStatus === 'resolved' ? t('misconceptions.delayedExaminerResolved') : item.delayedEvidence.examinerStatus === 'open' ? t('misconceptions.delayedExaminerOpen') : t('misconceptions.delayedExaminerUnknown'))),
+              item.canVerifyDelayed ? h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, item.delayedEvidence.examinerStatus === 'open' ? t('misconceptions.confirmDelayedOpenHint') : t('misconceptions.confirmDelayedHint')) : null) : !item.delayedVerifiedAt ? h('div', { className:'sb-misEvidence sb-misNoEvidence' },
+                h('span', { className:'sb-misBadge' }, item.delayedStatus === 'ready' ? t('misconceptions.delayedReadyBadge') : t('misconceptions.delayedWaitingBadge')),
+                h('p', { className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, item.delayedStatus === 'ready'
+                  ? t('misconceptions.delayedReadyHint')
+                  : t('misconceptions.delayedWaitingHint', { date:retellDate(item.delayedEligibleAt, language) }))) : null) : null,
           item.status !== 'verified' && evidence ? h('div', { className:'sb-misEvidence' },
             h('div', { className:'sb-misEvidenceHead' },
               h('strong', null, t('misconceptions.evidenceTitle')),
@@ -90,6 +122,9 @@
             h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy) || Boolean(active), onClick:() => start(item.nodeId, 'cold', [], `cold-${item.id}`) }, busy === `cold-${item.id}` ? t('common.loading') : t('misconceptions.rechallenge')),
             h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:() => stopTracking(item) }, busy === `stop-${item.id}` ? t('common.loading') : t('misconceptions.stopTracking'))) :
             h('div', { className:'sb-misActions' },
+              item.canVerifyDelayed ? h(Btn, { variant:'primary', disabled:Boolean(busy), onClick:() => verifyDelayed(item, true) }, busy === `verify-delayed-${item.id}` ? t('common.loading') : t('misconceptions.confirmDelayed')) : null,
+              item.delayedStatus === 'ready' && !item.delayedVerifiedAt ? h(Btn, { small:true, variant:'primary', disabled:Boolean(busy) || Boolean(active), onClick:() => start(item.nodeId, 'variant', [], `variant-${item.id}`) }, busy === `variant-${item.id}` ? t('common.loading') : t('misconceptions.startDelayed')) : null,
+              item.delayedVerifiedAt ? h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:() => verifyDelayed(item, false) }, busy === `verify-delayed-${item.id}` ? t('common.loading') : t('misconceptions.undoDelayedVerify')) : null,
               h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:() => verify(item, false) }, busy === `verify-${item.id}` ? t('common.loading') : t('misconceptions.undoVerify')),
               h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy) || Boolean(active), onClick:() => start(item.nodeId, 'cold', [], `cold-${item.id}`) }, busy === `cold-${item.id}` ? t('common.loading') : t('misconceptions.rechallenge'))))
       }

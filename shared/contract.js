@@ -7,8 +7,10 @@ export const API_BASE = '/study-buddy'
 export const FORMAT = 'study-buddy.v1'
 export const DOMAIN_NAME = 'study_buddy'
 export const STATE_KEY = 'state'
+export const STATE_SCHEMA_VERSION = 5
+export const DELAYED_VARIANT_MS = 24 * 60 * 60 * 1000
 export const ARCHIVE_FORMAT = 'study-buddy.archive'
-export const ARCHIVE_FORMAT_VERSION = 1
+export const ARCHIVE_FORMAT_VERSION = 2
 export const ARCHIVE_MAX_BYTES = 64 * 1024 * 1024
 export const ARCHIVE_FILE_EXTENSION = '.json'
 

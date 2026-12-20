@@ -32,20 +32,20 @@ v0.5.0 把“数据保存在本机”推进到“这份长期记录可以由你�
 
 ## 文件里有什么
 
-格式标识 `format = "study-buddy.archive"`，当前 `formatVersion = 1`。外层结构：
+格式标识 `format = "study-buddy.archive"`，当前 `formatVersion = 2`（v0.5 的 v1 仍可导入）。外层结构：
 
 | 字段 | 含义 |
 |:--|:--|
 | `format` | 固定 `study-buddy.archive`。 |
-| `formatVersion` | 整数 `1`；只接受这个版本，未来或不支持的版本明确拒绝。 |
+| `formatVersion` | 新导出为整数 `2`，载荷 schema 5；仍接受 v0.5 的 `1`（载荷 schema 4），其他版本明确拒绝。 |
 | `createdAt` | 导出时的 ISO 时间。 |
 | `createdBy` | 生成包 `@feverZHONG/dsh-plugin-study-buddy` 及当时插件版本；用于预览来源，不作为版本兼容推断。 |
-| `payload` | `{schemaVersion: 4, courses: [...]}`，完整保存全部课程及记录。 |
+| `payload` | `{schemaVersion: 5, courses: [...]}`，完整保存全部课程及记录；v1 输入的 schema 4 由真实迁移转为当前形状。 |
 | `integrity` | `algorithm: "sha256"` 与对规范化 `payload` 计算的十六进制摘要。 |
 
 `payload` 包含所有内置与自建课程：课程标题、目标、每周目标、revision 与原始资料、分段索引；知识节点、结构化详解、题目及私密答案/解析、回忆卡与 FSRS 数据；小测会话、作答、简答自评与复习历史；反讲会话的模式（cold／targeted）、焦点、版本、revision、回答文本、等待／失败／已评价状态、考官结构化反馈与原文引用；学习者接受／忽略／确认补上／撤销的字段、独立证据指向；两类 FSRS 排期及停用历史。它与当前存储的 schema 4 深层同构，不理解实时日期对象；导出时日期已为 JSON 字符串。
 
-这是紧凑 JSON。可以用 UTF-8 编辑器阅读或保存副本，但修改内容后摘要不再匹配，导入会被拒绝。正常重新保存为不同缩进／空白不会改变摘要，因为校验针对规范化对象而不是原始文件字节；外层或载荷键的重排也不会误伤完整性。不要手工改版本、摘要或载荷后期望恢复。
+这是紧凑 JSON。可以用 UTF-8 编辑器阅读或保存副本，但修改内容后摘要不再匹配，导入会被拒绝。正常重新保存为不同缩进／空白不会改变摘要，因为校验针对规范化对象而不是原始文件字节；外层或载荷键的重排也不会误伤完整性。不要手工改版本、摘要或载荷后期望恢复。v2 额外保留 `variant` 会话的提示文字与来源、`verifiedGapIds` 快照、延迟考官参考、`learnerVerifiedRevision`、`learnerDelayedVerifiedAt` 及依据的回答／会话。v1 没有这些字段，迁移补空数组／空串和 revision 0，不伪造延迟证据。v1→v2 已由测试覆盖，尚未承诺未来 schema 6。
 
 ## 严格校验与失败
 

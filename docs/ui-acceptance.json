@@ -1,10 +1,66 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-20T23:48:00+08:00",
+  "checkedAt": "2026-12-21T00:06:00+08:00",
   "dshVersion": "0.3.0-rc.4",
-  "notes": "v0.5.0 evidence: saved, previewed, restored and undid on the real DSH UI against the unmodified user course and built-in course. Initial export of the real pre-existing state wrote a new study-buddy archive JSON to the DSH home managed exports folder; the saved preview screenshot shows both sides with 2 courses, 13 points, 34 questions, 3 practice answers and 0 retell answers, with incoming warning for 0 unfinished practice and 1 unfinished retell. Both sides matched at that first preview. Built-in progress was then reset to create a controlled difference (user course was not modified); the archive was selected again through the system Open dialog, restored (success shows 2 courses, 3 answers) and undone. A post-undo export got a distinct timestamped filename and 63,646 bytes versus first 63,881; its metadata showed built-in activeRetell 0, user course still 3 answers. Test-created export files and download artifacts were removed after validation. Export was intentionally changed from a browser blob download to Host-written files in a managed folder because the browser path surfaced a separate download interaction; the final screenshots show the working managed-folder flow. Existing v0.4/v0.3/v0.1 surfaces are retained historical evidence for unchanged features; some library screenshots still show older pack/version labels. Checks below are observations from the saved PNGs and live interaction, not automated pixel assertions.",
+  "notes": "v0.5.0 evidence: saved, previewed, restored and undid on the real DSH UI against the unmodified user course and built-in course. Initial export of the real pre-existing state wrote a new study-buddy archive JSON to the DSH home managed exports folder; the saved preview screenshot shows both sides with 2 courses, 13 points, 34 questions, 3 practice answers and 0 retell answers, with incoming warning for 0 unfinished practice and 1 unfinished retell. Both sides matched at that first preview. Built-in progress was then reset to create a controlled difference (user course was not modified); the archive was selected again through the system Open dialog, restored (success shows 2 courses, 3 answers) and undone. A post-undo export got a distinct timestamped filename and 63,646 bytes versus first 63,881; its metadata showed built-in activeRetell 0, user course still 3 answers. Test-created export files and download artifacts were removed after validation. Export was intentionally changed from a browser blob download to Host-written files in a managed folder because the browser path surfaced a separate download interaction; the final screenshots show the working managed-folder flow. Existing v0.4/v0.3/v0.1 surfaces are retained historical evidence for unchanged features; some library screenshots still show older pack/version labels. Checks below are observations from the saved PNGs and live interaction, not automated pixel assertions. v0.6.0 delayed-variant evidence: DSH actually loaded v0.6.0 with built-in pack r4. To reach the 24h+ state without waiting a day, a controlled fixture was made by loading the real exported schema-5 state into the production store in memory, running immediate cold verification on the built-in node-cycle, backdating only learnerVerifiedAt by 25.5 hours, then running a variant round and saving synthetic examiner feedback (deliberately open) through store methods. The user-owned course was untouched; fixture archives were imported through the real UI. Clicking \"做延迟变式复验\" created the real variant session in running Host and the captured screen shows the authored cue with no old answer, gap wording, or sources. The awaiting screenshot came from the completed fixture, then the real UI invoked \"我确认延迟复验也通过\" while examiner opinion was still open; the confirmed screenshot shows the delayed badge and separate undo controls. Clicking \"撤销延迟复验确认\" in the real UI returned to immediate-only with delayed evidence still offered. No real-model evaluation was run for the v0.6 variant fixture; those model opinions are synthetic test inputs, not proof of examiner accuracy. Built-in progress was reset via real UI afterwards to remove synthetic records. Earlier v0.5 real export/preview/restore fixtures and v0.4/v0.3/v0.1 surfaces are retained; old screenshots may show older versions. Checks are observations from saved PNGs and live interaction.",
   "surfaces": [
+    {
+      "id": "wide-delayed-ready",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Verified built-in misconception in immediate-only state, with 24h elapsed and delayed variant available",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-delayed-ready.png",
+      "checks": [
+        "Expanded verified archive card shows the immediate cold-retest badge and confirmation time, with no delayed badge yet.",
+        "The dashed eligibility panel says 24 hours have passed and explains the next round changes the cue without showing old answer or gap hints; examiner opinion remains advisory.",
+        "The primary action reads “做延迟变式复验” and sits alongside separate undo-confirmation and ordinary cold-retake actions."
+      ]
+    },
+    {
+      "id": "wide-variant-retest",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Real variant session created in running Host by clicking delayed retest on the ready fixture",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-variant-retest.png",
+      "checks": [
+        "Top banner labels delayed variant retest and 24h+ different cue; it explicitly says old answer, misconception wording, and references are not shown and practice schedule is not evidence.",
+        "The authored r4 cue about a classmate who only rereads an AI explanation is shown; the initial generic task asks to explain again from the new situation without finding the old answer.",
+        "The screen contains no prior answer, old gap text, source citations, reference drawer, or overview; input is empty and the attempt counter is 0 of 3."
+      ]
+    },
+    {
+      "id": "wide-delayed-evidence",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "Delayed variant answer assessed; examiner synthetic opinion is open, awaiting learner decision",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-delayed-evidence.png",
+      "checks": [
+        "Verified card keeps its immediate badge/history and adds an evidence block for the later answer, marked awaiting delayed evidence check.",
+        "Evidence shows 26 hours after confirmation, that the cue was authored, the exact cue, the delayed answer, and examiner opinion “still sees this as unclear” explicitly as advisory.",
+        "The user-facing confirm button “我确认延迟复验也通过” is present even though the synthetic examiner remains open, with hint that the learner can decline or confirm themselves."
+      ]
+    },
+    {
+      "id": "wide-delayed-confirmed",
+      "width": 1478,
+      "height": 912,
+      "pixelRatio": 1,
+      "state": "After real learner clicked confirm delayed check while examiner opinion stayed open",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-delayed-confirmed.png",
+      "checks": [
+        "Status badge becomes “已确认 · 延迟复验通过”; evidence badge becomes “你已确认” and records the learner confirmation time separately from the original immediate confirmation time.",
+        "Original immediate confirmation and its timestamp remain; examiner reservation remains visible as reference and did not block or substitute for user confirmation.",
+        "Action “撤销延迟复验确认” appears separately from undo immediate confirmation and ordinary cold retake. A real click on it returned to immediate-only with evidence still available."
+      ]
+    },
     {
       "id": "wide-archive-export",
       "width": 1478,

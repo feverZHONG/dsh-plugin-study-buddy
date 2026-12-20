@@ -187,6 +187,7 @@
       const focusItems = session.mode === 'targeted'
         ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)
         : []
+      const variant = session.mode === 'variant'
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellTop' },
           h('div', null,
@@ -204,13 +205,19 @@
             h('span', { className:'sb-retellKind' }, t(`retell.kind.${item.kind}`)),
             h('p', { className:'sb-prose', style:{ margin:'4px 0' } }, item.point),
             h(CitationButtons, { sourceIds:item.sourceIds, course, onCite, t }))))) :
+          variant ? h('div', { className:'sb-retellTargeted sb-retellVariant' },
+            h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
+              h('strong', null, t('retell.variantBanner')),
+              h('span', { className:'sb-retellTargetedBadge' }, t('retell.variantBadge'))),
+            h('p', { className:'sb-small', style:{ margin:'3px 0 8px' } }, t('retell.variantHint')),
+            h('p', { className:'sb-prose sb-retellVariantCue' }, session.variantCue)) :
           h('div', { className:'sb-retellClosed' },
             h('strong', null, t('retell.closedBook')),
             h('span', null, t('retell.tagline'))),
         error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
         attempts.length === 0 ? h('div', { className:'sb-retellPrompt' },
-          h('h3', null, t('retell.promptTitle')),
-          h('p', { className:'sb-prose sb-muted' }, t('retell.promptBody')),
+          h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
+          h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote'))) : null,
         attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy,
           onRetry:() => latest ? evaluate(latest.id) : null, onCancel:() => abortRef.current?.abort() }) : null,

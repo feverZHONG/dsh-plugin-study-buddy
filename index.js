@@ -113,6 +113,7 @@ export async function apply(ctx) {
   register('/retell/answer', 'POST', async body => store.submitRetell(body))
   register('/retell/gap', 'POST', async body => store.setRetellGapVerdict(body))
   register('/retell/verify', 'POST', async body => store.verifyRetellGap(body))
+  register('/retell/verify-delayed', 'POST', async body => store.verifyDelayedRetellGap(body))
   register('/retell/rate', 'POST', async body => store.rateRetell(body))
   register('/retell/abandon', 'POST', async body => store.abandonRetell(body))
   register('/retell/evaluate', 'POST', async (body, signal) => {

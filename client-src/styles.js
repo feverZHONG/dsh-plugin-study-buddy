@@ -272,6 +272,9 @@
 }
 .sb-retellTargeted { display:flex; flex-direction:column; padding:14px 16px; border:1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary) 42%, var(--dsw-alias-border-l1)); border-radius:12px; background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 8%, var(--dsw-alias-bg-layer-1)); }
 .sb-retellTargetedBadge { display:inline-flex; align-items:center; align-self:center; padding:3px 8px; border-radius:999px; color:var(--dsw-alias-state-warn-primary); background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 14%, transparent); font-size:11px; font-weight:700; }
+.sb-retellVariant { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-layer-1)); }
+.sb-retellVariant .sb-retellTargetedBadge { color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
+.sb-retellVariantCue { margin:2px 0 0; padding:10px 12px; border-left:3px solid var(--dsw-alias-brand-primary); border-radius:0 8px 8px 0; background:var(--dsw-alias-bg-base); font-size:15px; }
 .sb-retellFocus { padding:10px 12px; border-radius:9px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-base); }
 .sb-misWrap { max-width:1060px; }
 .sb-misCounts { display:flex; flex-wrap:wrap; gap:8px; }
@@ -298,6 +301,8 @@
 .sb-misAnswer { margin:7px 0 4px; padding:9px 11px; border-left:3px solid var(--dsw-alias-border-l2); border-radius:0 8px 8px 0; background:var(--dsw-alias-bg-layer-2); font-size:14px; line-height:1.6; }
 .sb-misExaminer { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--dsw-alias-label-secondary); }
 .sb-misBadge { display:inline-flex; align-self:flex-start; padding:2px 7px; border-radius:6px; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 11%, transparent); color:var(--dsw-alias-brand-primary); font-size:11px; font-weight:700; }
+.sb-misDelayedEvidence { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-1)); }
+.sb-misDelayedBadge { color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent); }
 .sb-misEvidence { padding:12px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 28%, var(--dsw-alias-border-l1)); border-radius:10px; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-1)); }
 .sb-misEvidenceHead { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
 .sb-misNoEvidence { border-style:dashed; background:var(--dsw-alias-bg-base); }
