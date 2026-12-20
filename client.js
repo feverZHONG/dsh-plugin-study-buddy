@@ -420,18 +420,18 @@ function round1(value) {
       'role.mentorContextNote.frozen':'只给冻结回答、考官参考与被引用的原文。',
       'role.mentorContextNote.chapter':'额外给当前节点的概述、详解与来源，仍不读其他章节、同伴聊天或排期。只有发送时才会把这些内容交给模型。',
       'role.examinerTitle':'考官呈现',
-      'role.examinerDesc':'自定义反馈卡的名字、头像与转述语气；评分核心固定，结构化输出、缺口与引用校验不变。',
+      'role.examinerDesc':'自定义反馈卡的名字、头像与说话方式；评分核心固定，角色只看已校验参考、冻结回答与引用原文来说一段自然的话，不改 verdict、缺口与引用。',
       'role.examinerPick':'谁的名字出现在考官反馈上',
       'role.examinerNeutral':'中性考官（默认）',
-      'role.examinerNote':'人设的 prompt、背景、关系不送入评分；只用有限语气字段做独立的角色转述。转述不改 verdict、缺口、引用或 followUp，仍可展开「看中性原文」。',
-      'role.examinerChosen':'考官呈现：{name}。评分不变，只把已校验的反馈按角色语气转述。',
+      'role.examinerNote':'人设的 prompt、背景、关系不送入评分；只用有限语气字段做独立的自然发言。角色不能增加或删除优点／缺口，不能改 verdict、引用或追问内容；下面仍显示中性结构化依据。',
+      'role.examinerChosen':'考官呈现：{name}。评分不变，角色用其语气说出已校验的参考；中性结构化依据仍可对照。',
       'role.examinerDefault':'中性考官；评分规则保持固定。',
       'retell.examinerReference':'考官参考 · {name}',
       'mentor.scopeChapter':'含当前章节全文的复盘：只在本轮结束后，或进行中的带提示陪练已评估后开放。会读冻结回答、考官参考、必要原文与当前节点概述／详解／来源；不读其他章节、同伴聊天或排期。不改判、不确认、不改排期。',
       'mentor.activePractice':'这一轮是进行中的带提示练习轮；复盘不会使它变成独立证据，也不会改变本轮后续作答的性质。',
       'mentor.inProgress':'进行中 · 仍不计独立证据',
-      'retell.examinerVoiceBadge':'角色语气转述 · 评分依据未变',
-      'retell.neutralOriginal':'看中性原文',
+      'retell.examinerVoiceBadge':'角色语气 · 评分依据未变',
+      'retell.neutralOriginal':'中性结构化依据',
     })
 
     Object.assign(DICTIONARY.en, {
@@ -457,18 +457,18 @@ function round1(value) {
       'role.mentorContextNote.frozen':'Only frozen answers, examiner reference, and cited passages.',
       'role.mentorContextNote.chapter':'Adds the current node’s summary, explanation, and sources; still no other chapters, companion chat, or scheduling. Content is sent to the model only when you send a message.',
       'role.examinerTitle':'Examiner presentation',
-      'role.examinerDesc':'Customize the feedback-card name, avatar, and voice style; the grading core stays fixed with structured output, gaps, and citation validation unchanged.',
+      'role.examinerDesc':'Customize the feedback-card name, avatar, and way of speaking; grading stays fixed. The character sees only the validated reference, frozen answer, and cited passages, and speaks in its own voice without changing the verdict, gaps, or citations.',
       'role.examinerPick':'Whose name appears on examiner feedback',
       'role.examinerNeutral':'Neutral examiner (default)',
-      'role.examinerNote':'Persona prompt, background, and relationships never enter grading; only limited style fields feed a separate character-voice pass. It cannot change verdict, gaps, citations, or followUp, and the neutral original remains expandable.',
-      'role.examinerChosen':'Examiner presentation: {name}. Grading is unchanged; validated feedback is retold in the character’s voice.',
+      'role.examinerNote':'Persona prompt, background, and relationships never enter grading; only limited style fields feed a separate character voice. It cannot add or remove strengths/gaps, change the verdict, citations, or what the follow-up asks; the neutral structured basis stays visible below.',
+      'role.examinerChosen':'Examiner presentation: {name}. Grading is unchanged; the character speaks the validated reference in its own voice, with the neutral structured basis still available.',
       'role.examinerDefault':'Neutral examiner; grading rules stay fixed.',
       'retell.examinerReference':'Examiner reference · {name}',
       'mentor.scopeChapter':'Review with the full current chapter: opens after the round, or after an assessed answer in an ongoing targeted practice. Reads frozen answers, examiner reference, cited passages, and the current node’s summary/explanation/sources; never other chapters, companion chat, or scheduling. No re-grading, confirming, or schedule changes.',
       'mentor.activePractice':'This is an ongoing targeted practice round. Review chat neither turns it into independent evidence nor changes the nature of later answers in this round.',
       'mentor.inProgress':'In progress · still not independent evidence',
       'retell.examinerVoiceBadge':'Character voice · grading basis unchanged',
-      'retell.neutralOriginal':'Show neutral original',
+      'retell.neutralOriginal':'Neutral structured basis',
     })
 
     const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v2'
@@ -477,7 +477,8 @@ function round1(value) {
     const ROLE_MESSAGE_LIMIT = 2400
     const ROLE_COMPANION_MODES = ['companion', 'coach']
     const ROLE_MENTOR_CONTEXTS = ['frozen', 'chapter']
-    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
+    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v2.'
+    const LEGACY_EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
     const examinerVoicePending = new Map()
 
     function cleanRoleText(value, max = 320) {
@@ -560,7 +561,7 @@ function round1(value) {
       try {
         const cached = JSON.parse(window.localStorage.getItem(examinerVoiceCacheKey(courseId, attempt.id)) || 'null')
         if (!cached || cached.personaId !== examiner.id || cached.generatedAt !== (attempt.evaluation.generatedAt ?? '')
-          || cached.signature !== JSON.stringify(persona) || !cached.presentation) return null
+          || cached.signature !== JSON.stringify(persona) || typeof cached.presentation?.remarks !== 'string') return null
         return cached.presentation
       } catch { return null }
     }
@@ -639,7 +640,7 @@ function round1(value) {
           const key = window.localStorage.key(index)
           if (!key) continue
           if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)
-            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
+            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`) || key.startsWith(`${LEGACY_EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }
@@ -1451,6 +1452,8 @@ function round1(value) {
 .sb-mentorPick { flex:none; }
 .sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
 .sb-voiceBadge { display:inline-block; padding:1px 7px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); font-size:10px; white-space:nowrap; }
+.sb-examinerSpeech { margin:9px 0 12px; padding:11px 14px 12px; border-left:3px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 62%, var(--dsw-alias-border-l1)); border-radius:0 11px 11px 0; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-base)); }
+.sb-examinerSpeech p { margin:0; font-size:15px; line-height:1.82; white-space:pre-wrap; }
 .sb-examinerNeutral { margin-top:10px; padding:8px 10px; border:1px dashed var(--dsw-alias-border-l2); border-radius:9px; color:var(--dsw-alias-label-secondary); font-size:12px; }
 .sb-examinerNeutral summary { cursor:pointer; }
 .sb-examinerNeutral p { margin:7px 0 0; white-space:pre-wrap; }
@@ -2691,29 +2694,16 @@ function round1(value) {
       const evaluation = attempt.evaluation
       const styled = useExaminerVoice(course.id, attempt, examiner)
       if (!evaluation) return null
-      const shown = styled ? {
-        ...evaluation,
-        overview: styled.overview,
-        strengths: styled.strengths,
-        gaps: evaluation.gaps.map(gap => ({
-          ...gap,
-          point: styled.gaps.find(item => item.id === gap.id)?.point ?? gap.point,
-        })),
-      } : evaluation
-      return h('div', { className:'sb-retellFeedback' },
-        h('div', { className:'sb-retellExaminer' },
-          examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
-          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') })),
-          styled ? h('span', { className:'sb-voiceBadge' }, t('retell.examinerVoiceBadge')) : null),
+      const neutralBasis = h(React.Fragment, null,
         h('div', { className:'sb-retellVerdict' }, t(`retell.verdict.${evaluation.verdict}`)),
-        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, shown.overview),
-        shown.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
+        h('p', { className:'sb-prose', style:{ margin:'8px 0 0' } }, evaluation.overview),
+        evaluation.strengths.length > 0 ? h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.strengths')),
-          h('ul', { className:'sb-bullets' }, shown.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
+          h('ul', { className:'sb-bullets' }, evaluation.strengths.map((item, index) => h('li', { key:index }, item)))) : null,
         h('div', { className:'sb-retellSection' },
           h('h4', null, t('retell.gaps')),
-          shown.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
-            h('div', { className:'sb-stack', style:{ gap:'8px' } }, shown.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
+          evaluation.gaps.length === 0 ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.noGaps')) :
+            h('div', { className:'sb-stack', style:{ gap:'8px' } }, evaluation.gaps.map(gap => h('div', { key:gap.id, className:'sb-retellGap' },
               h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'7px' } },
                 h('span', { className:'sb-retellKind' }, t(`retell.kind.${gap.kind}`)),
                 gap.learnerVerdict === 'accepted' ? h('span', { className:'sb-retellGapState' }, gap.learnerVerifiedAt ? t('retell.verifiedGap') : gap.modelStatus === 'resolved' ? t('retell.awaitingCheckGap') : t('retell.stillOpen')) : null),
@@ -2727,12 +2717,17 @@ function round1(value) {
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'dismissed') }, t('retell.dismiss'))) :
                   h(Btn, { small:true, variant:'ghost', disabled:Boolean(gapBusy), onClick:() => onGap(attempt.id, gap.id, 'unreviewed') }, t('retell.undo'))) : null))),
           h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.sourcesNote'))),
-        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')),
-        styled ? h('details', { className:'sb-examinerNeutral' },
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.evidenceNote')))
+      return h('div', { className:'sb-retellFeedback' },
+        h('div', { className:'sb-retellExaminer' },
+          examiner ? h(PersonaAvatar, { persona:examiner, size:24 }) : null,
+          h('span', { className:'sb-small sb-muted' }, t('retell.examinerReference', { name:examiner?.name || t('role.examinerNeutral') })),
+          styled ? h('span', { className:'sb-voiceBadge' }, t('retell.examinerVoiceBadge')) : null),
+        styled ? h('div', { className:'sb-examinerSpeech' }, h('p', null, styled.remarks)) : null,
+        styled ? h('details', { className:'sb-examinerNeutral', open:true },
           h('summary', null, t('retell.neutralOriginal')),
-          h('p', null, evaluation.overview),
-          evaluation.gaps.length > 0 ? h('ul', null, evaluation.gaps.map(gap => h('li', { key:gap.id }, gap.point))) : null,
-          evaluation.followUp ? h('p', null, evaluation.followUp) : null) : null)
+          neutralBasis,
+          evaluation.followUp ? h('p', { className:'sb-small sb-muted', style:{ marginTop:'8px' } }, evaluation.followUp) : null) : neutralBasis)
     }
 
     function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {

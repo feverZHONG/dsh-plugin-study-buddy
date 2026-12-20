@@ -144,6 +144,8 @@
 .sb-mentorPick { flex:none; }
 .sb-retellExaminer { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
 .sb-voiceBadge { display:inline-block; padding:1px 7px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); font-size:10px; white-space:nowrap; }
+.sb-examinerSpeech { margin:9px 0 12px; padding:11px 14px 12px; border-left:3px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 62%, var(--dsw-alias-border-l1)); border-radius:0 11px 11px 0; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-base)); }
+.sb-examinerSpeech p { margin:0; font-size:15px; line-height:1.82; white-space:pre-wrap; }
 .sb-examinerNeutral { margin-top:10px; padding:8px 10px; border:1px dashed var(--dsw-alias-border-l2); border-radius:9px; color:var(--dsw-alias-label-secondary); font-size:12px; }
 .sb-examinerNeutral summary { cursor:pointer; }
 .sb-examinerNeutral p { margin:7px 0 0; white-space:pre-wrap; }

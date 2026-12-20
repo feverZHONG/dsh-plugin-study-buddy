@@ -4,7 +4,8 @@
     const ROLE_MESSAGE_LIMIT = 2400
     const ROLE_COMPANION_MODES = ['companion', 'coach']
     const ROLE_MENTOR_CONTEXTS = ['frozen', 'chapter']
-    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
+    const EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v2.'
+    const LEGACY_EXAMINER_VOICE_PREFIX = 'dsh.study-buddy.examiner-voice.v1.'
     const examinerVoicePending = new Map()
 
     function cleanRoleText(value, max = 320) {
@@ -87,7 +88,7 @@
       try {
         const cached = JSON.parse(window.localStorage.getItem(examinerVoiceCacheKey(courseId, attempt.id)) || 'null')
         if (!cached || cached.personaId !== examiner.id || cached.generatedAt !== (attempt.evaluation.generatedAt ?? '')
-          || cached.signature !== JSON.stringify(persona) || !cached.presentation) return null
+          || cached.signature !== JSON.stringify(persona) || typeof cached.presentation?.remarks !== 'string') return null
         return cached.presentation
       } catch { return null }
     }
@@ -166,7 +167,7 @@
           const key = window.localStorage.key(index)
           if (!key) continue
           if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)
-            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
+            || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`) || key.startsWith(`${LEGACY_EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }

@@ -22,8 +22,8 @@ v1.1.0 起，学习搭子在 **书页** 阅读舞台提供可选的同行者，�
 ## 考官呈现 · 只改角色语气，不改考查方式
 
 - 第三个可选槽 `examinerId` 从 persona-workbench 选择名字、头像与说话风格；中性考官是默认。考察方式（固定考题、结构化 JSON、缺口判断、追问数量与引用规则）完全不变。
-- **两段分离：** 第一段 `examineRetell` 仍只收固定考官提示与学习材料，绝不接收人设，产出 verdict／strengths／gaps／followUp；校验成功并入库后才可进入第二段。第二段 `POST /study-buddy/role/examiner-voice` 只读冻结评价中面向用户的部分（overview／strengths／gaps 的 id、kind、point／followUp）与题目标题，加上白名单风格字段（name、称呼、identity、relationship、personalitySurface、speechStyle、catchphrases；不含 `prompt`、背景、头像），由独立提示转述为角色语气；它没有 `verdict`、`kind`、`sourceIds`、`gapUpdates` 的输出字段，Host 还会断言 strength 数量、gap 数量／id 集合、followUp 有无不变，不通过就整体回退中性反馈。缺少 followUp 时仍是空，原追问仍显示为同一问题。
-- **证据只认中性评价：** 转述结果只缓存本机 localStorage（`dsh.study-buddy.examiner-voice.v1.<courseId>.<attemptId>`），不写 `attempt.evaluation`、不参与考官下一轮历史、FSRS、掌握或确认；删除／重置课程会清理。反馈卡标「角色语气转述 · 评分依据未变」，可展开「看中性原文」；转述中失败或超时保持中性原文。角色 id／风格字段或评价生成时间改变时缓存自动失效。
+- **两段分离：** 第一段 `examineRetell` 仍只收固定考官提示与学习材料，绝不接收人设，产出 verdict／strengths／gaps／followUp；校验成功并入库后才可进入第二段。第二段 `POST /study-buddy/role/examiner-voice` 读取冻结中性评价的 overview／strengths／gaps（id、kind、point）／followUp、本轮冻结回答、该评价实际引用的来源段落与题目标题，加上白名单风格字段（name、称呼、identity、relationship、personalitySurface、speechStyle、catchphrases；不含 `prompt`、背景、头像）。它输出一个自由文本 `remarks` 与同一道追问的角色语气版本，不再逐字段复刻 strengths／gaps；Host 只接受 `{remarks,followUp}`，验证非空、长度及原始 followUp 是否存在，其余字段一律丢弃。
+- **证据只认中性评价：** 中性结构化依据（verdict、中性 overview、优点、缺口卡、可确认状态）始终显示在角色发言下方，默认展开、可收起；角色发言只是额外呈现，不可写 `attempt.evaluation`、不进入下一轮考官历史、FSRS、掌握或确认。转述只缓存本机 `dsh.study-buddy.examiner-voice.v2.<courseId>.<attemptId>`，角色／风格或评价生成时间改变时失效，旧 v1 缓存忽略；删除／重置课程会清理。角色能看到回答与引用原文以说得具体，但「只能基于已校验参考，不新增优点／缺口／判定／引用」由独立提示约束，Host 不能证明语义等价——所以保留中性结构化依据给用户核对。
 
 ## UI 入口
 
@@ -40,3 +40,4 @@ v1.1.0 起，学习搭子在 **书页** 阅读舞台提供可选的同行者，�
 - 书页、阅读舞台、旁批回信仍是阅读与复盘界面；**合卷首屏的盲复述规则没有放宽**。旧合卷反馈页外观暂未全部改成纸感，但功能与证据规则保持。
 - v1.1.1 起：删除用户课程或重置内置课程进度时，会同时清除该课程的同行者线程、该课程全部导师复盘线程、阅读书签与「今天的小步」本机偏好；内置课程重置确认文案说明这一项。全局的「谁陪我读／谁帮我复盘」角色分配保留，不清空。
 - v1.2.0 起：新增 `examinerId`、`companionMode`（`companion`｜`coach`）、`mentorContext`（`frozen`｜`chapter`）三项本机偏好；仍是 schema 5／档案 v2／r5。`chapter` 只扩展导师上下文，不改变证据资格；`targeted` 活动轮只因其为非证据练习才允许提前复盘。
+- v1.4.0 起：考官转述输出改为自由 `remarks`＋同一追问的角色语气版本，不再要求逐字段复写；transcript 缓存键升到 `examiner-voice.v2`，旧 v1 缓存忽略并随清理删除。评分 schema、引文来源、追问内容、证据资格与档案版本均未改变。
