@@ -118,10 +118,39 @@ test('retell evaluations reject malformed or untrusted model structure before it
     { ...valid, gaps: [{ kind: 'missing', point: 'x', sourceIds: ['src-1-c0'], hidden: 'x' }] },
     { ...valid, gaps: Array.from({ length: 5 }, () => valid.gaps[0]) },
     { ...valid, gapUpdates: [{ gapId: 'unknown', status: 'resolved' }] },
+    { ...valid, followUp: '为什么先回忆？另外，为什么再看答案？' },
+    { ...valid, followUp: '为什么先回忆？请再举一个具体例子。' },
+    { ...valid, followUp: '请解释先回忆的作用。' },
+    { ...valid, followUp: '它们分别有什么作用？' },
   ]
   for (const raw of rejects) assert.throws(() => normalizeRetellEvaluation(raw, options), error => error.code === 'ai-invalid-output')
   assert.throws(() => parseRetellEvaluation('not json', options), error => error.code === 'ai-invalid-output')
   assert.equal(normalizeRetellEvaluation({ ...valid, followUp: '' }, { ...options, attemptIndex: 2 }).followUp, '')
+})
+
+test('follow-up attempts get the exact previous question and narrow evaluation scope', async () => {
+  const memory = {}
+  const store = await openStudyStore(storageContext(memory))
+  const course = await seeded(store)
+  const started = await store.startRetell({ courseId: course.id, nodeId: 'node-cycle' })
+  const sessionId = started.retellSession.id
+  const first = (await store.submitRetell({ courseId: course.id, sessionId, text: '先回忆，再检查。' })).retellAttempt
+  const firstPacket = buildRetellExamination(store.courseForAi(course.id), sessionId, first.id)
+  assert.match(firstPacket.system, /on attempt-index 0, judge the explanation against the whole current knowledge point/)
+  assert.doesNotMatch(firstPacket.prompt, /<previous-follow-up>/)
+
+  await store.saveRetellEvaluation({
+    courseId: course.id, attemptId: first.id,
+    evaluation: evaluation({ followUp: '先回忆为什么能加强之后的提取？' }),
+  })
+  const second = (await store.submitRetell({ courseId: course.id, sessionId, text: '因为回忆时会练习提取。' })).retellAttempt
+  const secondPacket = buildRetellExamination(store.courseForAi(course.id), sessionId, second.id)
+  assert.match(secondPacket.system, /attempt-index greater than 0/)
+  assert.match(secondPacket.system, /Do not add a gap merely because this follow-up answer does not restate unrelated parts/)
+  assert.match(secondPacket.system, /must be exactly one interrogative sentence with exactly one question mark/)
+  assert.match(secondPacket.prompt, /<previous-follow-up>/)
+  assert.match(secondPacket.prompt, /先回忆为什么能加强之后的提取？/)
+  assert.match(secondPacket.prompt, /one single-sentence question with exactly one question mark/)
 })
 
 test('missing or repeated tracked-gap updates are rejected rather than silently dropping feedback', () => {

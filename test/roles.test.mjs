@@ -179,10 +179,16 @@ test('examiner voice validation accepts a natural remark and preserves only foll
   for (const bad of [{ followUp:'q' }, { remarks:'x', followUp:'' }]) {
     assert.throws(() => validateExaminerPresentation(bad, original), error => error.code === 'ai-invalid-output')
   }
-  assert.throws(() => validateExaminerPresentation({ remarks:'x', followUp:'q' }, { ...original, followUp:'' }), error => error.code === 'ai-invalid-output')
+  assert.throws(() => validateExaminerPresentation({ remarks:'x', followUp:'What is the reason?' }, { ...original, followUp:'' }), error => error.code === 'ai-invalid-output')
   assert.deepEqual(validateExaminerPresentation({ remarks:'x', followUp:'' }, { ...original, followUp:'' }), { remarks:'x', followUp:'' })
+  for (const badFollowUp of ['Why is the bell late? Give one example.', 'Why is the bell late? What happens next?', 'Explain the reason.', '它们分别指什么？']) {
+    assert.throws(
+      () => validateExaminerPresentation({ remarks:'x', followUp:badFollowUp }, original),
+      error => error.code === 'ai-invalid-output',
+    )
+  }
   const ignoredExtras = validateExaminerPresentation({
-    remarks:'x', followUp:'q', verdict:'clear', overview:'replacement', gaps:[], gapUpdates:[{ gapId:'gap-1', status:'resolved' }],
+    remarks:'x', followUp:'What is the reason?', verdict:'clear', overview:'replacement', gaps:[], gapUpdates:[{ gapId:'gap-1', status:'resolved' }],
   }, original)
-  assert.deepEqual(ignoredExtras, { remarks:'x', followUp:'q' })
+  assert.deepEqual(ignoredExtras, { remarks:'x', followUp:'What is the reason?' })
 })
