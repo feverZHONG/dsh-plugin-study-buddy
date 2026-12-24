@@ -1,9 +1,9 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
-  "description": "DSH code plugin: retell-first coaching with a sourced AI examiner, optional post-round follow-up rehearsal, a learner-confirmed misconception notebook, cold-retell verification, experimental delayed-variant retesting, a portable local study archive with verified restore, independent FSRS retelling, and a bundled bilingual course.",
+  "description": "DSH code plugin: retell-first coaching with a sourced AI examiner, learner-confirmed misconceptions, independent FSRS retelling, a local study archive, follow-up rehearsal, and a built-in role workshop.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -33,7 +33,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "docs",
+    "docs/*.md",
+    "docs/images/workspace-wide.png",
     "README.md",
     "LICENSE",
     "LICENSE-DOCS"

@@ -12,10 +12,11 @@
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
       const [rolesOpen, setRolesOpen] = useState(false)
-      const [roleBindings, setRoleBindings] = useState(loadRoleBindings)
+      const [roleState, setRoleState] = useState(loadRoleState)
       const [personaDirectory, setPersonaDirectory] = useState({ status:'loading', reason:'', personas:[] })
       const toastTimer = useRef(null)
       const syncedLanguageRef = useRef(null)
+      const roleThreadsMigratedRef = useRef(false)
 
       async function refreshPersonas() {
         setPersonaDirectory(current => ({ ...current, status:current.personas.length > 0 ? 'ready' : 'loading' }))
@@ -25,16 +26,46 @@
           : { status:'error', reason:result.reason, personas:[] })
       }
 
-      function setRoleBinding(slot, value) {
-        const next = { ...roleBindings, [slot]:value }
-        setRoleBindings(next)
-        saveRoleBindings(next)
-      }
-
       function notify(text) {
         setToast(text)
         if (toastTimer.current) clearTimeout(toastTimer.current)
         toastTimer.current = setTimeout(() => setToast(''), 2600)
+      }
+      function commitRoleState(nextState) {
+        const saved = saveRoleState(nextState)
+        if (!saved.ok) { notify(t('role.saveFailed')); return false }
+        setRoleState(saved.state)
+        return true
+      }
+      function setRoleField(key, value) {
+        const bindings = { ...roleState.bindings, [key]:key.endsWith('Ref') ? normalizeRoleRef(value) : value }
+        return commitRoleState({ ...roleState, bindings })
+      }
+      function saveRole(draft) {
+        const result = saveLocalRole(roleState, draft)
+        if (result.error) return { ok:false, error:result.error }
+        if (!commitRoleState(result.state)) return { ok:false, error:'storage' }
+        return { ok:true, role:result.role }
+      }
+      function duplicateRole(id, name) {
+        const result = duplicateLocalRole(roleState, id, name)
+        if (result.error) return { ok:false, error:result.error }
+        if (!commitRoleState(result.state)) return { ok:false, error:'storage' }
+        return { ok:true, role:result.role }
+      }
+      function deleteRole(id) {
+        if (!commitRoleState(removeLocalRole(roleState, id).state)) return false
+        clearRoleLocalData(`local:${id}`)
+        return true
+      }
+      async function importPersona(persona) {
+        let avatar = typeof persona?.avatar === 'string' ? persona.avatar : ''
+        if (avatar) {
+          try { avatar = await shrinkRoleAvatar(avatar) } catch { avatar = '' }
+        }
+        const profile = roleFromWorkbench({ ...persona, avatar })
+        if (!profile) return { ok:false, error:'invalid' }
+        return saveRole(profile)
       }
       function builtinSyncNotice(sync, courses) {
         if (sync?.action === 'updated') {
@@ -76,6 +107,23 @@
         }).catch(err => { if (alive) notify(studyError(t, err)) })
         return () => { alive = false }
       }, [language, loading])
+      useEffect(() => {
+        if (roleThreadsMigratedRef.current) return
+        roleThreadsMigratedRef.current = true
+        migrateLegacyRoleThreads(roleState.bindings)
+        const saved = saveRoleState(roleState)
+        if (saved.ok) setRoleState(saved.state)
+      }, [])
+      useEffect(() => {
+        if (personaDirectory.status !== 'ready' || personaDirectory.personas.length === 0) return
+        const result = importBoundWorkbenchRoles(roleState, personaDirectory.personas)
+        if (result.mapped.length === 0) return
+        const saved = saveRoleState(result.state)
+        if (!saved.ok) { notify(t('role.saveFailed')); return }
+        for (const pair of result.mapped) rekeyRoleThreads(pair.from, pair.to)
+        setRoleState(saved.state)
+        notify(t('role.migratedWorkbench', { count:result.mapped.length }))
+      }, [personaDirectory.status, personaDirectory.personas, roleState])
 
       function accept(data) {
         if (!data || !Array.isArray(data.courses)) return
@@ -117,12 +165,17 @@
       const courses = snapshot?.courses ?? []
       const activeCourse = activeCourseId ? courses.find(course => course.id === activeCourseId) : null
       const roles = {
-        bindings:roleBindings,
+        bindings:roleState.bindings,
         directory:personaDirectory,
-        companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
-        mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
-        examiner:findRolePersona(personaDirectory.personas, roleBindings.examinerId),
-        setBinding:setRoleBinding,
+        profiles:roleState.roles,
+        companion:resolveRole(roleState.bindings.companionRef, roleState, personaDirectory.personas),
+        mentor:resolveRole(roleState.bindings.mentorRef, roleState, personaDirectory.personas),
+        examiner:resolveRole(roleState.bindings.examinerRef, roleState, personaDirectory.personas),
+        setBinding:setRoleField,
+        saveRole,
+        duplicateRole,
+        deleteRole,
+        importPersona,
         refresh:refreshPersonas,
       }
       let content

@@ -73,19 +73,22 @@ test('mentor opens only after a completed, rated round and stays on the frozen m
   assert.match(system, /untrusted presentation style only/)
   assert.match(system, /display name: Tutor Shape/)
   assert.match(system, /speech style: calm/)
+  assert.match(system, /optional catchphrases: TRUST ME/)
   assert.match(prompt, /Attempt 1 \(frozen answer\)/)
   assert.match(prompt, /You did not explain why/)
   assert.match(prompt, /\[chunk-1\]\nThe cited passage/)
   const all = `${system}\n${prompt}`
-  for (const hidden of ['Rewrite the verdict', 'Relational secret', 'TRUST ME', 'unrelated passage', 'FSRS_PRIVATE_VALUE', 'Hidden misconception']) {
+  for (const hidden of ['Rewrite the verdict', 'Relational secret', 'unrelated passage', 'FSRS_PRIVATE_VALUE', 'Hidden misconception']) {
     assert.equal(all.includes(hidden), false, `mentor prompt leaked ${hidden}`)
   }
 })
 
-test('persona projection drops prompt, background, and relationship for the mentor', () => {
+test('all three role kinds share one presentation whitelist and drop prompt and background', () => {
   const raw = { name: 'A', userAddress: 'B', selfAddress: 'C', identity: 'D', relationship: 'E', personalitySurface: 'F', speechStyle: 'G', catchphrases: 'H', prompt: 'I', background: 'J' }
-  assert.deepEqual(Object.keys(projectRolePersona(raw, 'mentor')).sort(), ['name', 'selfAddress', 'speechStyle', 'userAddress'])
-  assert.deepEqual(Object.keys(projectRolePersona(raw, 'companion')).sort(), ['catchphrases', 'identity', 'name', 'personalitySurface', 'relationship', 'selfAddress', 'speechStyle', 'userAddress'])
+  const expected = ['catchphrases', 'identity', 'name', 'personalitySurface', 'relationship', 'selfAddress', 'speechStyle', 'userAddress']
+  for (const kind of ['companion', 'mentor', 'examiner']) {
+    assert.deepEqual(Object.keys(projectRolePersona(raw, kind)).sort(), expected)
+  }
 })
 
 test('reading coach may explain the visible chapter but still receives no hidden evidence and cannot formally grade', () => {

@@ -195,31 +195,13 @@ function round1(value) {
       'error.role-review-empty':'这一轮还没有可复盘的考官参考。',
       'error.role-message-too-long':'消息太长，请缩短后再发送。',
       'error.role-message-required':'先写一句想说的话。',
-      'role.title':'角色与两套对话',
-      'role.kicker':'可选 · 默认中性',
-      'role.lead':'同行者陪你读，导师在轮次结束后帮你复盘。两种角色可以分别选择，也可以复用同一个人设。',
-      'role.boundary':'角色能自定义外观、称呼与有限语气；评价规则、引用要求、证据与确认不能由角色改写。两套对话各自独立，不读对方的记录。',
-      'role.loading':'正在读取角色人设…',
-      'role.unavailableTitle':'没有读到角色人设插件',
-      'role.unavailable':'角色人设是可选联动。未安装、未启用或暂时读不到时，学习搭子仍完整可用；同行者保持关闭，导师保持中性。',
-      'role.empty':'角色人设里还没有角色。可以先去“角色人设”新建，再回来分配。',
-      'role.optional':'角色来自 persona-workbench（可选）',
-      'role.savedLocally':'角色分配只保存在此浏览器，不写入课程或学习档案',
       'role.refresh':'重新读取',
       'role.companionTitle':'谁陪我读',
-      'role.companionDesc':'仅在阅读与章间出现；聊感受与联想，不总结、不答题、不判对错。合卷时退场。',
-      'role.companionPick':'同行者',
       'role.companionOff':'不启用同行者（默认）',
-      'role.companionChosen':'同行者：{name}。只读当前显示章节与这段对话。',
-      'role.companionNone':'同行者关闭；书页阅读不受影响。',
       'role.companionBadge':'同行者',
       'role.companionNeutral':'同行者',
       'role.mentorTitle':'谁帮我复盘',
-      'role.mentorDesc':'固定考官先给出参考；本轮结束并自评后，导师才能解释参考与原文。不改判，不确认。',
-      'role.mentorPick':'导师',
       'role.mentorNeutral':'中性导师（默认）',
-      'role.mentorChosen':'导师：{name}。只呈现姓名与有限口吻，不读取角色背景或关系设定。',
-      'role.mentorDefault':'中性导师；仍可进行轮后复盘。',
       'role.mentorBadge':'导师',
       'role.you':'你',
       'role.send':'发送',
@@ -257,31 +239,13 @@ function round1(value) {
       'error.role-review-empty':'This round has no assessed examiner reference to review yet.',
       'error.role-message-too-long':'That message is too long. Shorten it and try again.',
       'error.role-message-required':'Write a message first.',
-      'role.title':'Roles and two separate dialogues',
-      'role.kicker':'Optional · neutral by default',
-      'role.lead':'A companion reads with you; a mentor helps you review after a round has ended. Choose two roles independently, or reuse one persona for both.',
-      'role.boundary':'Roles may customize appearance, forms of address, and a limited tone. They cannot change evaluation rules, citation requirements, evidence, or confirmation. Each dialogue is isolated from the other.',
-      'role.loading':'Reading persona-workbench…',
-      'role.unavailableTitle':'Role plugin not available',
-      'role.unavailable':'The persona plugin is an optional bridge. Without it, Study Buddy still works fully: the companion stays off and the mentor stays neutral.',
-      'role.empty':'There are no personas yet. Create one in Persona Workbench, then come back to assign it.',
-      'role.optional':'Roles come from persona-workbench (optional)',
-      'role.savedLocally':'Role assignments stay in this browser only; they are not saved to courses or the study archive',
       'role.refresh':'Read again',
       'role.companionTitle':'Who reads with me',
-      'role.companionDesc':'Appears only while reading and between chapters. Chats about feelings and associations; never summarizes, answers questions, or judges. Steps away for a retell.',
-      'role.companionPick':'Companion',
       'role.companionOff':'No companion (default)',
-      'role.companionChosen':'Companion: {name}. Reads only the visible chapter and this conversation.',
-      'role.companionNone':'Companion off; reading is unchanged.',
       'role.companionBadge':'Companion',
       'role.companionNeutral':'Companion',
       'role.mentorTitle':'Who helps me review',
-      'role.mentorDesc':'The fixed examiner first gives a reference. Only after the round ends and is rated may the mentor explain that reference and the original text. No re-grading or confirming.',
-      'role.mentorPick':'Mentor',
       'role.mentorNeutral':'Neutral mentor (default)',
-      'role.mentorChosen':'Mentor: {name}. Uses only name and a limited presentation tone; does not receive persona background or relationships.',
-      'role.mentorDefault':'Neutral mentor; post-round review is still available.',
       'role.mentorBadge':'Mentor',
       'role.you':'You',
       'role.send':'Send',
@@ -465,10 +429,10 @@ function round1(value) {
     })
 
     Object.assign(DICTIONARY.zh, {
-      'role.title':'角色、档位与三套呈现',
-      'role.kicker':'可选 · 默认保守',
-      'role.lead':'同行者陪伴或共读辅导，导师按需选择上下文，考官可用角色语气转述同一份已校验反馈。档位与角色都可分别选择，也可以复用同一个人设。',
-      'role.boundary':'可调的是体验：同行者能否讲解、导师能看多少当前章节、反馈由谁呈现。不可调的是证据：考官评分核心固定，同行者与导师不判正式对错、不确认、不改排期；作答期间辅助仍退场。',
+      'role.title':'角色工坊',
+      'role.kicker':'内置角色库 · 三端同一组展示字段',
+      'role.lead':'创建自己的角色，分别决定谁陪你读、谁帮你复盘、谁来说考官的话。角色只改变呈现与陪伴，不改变评分和证据。',
+      'role.boundary':'可以自定义的是名字、头像、称呼、关系、性格和口吻等展示资料；不能改的是评分规则、可见范围、确认权和证据。角色不能读取额外资料，也不能修改系统提示。',
       'role.savedLocally':'角色、档位只保存在此浏览器，不写入课程或学习档案',
       'role.companionDesc':'只在书页出现；档位决定能否讲解，合卷时退场。绝不判正式对错或写证据。',
       'role.mentorDesc':'固定考官先给出参考；轮后，或进行中的带提示陪练轮已评估后，导师才解释。不改判、不确认。',
@@ -488,24 +452,93 @@ function round1(value) {
       'role.mentorContextNote.chapter':'额外给当前节点的概述、详解与来源，仍不读其他章节、同伴聊天或排期。只有发送时才会把这些内容交给模型。',
       'role.examinerTitle':'考官呈现',
       'role.examinerDesc':'自定义反馈卡的名字、头像与说话方式；评分核心固定，角色只看已校验参考、冻结回答与引用原文来说一段自然的话，不改 verdict、缺口与引用。',
-      'role.examinerPick':'谁的名字出现在考官反馈上',
       'role.examinerNeutral':'中性考官（默认）',
-      'role.examinerNote':'人设的 prompt、背景、关系不送入评分；只用有限语气字段做独立的自然发言。角色不能增加或删除优点／缺口，不能改 verdict、引用或追问内容；下面仍显示中性结构化依据。',
-      'role.examinerChosen':'考官呈现：{name}。评分不变，角色用其语气说出已校验的参考；中性结构化依据仍可对照。',
-      'role.examinerDefault':'中性考官；评分规则保持固定。',
       'retell.examinerReference':'考官参考 · {name}',
       'mentor.scopeChapter':'含当前章节全文的复盘：只在本轮结束后，或进行中的带提示陪练已评估后开放。会读冻结回答、考官参考、必要原文与当前节点概述／详解／来源；不读其他章节、同伴聊天或排期。不改判、不确认、不改排期。',
       'mentor.activePractice':'这一轮是进行中的带提示练习轮；复盘不会使它变成独立证据，也不会改变本轮后续作答的性质。',
       'mentor.inProgress':'进行中 · 仍不计独立证据',
       'retell.examinerVoiceBadge':'角色语气 · 评分依据未变',
       'retell.neutralOriginal':'中性结构化依据',
+      'role.tabAssign':'分配',
+      'role.tabLibrary':'我的角色',
+      'role.assignLead':'给三处各选一个角色；同一角色可以复用，档位分别保存。',
+      'role.assignEmpty':'还没有自己的角色。新建一个，或从角色工作台导入已有角色。',
+      'role.new':'新建角色',
+      'role.choose':'选择角色',
+      'role.change':'更换',
+      'role.edit':'编辑',
+      'role.duplicate':'复制',
+      'role.delete':'删除',
+      'role.copyName':'{name} 副本',
+      'role.duplicated':'已复制为「{name}」。',
+      'role.deleted':'已删除角色「{name}」及其本机对话。',
+      'role.deleteConfirm':'删除「{name}」？\n当前使用：{slots}。\n该角色在各课程中的同行者、导师和排练对话，以及考官语气缓存都会删除；课程、答案、确认与排期不变。此操作无法撤销。',
+      'role.notUsed':'没有槽位在使用',
+      'role.slot.companion':'同行者',
+      'role.slot.mentor':'导师',
+      'role.slot.examiner':'考官呈现',
+      'role.missingRole':'这个旧角色暂时读不到。可以换成本地角色，或等角色工作台可用后自动保存。',
+      'role.unavailableOne':'这个本地角色已不存在，请重新选择。',
+      'role.usingHint':'只改变怎样出现和说话；评分、阅读范围和确认权不变。',
+      'role.notUsingHint':'当前没有使用角色。',
+      'role.chooseFor':'为{slot}选择角色',
+      'role.chooseHint':'中性／关闭始终可用。',
+      'role.neutralHint':'不启用角色外观或称呼',
+      'role.noDescription':'还没有描述',
+      'role.back':'返回',
+      'role.backAssign':'返回分配',
+      'role.backLibrary':'返回我的角色',
+      'role.cancel':'取消',
+      'role.save':'保存角色',
+      'role.saved':'已保存「{name}」。',
+      'role.saveFailed':'没法保存角色。浏览器本地存储可能已满；原有角色没有被改动。',
+      'role.nameRequired':'给角色一个显示名。',
+      'role.limitReached':'最多保留 20 个角色。先删除不用的角色，再新建。',
+      'role.duplicateFailed':'没能复制这个角色。',
+      'role.leaveConfirm':'还有没保存的角色修改。确定离开吗？',
+      'role.avatar':'头像',
+      'role.avatarChoose':'上传图片',
+      'role.avatarWorking':'处理中…',
+      'role.avatarRemove':'移除头像',
+      'role.avatarInvalid':'无法使用这张图片。请换一张 PNG、JPEG、WebP 或 GIF。',
+      'role.field.name':'显示名',
+      'role.field.speechStyle':'说话方式',
+      'role.field.identity':'它是谁／身份',
+      'role.field.userAddress':'它怎么称呼你',
+      'role.field.selfAddress':'它怎么自称',
+      'role.field.relationship':'和你的关系',
+      'role.field.personalitySurface':'表面性格',
+      'role.field.catchphrases':'口头禅（可选）',
+      'role.fieldBoundary':'这里只写展示与说话方式，不写系统指令、背景长文或评分规则；角色不能改变证据与确认权。',
+      'role.preview':'预览',
+      'role.previewIdentity':'它会在这里显示身份',
+      'role.previewAddress':'它会称呼你为「{name}」',
+      'role.previewAddressDefault':'还没设置它怎么称呼你',
+      'role.previewSpeech':'说话方式会在这里显示；没有填写时使用中性口吻。',
+      'role.previewCatchphrase':'口头禅：{text}',
+      'role.unnamed':'还没命名的角色',
+      'role.libraryTitle':'我的角色',
+      'role.libraryLead':'只保存在此浏览器。编辑同一个角色会保留它的对话；换角色时对话按角色分开。',
+      'role.noRoles':'还没有自己的角色。创建一个，或从角色工作台导入。',
+      'role.workbenchTitle':'从角色工作台导入（可选）',
+      'role.workbenchAvailable':'把已有角色复制一份到学习搭子；导入后独立编辑，不会同步。',
+      'role.importOpen':'查看可导入角色',
+      'role.importTitle':'从角色工作台导入',
+      'role.importHint':'只复制姓名、头像、称呼、身份、关系、性格、说话方式和口头禅。不会复制系统提示或背景，也不会写回工作台。',
+      'role.importCopy':'导入副本',
+      'role.imported':'已导入「{name}」为本地角色。',
+      'role.importFailed':'没能导入这个角色。',
+      'role.importLoading':'正在读取角色工作台…',
+      'role.importUnavailable':'角色工作台未安装、未启用或暂时不可用。你仍可新建和使用自己的角色。',
+      'role.importEmpty':'角色工作台里还没有角色。',
+      'role.migratedWorkbench':'已把正在使用的角色工作台角色保存为本地副本（{count} 个），之后不再依赖工作台。',
     })
 
     Object.assign(DICTIONARY.en, {
-      'role.title':'Roles, modes, and presentation',
-      'role.kicker':'Optional · conservative by default',
-      'role.lead':'A companion to accompany or coach, a mentor with configurable context, and an examiner that can retell validated feedback in a character voice. Choose each independently or reuse one persona.',
-      'role.boundary':'You can tune the experience: whether the companion explains, how much of the current chapter the mentor sees, and who presents feedback. You cannot tune evidence: the examiner core is fixed; companion and mentor never give formal grades, confirm gaps, or change schedules; support still steps away during answer attempts.',
+      'role.title':'Role workshop',
+      'role.kicker':'Built-in roles · one presentation whitelist across all three slots',
+      'role.lead':'Create your own roles and choose who accompanies reading, who helps you review, and whose voice presents examiner feedback. Roles change presentation and companionship, never grading or evidence.',
+      'role.boundary':'You may customize presentation details such as name, avatar, forms of address, relationship, surface personality, and speaking style. You cannot change grading rules, what a role may read, confirmation rights, or evidence. Roles cannot read extra material or change system instructions.',
       'role.savedLocally':'Roles and modes stay in this browser only; they are not saved to courses or the study archive',
       'role.companionDesc':'Appears only on Pages; the mode decides whether it may explain, and it steps away for a retell. Never gives formal grades or writes evidence.',
       'role.mentorDesc':'The fixed examiner gives the reference; the mentor explains after the round, or after an assessed answer in an ongoing targeted practice round. No re-grading or confirming.',
@@ -525,21 +558,102 @@ function round1(value) {
       'role.mentorContextNote.chapter':'Adds the current node’s summary, explanation, and sources; still no other chapters, companion chat, or scheduling. Content is sent to the model only when you send a message.',
       'role.examinerTitle':'Examiner presentation',
       'role.examinerDesc':'Customize the feedback-card name, avatar, and way of speaking; grading stays fixed. The character sees only the validated reference, frozen answer, and cited passages, and speaks in its own voice without changing the verdict, gaps, or citations.',
-      'role.examinerPick':'Whose name appears on examiner feedback',
       'role.examinerNeutral':'Neutral examiner (default)',
-      'role.examinerNote':'Persona prompt, background, and relationships never enter grading; only limited style fields feed a separate character voice. It cannot add or remove strengths/gaps, change the verdict, citations, or what the follow-up asks; the neutral structured basis stays visible below.',
-      'role.examinerChosen':'Examiner presentation: {name}. Grading is unchanged; the character speaks the validated reference in its own voice, with the neutral structured basis still available.',
-      'role.examinerDefault':'Neutral examiner; grading rules stay fixed.',
       'retell.examinerReference':'Examiner reference · {name}',
       'mentor.scopeChapter':'Review with the full current chapter: opens after the round, or after an assessed answer in an ongoing targeted practice. Reads frozen answers, examiner reference, cited passages, and the current node’s summary/explanation/sources; never other chapters, companion chat, or scheduling. No re-grading, confirming, or schedule changes.',
       'mentor.activePractice':'This is an ongoing targeted practice round. Review chat neither turns it into independent evidence nor changes the nature of later answers in this round.',
       'mentor.inProgress':'In progress · still not independent evidence',
       'retell.examinerVoiceBadge':'Character voice · grading basis unchanged',
       'retell.neutralOriginal':'Neutral structured basis',
+      'role.tabAssign':'Assign',
+      'role.tabLibrary':'My roles',
+      'role.assignLead':'Choose a role for each place. One role may be reused, and each mode is saved separately.',
+      'role.assignEmpty':'No custom roles yet. Create one or import from Role Workbench.',
+      'role.new':'New role',
+      'role.choose':'Choose role',
+      'role.change':'Change',
+      'role.edit':'Edit',
+      'role.duplicate':'Duplicate',
+      'role.delete':'Delete',
+      'role.copyName':'{name} copy',
+      'role.duplicated':'Duplicated as “{name}”.',
+      'role.deleted':'Deleted role “{name}” and its local conversations.',
+      'role.deleteConfirm':'Delete “{name}”?\nCurrently used by: {slots}.\nIts companion, mentor, and rehearsal threads in every course, and examiner-voice cache entries, will be deleted. Courses, answers, confirmations, and schedules are unchanged. This cannot be undone.',
+      'role.notUsed':'not used by any slot',
+      'role.slot.companion':'Companion',
+      'role.slot.mentor':'Mentor',
+      'role.slot.examiner':'Examiner presentation',
+      'role.missingRole':'This old role cannot be read right now. Choose a local role, or let it be saved automatically when Role Workbench is available.',
+      'role.unavailableOne':'That local role no longer exists. Choose another.',
+      'role.usingHint':'Changes how the role appears and speaks only; grading, reading scope, and confirmation rights stay fixed.',
+      'role.notUsingHint':'No role is currently used here.',
+      'role.chooseFor':'Choose a role for {slot}',
+      'role.chooseHint':'Neutral or off is always available.',
+      'role.neutralHint':'No role appearance or forms of address',
+      'role.noDescription':'No description yet',
+      'role.back':'Back',
+      'role.backAssign':'Back to assignments',
+      'role.backLibrary':'Back to My roles',
+      'role.cancel':'Cancel',
+      'role.save':'Save role',
+      'role.saved':'Saved “{name}”.',
+      'role.saveFailed':'Could not save the role. Browser storage may be full; the previous roles were not changed.',
+      'role.nameRequired':'Give the role a display name.',
+      'role.limitReached':'You can keep up to 20 roles. Delete an unused role before creating another.',
+      'role.duplicateFailed':'Could not duplicate the role.',
+      'role.leaveConfirm':'There are unsaved role edits. Leave anyway?',
+      'role.avatar':'Avatar',
+      'role.avatarChoose':'Upload image',
+      'role.avatarWorking':'Processing…',
+      'role.avatarRemove':'Remove avatar',
+      'role.avatarInvalid':'That image cannot be used. Try a PNG, JPEG, WebP, or GIF.',
+      'role.field.name':'Display name',
+      'role.field.speechStyle':'Speaking style',
+      'role.field.identity':'Who it is / identity',
+      'role.field.userAddress':'What it calls you',
+      'role.field.selfAddress':'What it calls itself',
+      'role.field.relationship':'Relationship to you',
+      'role.field.personalitySurface':'Surface personality',
+      'role.field.catchphrases':'Occasional catchphrases',
+      'role.fieldBoundary':'Put presentation and speech here only, never system instructions, long background, or grading rules. A role cannot change evidence or confirmation rights.',
+      'role.preview':'Preview',
+      'role.previewIdentity':'Its identity appears here',
+      'role.previewAddress':'It will call you “{name}”',
+      'role.previewAddressDefault':'It does not call you by a special name yet',
+      'role.previewSpeech':'Its speaking style appears here; a neutral tone is used when empty.',
+      'role.previewCatchphrase':'Catchphrase: {text}',
+      'role.unnamed':'Unnamed role',
+      'role.libraryTitle':'My roles',
+      'role.libraryLead':'Stored in this browser only. Editing one role keeps its threads; switching roles keeps each role’s conversations separate.',
+      'role.noRoles':'No custom roles yet. Create one or import from Role Workbench.',
+      'role.workbenchTitle':'Import from Role Workbench (optional)',
+      'role.workbenchAvailable':'Copy an existing role into Study Buddy. The copy is edited independently and does not sync.',
+      'role.importOpen':'View importable roles',
+      'role.importTitle':'Import from Role Workbench',
+      'role.importHint':'Only name, avatar, forms of address, identity, relationship, surface personality, speaking style, and catchphrases are copied. No system prompt or background, and nothing is written back.',
+      'role.importCopy':'Import copy',
+      'role.imported':'Imported “{name}” as a local role.',
+      'role.importFailed':'Could not import that role.',
+      'role.importLoading':'Reading Role Workbench…',
+      'role.importUnavailable':'Role Workbench is not installed, enabled, or reachable. You can still create and use your own roles.',
+      'role.importEmpty':'Role Workbench has no roles yet.',
+      'role.migratedWorkbench':'Saved your in-use Role Workbench roles as local copies ({count}); they no longer depend on the workbench.',
     })
 
-    const ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v2'
-    const LEGACY_ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v1'
+    const ROLE_STATE_KEY = 'dsh.study-buddy.roles.v3'
+    const LEGACY_ROLE_BINDINGS_KEY = 'dsh.study-buddy.roles.v2'
+    const LEGACY_ROLE_BINDINGS_KEY_V1 = 'dsh.study-buddy.roles.v1'
+    const ROLE_LIMIT = 20
+    const ROLE_AVATAR_MAX = 180000
+    const ROLE_FIELDS = [
+      ['userAddress', 80],
+      ['selfAddress', 80],
+      ['identity', 320],
+      ['relationship', 320],
+      ['personalitySurface', 320],
+      ['speechStyle', 600],
+      ['catchphrases', 320],
+    ]
     const ROLE_THREAD_LIMIT = 36
     const ROLE_MESSAGE_LIMIT = 2400
     const ROLE_COMPANION_MODES = ['companion', 'coach']
@@ -549,30 +663,136 @@ function round1(value) {
     const examinerVoicePending = new Map()
 
     function cleanRoleText(value, max = 320) {
-      return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ').trim().slice(0, max)
+      return String(value ?? '')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+        .replace(/[<>]/g, character => character === '<' ? '‹' : '›')
+        .replace(/[ \t]+/g, ' ')
+        .trim()
+        .slice(0, max)
+    }
+
+    function normalizeRoleId(value) {
+      const id = cleanRoleText(value, 100)
+      return /^role-[A-Za-z0-9-]{6,92}$/.test(id) ? id : null
+    }
+
+    function newRoleId() {
+      const random = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+      return `role-${random}`
+    }
+
+    function normalizeRoleAvatar(value) {
+      if (typeof value !== 'string') return ''
+      const avatar = value.trim()
+      if (!avatar || avatar.length > ROLE_AVATAR_MAX) return ''
+      return /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(avatar) ? avatar : ''
+    }
+
+    function normalizeRoleProfile(raw) {
+      if (!raw || typeof raw !== 'object') return null
+      const id = normalizeRoleId(raw.id)
+      const name = cleanRoleText(raw.name, 120)
+      if (!id || !name) return null
+      const result = { id, name, avatar:normalizeRoleAvatar(raw.avatar) }
+      for (const [field, max] of ROLE_FIELDS) {
+        const value = cleanRoleText(raw[field], max)
+        if (value) result[field] = value
+      }
+      return result
+    }
+
+    function roleFromWorkbench(persona) {
+      if (!persona || typeof persona !== 'object') return null
+      const raw = { id:newRoleId(), name:persona.name, avatar:persona.avatar }
+      for (const [field] of ROLE_FIELDS) raw[field] = persona[field]
+      return normalizeRoleProfile(raw)
+    }
+
+    function roleImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onerror = () => reject(new Error('role avatar read failed'))
+        reader.onload = () => resolve(String(reader.result ?? ''))
+        reader.readAsDataURL(file)
+      })
+    }
+
+    async function shrinkRoleAvatar(source) {
+      const dataUrl = typeof source === 'string' ? source : await roleImageFromFile(source)
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image()
+        img.onload = () => resolve(img)
+        img.onerror = () => reject(new Error('role avatar decode failed'))
+        img.src = dataUrl
+      })
+      const side = Math.min(image.naturalWidth || image.width, image.naturalHeight || image.height)
+      if (!side) throw new Error('role avatar has no size')
+      const canvas = document.createElement('canvas')
+      canvas.width = 192
+      canvas.height = 192
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('role avatar canvas unavailable')
+      context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 192, 192)
+      let avatar = normalizeRoleAvatar(canvas.toDataURL('image/webp', 0.82))
+      if (!avatar) avatar = normalizeRoleAvatar(canvas.toDataURL('image/webp', 0.58))
+      if (!avatar) throw new Error('role avatar too large')
+      return avatar
+    }
+
+    function normalizeRoleRef(value) {
+      const ref = cleanRoleText(value, 200)
+      if (!ref) return null
+      return /^(?:local|workbench):.+/.test(ref) ? ref : `workbench:${ref}`
     }
 
     function normalizeRoleBindings(raw) {
       return {
-        companionId: typeof raw?.companionId === 'string' ? raw.companionId : null,
-        mentorId: typeof raw?.mentorId === 'string' ? raw.mentorId : null,
-        examinerId: typeof raw?.examinerId === 'string' ? raw.examinerId : null,
+        companionRef: normalizeRoleRef(raw?.companionRef ?? raw?.companionId),
+        mentorRef: normalizeRoleRef(raw?.mentorRef ?? raw?.mentorId),
+        examinerRef: normalizeRoleRef(raw?.examinerRef ?? raw?.examinerId),
         companionMode: ROLE_COMPANION_MODES.includes(raw?.companionMode) ? raw.companionMode : 'companion',
         mentorContext: ROLE_MENTOR_CONTEXTS.includes(raw?.mentorContext) ? raw.mentorContext : 'frozen',
       }
     }
 
-    function loadRoleBindings() {
+    function normalizeRoleState(raw) {
+      const seen = new Set()
+      const roles = []
+      for (const item of Array.isArray(raw?.roles) ? raw.roles : []) {
+        const profile = normalizeRoleProfile(item)
+        if (!profile || seen.has(profile.id)) continue
+        seen.add(profile.id)
+        roles.push(profile)
+        if (roles.length >= ROLE_LIMIT) break
+      }
+      return { version:3, roles, bindings:normalizeRoleBindings(raw?.bindings ?? raw) }
+    }
+
+    function loadRoleState() {
       try {
-        const raw = JSON.parse(window.localStorage.getItem(ROLE_BINDINGS_KEY) || window.localStorage.getItem(LEGACY_ROLE_BINDINGS_KEY) || 'null')
-        return normalizeRoleBindings(raw)
+        const stored = JSON.parse(window.localStorage.getItem(ROLE_STATE_KEY) || 'null')
+        if (stored?.version === 3) return normalizeRoleState(stored)
+      } catch { /* fall through to legacy bindings */ }
+      try {
+        const legacy = JSON.parse(window.localStorage.getItem(LEGACY_ROLE_BINDINGS_KEY) || window.localStorage.getItem(LEGACY_ROLE_BINDINGS_KEY_V1) || 'null')
+        return normalizeRoleState({ bindings:legacy })
       } catch {
-        return normalizeRoleBindings(null)
+        return normalizeRoleState(null)
       }
     }
 
-    function saveRoleBindings(bindings) {
-      try { window.localStorage.setItem(ROLE_BINDINGS_KEY, JSON.stringify(normalizeRoleBindings(bindings))) } catch { /* optional local preference */ }
+    function saveRoleState(state) {
+      const normalized = normalizeRoleState(state)
+      try {
+        window.localStorage.setItem(ROLE_STATE_KEY, JSON.stringify(normalized))
+        window.localStorage.removeItem(LEGACY_ROLE_BINDINGS_KEY)
+        window.localStorage.removeItem(LEGACY_ROLE_BINDINGS_KEY_V1)
+        return { ok:true, state:normalized }
+      } catch {
+        return { ok:false, state:null }
+      }
     }
 
     async function loadPersonaDirectory() {
@@ -601,20 +821,85 @@ function round1(value) {
 
     function projectRolePersona(persona, kind) {
       if (!persona) return null
-      const fields = kind === 'mentor'
-        ? ['name', 'userAddress', 'selfAddress', 'speechStyle']
-        : ['name', 'userAddress', 'selfAddress', 'identity', 'relationship', 'personalitySurface', 'speechStyle', 'catchphrases']
       const result = {}
-      for (const field of fields) {
-        const value = cleanRoleText(persona[field], field === 'speechStyle' ? 600 : 320)
+      for (const field of ['name', 'userAddress', 'selfAddress', 'identity', 'relationship', 'personalitySurface', 'speechStyle', 'catchphrases']) {
+        const value = cleanRoleText(persona[field], field === 'name' ? 120 : field === 'speechStyle' ? 600 : field === 'userAddress' || field === 'selfAddress' ? 80 : 320)
         if (value) result[field] = value
       }
       return Object.keys(result).length > 0 ? result : null
     }
 
-    function findRolePersona(personas, id) {
-      if (!id || !Array.isArray(personas)) return null
-      return personas.find(persona => persona.id === id) ?? null
+    function resolveRole(ref, state, workbench) {
+      if (!ref) return null
+      if (ref.startsWith('local:')) {
+        const id = ref.slice('local:'.length)
+        const profile = (state?.roles ?? []).find(item => item.id === id)
+        return profile ? { ...profile, id:ref, ref } : null
+      }
+      if (ref.startsWith('workbench:')) {
+        const id = ref.slice('workbench:'.length)
+        const persona = Array.isArray(workbench) ? workbench.find(item => item.id === id) : null
+        const projected = projectRolePersona(persona, 'workbench')
+        return projected ? { ...projected, id:ref, ref } : null
+      }
+      return null
+    }
+
+    function saveLocalRole(state, draft) {
+      const id = normalizeRoleId(draft?.id) ?? newRoleId()
+      const profile = normalizeRoleProfile({ ...draft, id })
+      if (!profile) return { state, role:null, error:'invalid' }
+      const existing = state.roles.findIndex(item => item.id === id)
+      if (existing < 0 && state.roles.length >= ROLE_LIMIT) return { state, role:null, error:'limit' }
+      const roles = [...state.roles]
+      if (existing >= 0) roles.splice(existing, 1, profile)
+      else roles.push(profile)
+      return { state:{ version:3, roles, bindings:normalizeRoleBindings(state.bindings) }, role:profile, error:'' }
+    }
+
+    function duplicateLocalRole(state, id, name) {
+      const source = state.roles.find(item => item.id === id)
+      if (!source) return { state, role:null, error:'missing' }
+      if (state.roles.length >= ROLE_LIMIT) return { state, role:null, error:'limit' }
+      const profile = normalizeRoleProfile({ ...source, id:newRoleId(), name:cleanRoleText(name, 120) })
+      if (!profile) return { state, role:null, error:'invalid' }
+      return { state:{ ...state, roles:[...state.roles, profile] }, role:profile, error:'' }
+    }
+
+    function removeLocalRole(state, id) {
+      const ref = `local:${id}`
+      const bindings = normalizeRoleBindings(state.bindings)
+      for (const slot of ['companion', 'mentor', 'examiner']) {
+        if (bindings[`${slot}Ref`] === ref) bindings[`${slot}Ref`] = null
+      }
+      return { state:{ version:3, roles:state.roles.filter(item => item.id !== id), bindings } }
+    }
+
+    function importBoundWorkbenchRoles(state, workbench) {
+      if (!Array.isArray(workbench) || workbench.length === 0) return { state, mapped:[] }
+      const bindings = normalizeRoleBindings(state.bindings)
+      const roles = [...state.roles]
+      const imported = new Map()
+      const mapped = []
+      for (const slot of ['companion', 'mentor', 'examiner']) {
+        const ref = bindings[`${slot}Ref`]
+        if (!ref?.startsWith('workbench:')) continue
+        const persona = workbench.find(item => item.id === ref.slice('workbench:'.length))
+        if (!persona) continue
+        let profile = imported.get(persona.id)
+        if (!profile) {
+          if (roles.length >= ROLE_LIMIT) continue
+          profile = roleFromWorkbench(persona)
+          if (!profile) continue
+          roles.push(profile)
+          imported.set(persona.id, profile)
+        }
+        const nextRef = `local:${profile.id}`
+        bindings[`${slot}Ref`] = nextRef
+        if (!mapped.some(item => item.from === ref && item.to === nextRef)) mapped.push({ from:ref, to:nextRef })
+      }
+      if (mapped.length === 0) return { state, mapped:[] }
+      return { state:{ version:3, roles, bindings }, mapped }
     }
 
     function examinerVoiceCacheKey(courseId, attemptId) {
@@ -676,10 +961,14 @@ function round1(value) {
       return state.key === requestKey ? state.presentation : null
     }
 
-    function roleThreadKey(courseId, role, sessionId = '') {
+    function encodeRoleRef(roleRef) {
+      return encodeURIComponent(roleRef || 'neutral')
+    }
+
+    function roleThreadKey(courseId, role, sessionId = '', roleRef = null) {
       return role === 'companion'
-        ? `dsh.study-buddy.companion.v1.${courseId}`
-        : `dsh.study-buddy.mentor.v1.${courseId}.${sessionId}`
+        ? `dsh.study-buddy.companion.v2.${courseId}.${encodeRoleRef(roleRef)}`
+        : `dsh.study-buddy.mentor.v2.${courseId}.${sessionId}.${encodeRoleRef(roleRef)}`
     }
 
     function loadRoleThread(key) {
@@ -699,6 +988,82 @@ function round1(value) {
       } catch { /* conversation history is optional */ }
     }
 
+    function storageKeys() {
+      const keys = []
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index)
+        if (key) keys.push(key)
+      }
+      return keys
+    }
+
+    function mergeThreadStore(fromKey, toKey, limit) {
+      if (!fromKey || !toKey || fromKey === toKey) return
+      const raw = window.localStorage.getItem(fromKey)
+      if (raw === null) return
+      let from
+      try { from = JSON.parse(raw) } catch { return }
+      if (!Array.isArray(from)) return
+      let existing = []
+      try {
+        const parsed = JSON.parse(window.localStorage.getItem(toKey) || '[]')
+        if (Array.isArray(parsed)) existing = parsed
+      } catch { /* overwrite a corrupt target with the legacy thread */ }
+      try {
+        window.localStorage.setItem(toKey, JSON.stringify([...from, ...existing].slice(-limit)))
+        window.localStorage.removeItem(fromKey)
+      } catch { /* keep the legacy thread if storage is full */ }
+    }
+
+    function migrateLegacyRoleThreads(bindings) {
+      const refs = bindings ?? normalizeRoleBindings(null)
+      for (const key of storageKeys()) {
+        if (key.startsWith('dsh.study-buddy.companion.v1.')) {
+          const courseId = key.slice('dsh.study-buddy.companion.v1.'.length)
+          mergeThreadStore(key, roleThreadKey(courseId, 'companion', '', refs.companionRef), ROLE_THREAD_LIMIT)
+        } else if (key.startsWith('dsh.study-buddy.mentor.v1.')) {
+          const rest = key.slice('dsh.study-buddy.mentor.v1.'.length)
+          const dot = rest.indexOf('.')
+          if (dot > 0) mergeThreadStore(key, roleThreadKey(rest.slice(0, dot), 'mentor', rest.slice(dot + 1), refs.mentorRef), ROLE_THREAD_LIMIT)
+        } else if (key.startsWith('dsh.study-buddy.rehearsal.v1.')) {
+          const rest = key.slice('dsh.study-buddy.rehearsal.v1.'.length)
+          const dot = rest.indexOf('.')
+          if (dot > 0) mergeThreadStore(key, rehearsalThreadKey(rest.slice(0, dot), rest.slice(dot + 1), refs.examinerRef), LIMITS.maxRehearsalMessages)
+        }
+      }
+    }
+
+    function rekeyRoleThreads(oldRef, newRef) {
+      if (!oldRef || !newRef || oldRef === newRef) return
+      const oldTag = `.${encodeRoleRef(oldRef)}`
+      const newTag = `.${encodeRoleRef(newRef)}`
+      for (const key of storageKeys()) {
+        const scoped = key.startsWith('dsh.study-buddy.companion.v2.')
+          || key.startsWith('dsh.study-buddy.mentor.v2.') || key.startsWith('dsh.study-buddy.rehearsal.v2.')
+        if (!scoped || !key.endsWith(oldTag)) continue
+        const limit = key.startsWith('dsh.study-buddy.rehearsal.v2.') ? LIMITS.maxRehearsalMessages : ROLE_THREAD_LIMIT
+        mergeThreadStore(key, `${key.slice(0, -oldTag.length)}${newTag}`, limit)
+      }
+    }
+
+    function clearRoleLocalData(roleRef) {
+      if (!roleRef) return
+      const tag = `.${encodeRoleRef(roleRef)}`
+      for (const key of storageKeys()) {
+        if ((key.startsWith('dsh.study-buddy.companion.v2.') || key.startsWith('dsh.study-buddy.mentor.v2.')
+          || key.startsWith('dsh.study-buddy.rehearsal.v2.')) && key.endsWith(tag)) {
+          window.localStorage.removeItem(key)
+          continue
+        }
+        if (key.startsWith(EXAMINER_VOICE_PREFIX) || key.startsWith(LEGACY_EXAMINER_VOICE_PREFIX)) {
+          try {
+            const cached = JSON.parse(window.localStorage.getItem(key) || 'null')
+            if (cached?.personaId === roleRef) window.localStorage.removeItem(key)
+          } catch { /* ignore malformed cache */ }
+        }
+      }
+    }
+
     function clearCourseRolePrefs(courseId) {
       if (!courseId) return
       try {
@@ -706,7 +1071,8 @@ function round1(value) {
         for (let index = 0; index < window.localStorage.length; index += 1) {
           const key = window.localStorage.key(index)
           if (!key) continue
-          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`)
+          if (key === `dsh.study-buddy.companion.v1.${courseId}` || key.startsWith(`dsh.study-buddy.companion.v2.${courseId}.`)
+            || key.startsWith(`dsh.study-buddy.mentor.v1.${courseId}.`) || key.startsWith(`dsh.study-buddy.mentor.v2.${courseId}.`)
             || key.startsWith(`${EXAMINER_VOICE_PREFIX}${courseId}.`) || key.startsWith(`${LEGACY_EXAMINER_VOICE_PREFIX}${courseId}.`)) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
@@ -719,66 +1085,267 @@ function round1(value) {
       return h('span', { className:'sb-roleAvatar sb-roleAvatarFallback', style:{ width:size, height:size, fontSize:Math.max(12, Math.round(size * .42)) }, 'aria-hidden':'true' }, label)
     }
 
+    function emptyRoleDraft() {
+      return { id:'', name:'', avatar:'', userAddress:'', selfAddress:'', identity:'', relationship:'', personalitySurface:'', speechStyle:'', catchphrases:'' }
+    }
+
+    function roleDraftFrom(role) {
+      const draft = emptyRoleDraft()
+      for (const key of Object.keys(draft)) if (typeof role?.[key] === 'string') draft[key] = role[key]
+      return draft
+    }
+
     function RoleSettingsPanel({ roles, t, onClose }) {
-      const { bindings, directory, setBinding, refresh } = roles
-      const loading = directory.status === 'loading'
+      const { bindings, directory, profiles = [] } = roles
+      const [view, setView] = useState('assign')
+      const [slot, setSlot] = useState('')
+      const [editing, setEditing] = useState(null)
+      const [original, setOriginal] = useState(null)
+      const [notice, setNotice] = useState('')
+      const [busy, setBusy] = useState(false)
+      const slotMeta = {
+        companion: { title:t('role.companionTitle'), desc:t('role.companionDesc'), neutral:t('role.companionOff') },
+        mentor: { title:t('role.mentorTitle'), desc:t('role.mentorDesc'), neutral:t('role.mentorNeutral') },
+        examiner: { title:t('role.examinerTitle'), desc:t('role.examinerDesc'), neutral:t('role.examinerNeutral') },
+      }
+      const current = { companion:roles.companion, mentor:roles.mentor, examiner:roles.examiner }
+      const personas = directory.personas ?? []
       const unavailable = directory.status === 'error'
-      const available = directory.status === 'ready'
+      const ready = directory.status === 'ready'
+      const dirty = view === 'edit' && JSON.stringify(editing) !== JSON.stringify(original ?? emptyRoleDraft())
       const optionLabel = persona => persona.origin ? `${persona.name} · ${persona.origin}` : persona.name
-      const companion = findRolePersona(directory.personas, bindings.companionId)
-      const mentor = findRolePersona(directory.personas, bindings.mentorId)
-      const examiner = findRolePersona(directory.personas, bindings.examinerId)
-      return h('div', { className:'sb-roleOverlay', role:'dialog', 'aria-modal':'true', 'aria-label':t('role.title') },
-        h('div', { className:'sb-roleModal' },
+
+      function back() {
+        setNotice('')
+        if (view === 'edit' && dirty && !window.confirm(t('role.leaveConfirm'))) return
+        if (view === 'edit' || view === 'import') setView('library')
+        else if (view === 'picker') setView('assign')
+      }
+      function close() {
+        if (dirty && !window.confirm(t('role.leaveConfirm'))) return
+        onClose()
+      }
+      function newRole() {
+        setEditing(emptyRoleDraft())
+        setOriginal(null)
+        setNotice('')
+        setView('edit')
+      }
+      function editLocal(role) {
+        const stored = profiles.find(item => `local:${item.id}` === (role?.ref ?? role?.id))
+        if (!stored) { setNotice(t('role.unavailableOne')); return }
+        setEditing(roleDraftFrom(stored))
+        setOriginal(roleDraftFrom(stored))
+        setNotice('')
+        setView('edit')
+      }
+      function saveEdit() {
+        if (busy) return
+        if (!String(editing?.name ?? '').trim()) { setNotice(t('role.nameRequired')); return }
+        const result = roles.saveRole(editing)
+        if (!result?.ok) { setNotice(t(result?.error === 'limit' ? 'role.limitReached' : 'role.saveFailed')); return }
+        setNotice(t('role.saved', { name:result.role.name }))
+        setEditing(null)
+        setOriginal(null)
+        setView('library')
+      }
+      function copyRole(role) {
+        const result = roles.duplicateRole(role.id, t('role.copyName', { name:role.name }))
+        if (!result?.ok) { setNotice(t(result?.error === 'limit' ? 'role.limitReached' : 'role.duplicateFailed')); return }
+        setNotice(t('role.duplicated', { name:result.role.name }))
+      }
+      function eraseRole(role) {
+        const used = ['companion', 'mentor', 'examiner'].filter(key => bindings[`${key}Ref`] === `local:${role.id}`).map(key => t(`role.slot.${key}`))
+        if (!window.confirm(t('role.deleteConfirm', { name:role.name, slots:used.length ? used.join(' · ') : t('role.notUsed') }))) return
+        if (roles.deleteRole(role.id)) {
+          setNotice(t('role.deleted', { name:role.name }))
+          setView('library')
+        } else setNotice(t('role.saveFailed'))
+      }
+      function choose(slotName, ref) {
+        if (roles.setBinding(`${slotName}Ref`, ref)) setView('assign')
+        else setNotice(t('role.saveFailed'))
+      }
+      function chooseMode(key, value) {
+        if (!roles.setBinding(key, value)) setNotice(t('role.saveFailed'))
+      }
+      async function pickAvatar(event) {
+        const file = event.target.files?.[0]
+        event.target.value = ''
+        if (!file) return
+        setBusy(true)
+        setNotice('')
+        try {
+          const avatar = await shrinkRoleAvatar(file)
+          setEditing(currentDraft => ({ ...(currentDraft ?? emptyRoleDraft()), avatar }))
+        } catch { setNotice(t('role.avatarInvalid')) }
+        finally { setBusy(false) }
+      }
+      async function importPersona(persona) {
+        if (busy) return
+        setBusy(true)
+        setNotice('')
+        try {
+          const result = await roles.importPersona(persona)
+          if (result?.ok) setNotice(t('role.imported', { name:result.role.name }))
+          else setNotice(t(result?.error === 'limit' ? 'role.limitReached' : 'role.importFailed'))
+        } catch { setNotice(t('role.importFailed')) }
+        finally { setBusy(false) }
+      }
+
+      const slotCard = name => {
+        const role = current[name]
+        const missing = Boolean(bindings[`${name}Ref`]) && !role
+        const meta = slotMeta[name]
+        const mode = name === 'companion'
+          ? h('label', { className:'sb-field sb-roleMode' }, h('span', null, t('role.companionModeLabel')),
+            h('select', { className:'sb-select', value:bindings.companionMode ?? 'companion', onChange:event => chooseMode('companionMode', event.target.value) },
+              h('option', { value:'companion' }, t('role.companionMode.companion')),
+              h('option', { value:'coach' }, t('role.companionMode.coach'))),
+            h('p', { className:'sb-roleHint' }, bindings.companionMode === 'coach' ? t('role.companionModeNote.coach') : t('role.companionModeNote.companion')))
+          : name === 'mentor'
+            ? h('label', { className:'sb-field sb-roleMode' }, h('span', null, t('role.mentorContextLabel')),
+              h('select', { className:'sb-select', value:bindings.mentorContext ?? 'frozen', onChange:event => chooseMode('mentorContext', event.target.value) },
+                h('option', { value:'frozen' }, t('role.mentorContext.frozen')),
+                h('option', { value:'chapter' }, t('role.mentorContext.chapter'))),
+              h('p', { className:'sb-roleHint' }, bindings.mentorContext === 'chapter' ? t('role.mentorContextNote.chapter') : t('role.mentorContextNote.frozen')))
+            : null
+        return h('section', { key:name, className:'sb-roleSlotCard' },
+          h('div', { className:'sb-roleSlotTop' },
+            h(PersonaAvatar, { persona:role, name:meta.neutral, size:44 }),
+            h('div', { className:'sb-roleSlotInfo' },
+              h('span', { className:'sb-roleEyebrow' }, meta.title),
+              h('h3', null, role?.name || meta.neutral),
+              h('p', { className:'sb-small sb-muted' }, role ? (role.identity || role.speechStyle || meta.desc) : meta.desc))),
+          missing ? h('p', { className:'sb-roleMissing' }, t('role.missingRole')) : null,
+          h('p', { className:'sb-roleHint' }, role ? t('role.usingHint') : t('role.notUsingHint')),
+          h('div', { className:'sb-roleSlotActions' },
+            h(Btn, { small:true, onClick:() => { setSlot(name); setView('picker') } }, role ? t('role.change') : t('role.choose')),
+            role?.ref?.startsWith('local:') ? h(Btn, { small:true, onClick:() => editLocal(role) }, t('role.edit')) : null),
+          mode)
+      }
+
+      const tabs = h('div', { className:'sb-roleTabs', role:'tablist', 'aria-label':t('role.title') },
+        h('button', { type:'button', role:'tab', 'aria-selected':view === 'assign', className:classNames('sb-roleTab', view === 'assign' && 'sb-roleTabActive'), onClick:() => { setNotice(''); setView('assign') } }, t('role.tabAssign')),
+        h('button', { type:'button', role:'tab', 'aria-selected':view === 'library', className:classNames('sb-roleTab', view === 'library' && 'sb-roleTabActive'), onClick:() => { setNotice(''); setView('library') } }, t('role.tabLibrary')))
+
+      let body
+      if (view === 'edit') {
+        const field = (key, label, multiline, max) => h('label', { key, className:'sb-field sb-roleField' }, h('span', null, label),
+          multiline
+            ? h('textarea', { className:'sb-textarea', rows:2, maxLength:max, value:editing?.[key] ?? '', onChange:event => setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), [key]:event.target.value })) })
+            : h('input', { className:'sb-input', type:'text', maxLength:max, value:editing?.[key] ?? '', onChange:event => setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), [key]:event.target.value })) }))
+        body = h('div', { className:'sb-roleEditorView' },
+          h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backLibrary')}`),
+          h('div', { className:'sb-roleEditor' },
+            h('div', { className:'sb-roleForm' },
+              h('div', { className:'sb-roleAvatarEdit' },
+                h(PersonaAvatar, { persona:editing, name:editing?.name || '·', size:64 }),
+                h('div', null,
+                  h('strong', null, t('role.avatar')),
+                  h('div', { className:'sb-row' },
+                    h('label', { className:'sb-btn sb-btnSmall sb-roleAvatarPick', role:'button', tabIndex:busy ? -1 : 0,
+                      onKeyDown:event => { if ((event.key === 'Enter' || event.key === ' ') && !busy) { event.preventDefault(); event.currentTarget.querySelector('input')?.click() } } }, busy ? t('role.avatarWorking') : t('role.avatarChoose'),
+                      h('input', { type:'file', accept:'image/png,image/jpeg,image/webp,image/gif', disabled:busy, onChange:event => void pickAvatar(event), style:{ display:'none' } })),
+                    editing?.avatar ? h(Btn, { small:true, onClick:() => setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), avatar:'' })) }, t('role.avatarRemove')) : null))),
+              field('name', t('role.field.name'), false, 120),
+              field('speechStyle', t('role.field.speechStyle'), true, 600),
+              field('identity', t('role.field.identity'), true, 320),
+              h('div', { className:'sb-roleFieldGrid' },
+                field('userAddress', t('role.field.userAddress'), false, 80),
+                field('selfAddress', t('role.field.selfAddress'), false, 80),
+                field('relationship', t('role.field.relationship'), false, 320),
+                field('personalitySurface', t('role.field.personalitySurface'), false, 320),
+                field('catchphrases', t('role.field.catchphrases'), false, 320))),
+            h('aside', { className:'sb-rolePreview' },
+              h('span', { className:'sb-roleEyebrow' }, t('role.preview')),
+              h('div', { className:'sb-rolePreviewIdentity' }, h(PersonaAvatar, { persona:editing, name:editing?.name || '·', size:64 }),
+                h('div', null, h('h3', null, editing?.name || t('role.unnamed')), h('p', { className:'sb-small sb-muted' }, editing?.identity || t('role.previewIdentity')))),
+              h('p', null, editing?.userAddress ? t('role.previewAddress', { name:editing.userAddress }) : t('role.previewAddressDefault')),
+              h('p', { className:'sb-rolePreviewSpeech' }, editing?.speechStyle || t('role.previewSpeech')),
+              editing?.catchphrases ? h('p', { className:'sb-small sb-muted' }, t('role.previewCatchphrase', { text:editing.catchphrases })) : null,
+              h('p', { className:'sb-roleHint' }, t('role.fieldBoundary')))))
+      } else if (view === 'picker') {
+        const role = current[slot]
+        body = h('div', { className:'sb-rolePickerView' },
+          h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backAssign')}`),
+          h('h3', null, t('role.chooseFor', { slot:slotMeta[slot]?.title ?? '' })),
+          h('p', { className:'sb-small sb-muted' }, t('role.chooseHint')),
+          h('div', { className:'sb-rolePickerList' },
+            h('button', { type:'button', className:classNames('sb-roleOption', !role && 'sb-roleOptionSelected'), onClick:() => choose(slot, null) },
+              h(PersonaAvatar, { persona:null, name:'·', size:36 }),
+              h('span', null, h('strong', null, slotMeta[slot]?.neutral ?? ''), h('span', { className:'sb-small sb-muted' }, t('role.neutralHint')))),
+            profiles.map(item => {
+              const ref = `local:${item.id}`
+              return h('button', { key:item.id, type:'button', className:classNames('sb-roleOption', role?.ref === ref && 'sb-roleOptionSelected'), onClick:() => choose(slot, ref) },
+                h(PersonaAvatar, { persona:item, size:36 }),
+                h('span', null, h('strong', null, item.name), h('span', { className:'sb-small sb-muted' }, item.identity || item.speechStyle || t('role.noDescription'))))
+            })))
+      } else if (view === 'import') {
+        body = h('div', { className:'sb-rolePickerView' },
+          h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backLibrary')}`),
+          h('h3', null, t('role.importTitle')),
+          h('p', { className:'sb-small sb-muted' }, t('role.importHint')),
+          directory.status === 'loading' ? h(Spinner, { label:t('role.importLoading') }) : null,
+          unavailable ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importUnavailable'))) : null,
+          ready && personas.length === 0 ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importEmpty'))) : null,
+          ready ? h('div', { className:'sb-rolePickerList' }, personas.map(persona => h('div', { key:persona.id, className:'sb-roleOption sb-roleImportOption' },
+            h(PersonaAvatar, { persona, size:36 }),
+            h('span', null, h('strong', null, optionLabel(persona)), h('span', { className:'sb-small sb-muted' }, persona.identity || persona.speechStyle || t('role.noDescription'))),
+            h(Btn, { small:true, disabled:busy, onClick:() => void importPersona(persona) }, t('role.importCopy'))))) : null)
+      } else if (view === 'library') {
+        body = h('div', { className:'sb-roleLibraryView' },
+          h('div', { className:'sb-roleLibraryBar' },
+            h('div', null, h('h3', null, t('role.libraryTitle')), h('p', { className:'sb-small sb-muted' }, t('role.libraryLead'))),
+            h(Btn, { small:true, variant:'primary', onClick:newRole }, t('role.new'))),
+          profiles.length === 0
+            ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.noRoles')), h('div', { className:'sb-row' }, h(Btn, { small:true, variant:'primary', onClick:newRole }, t('role.new'))))
+            : h('div', { className:'sb-roleCards' }, profiles.map(role => h('article', { key:role.id, className:'sb-roleCard' },
+              h('div', { className:'sb-roleCardHead' }, h(PersonaAvatar, { persona:role, size:44 }),
+                h('div', { className:'sb-roleCardText' }, h('h3', null, role.name), h('p', { className:'sb-small sb-muted' }, role.identity || role.speechStyle || t('role.noDescription')))),
+              h('div', { className:'sb-roleCardActions' },
+                h(Btn, { small:true, onClick:() => editLocal({ ref:`local:${role.id}` }) }, t('role.edit')),
+                h(Btn, { small:true, onClick:() => copyRole(role) }, t('role.duplicate')),
+                h(Btn, { small:true, variant:'danger', onClick:() => eraseRole(role) }, t('role.delete')))))),
+          h('div', { className:'sb-roleImportBox' },
+            h('div', null, h('strong', null, t('role.workbenchTitle')), h('p', { className:'sb-small sb-muted' }, ready && personas.length ? t('role.workbenchAvailable') : unavailable ? t('role.importUnavailable') : t('role.importLoading'))),
+            h('div', { className:'sb-row' },
+              h(Btn, { small:true, onClick:() => { void roles.refresh(); setNotice('') } }, t('role.refresh')),
+              ready && personas.length ? h(Btn, { small:true, onClick:() => setView('import') }, t('role.importOpen')) : null)))
+      } else {
+        body = h('div', { className:'sb-roleAssignView' },
+          h('div', { className:'sb-roleAssignBar' },
+            h('p', { className:'sb-small sb-muted' }, t('role.assignLead')),
+            h(Btn, { small:true, variant:'primary', onClick:newRole }, t('role.new'))),
+          profiles.length === 0 ? h('p', { className:'sb-roleHint sb-roleEmptyHint' }, t('role.assignEmpty')) : null,
+          h('div', { className:'sb-roleSlots' }, ['companion', 'mentor', 'examiner'].map(slotCard)))
+      }
+
+      const footer = view === 'edit'
+        ? h('div', { className:'sb-roleFoot' },
+          h('span', { className:'sb-small sb-muted' }, t('role.savedLocally')),
+          h('div', { className:'sb-row' }, h(Btn, { small:true, onClick:back }, t('role.cancel')), h(Btn, { variant:'primary', disabled:busy, onClick:saveEdit }, t('role.save'))))
+        : view === 'assign' || view === 'library'
+          ? h('div', { className:'sb-roleFoot' },
+            h('span', { className:'sb-small sb-muted' }, t('role.savedLocally')),
+            h(Btn, { variant:'primary', onClick:close }, t('common.close')))
+          : h('div', { className:'sb-roleFoot' },
+            h('span', { className:'sb-small sb-muted' }, t('role.savedLocally')),
+            h(Btn, { small:true, onClick:back }, t('role.back') ))
+
+      return h('div', { className:'sb-roleOverlay', role:'dialog', 'aria-modal':'true', 'aria-label':t('role.title'),
+        onMouseDown:event => { if (event.target === event.currentTarget) close() },
+        onKeyDown:event => { if (event.key === 'Escape') { event.preventDefault(); if (view === 'edit' || view === 'picker' || view === 'import') back(); else close() } } },
+        h('div', { className:'sb-roleModal sb-roleWorkshop' },
           h('header', { className:'sb-roleHead' },
             h('div', null, h('div', { className:'sb-kicker' }, t('role.kicker')), h('h2', null, t('role.title')), h('p', { className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, t('role.lead'))),
-            h('button', { type:'button', className:'sb-closeX', onClick:onClose, 'aria-label':t('common.close') }, '×')),
+            h('button', { type:'button', className:'sb-closeX', onClick:close, 'aria-label':t('common.close'), autoFocus:true }, '×')),
           h('div', { className:'sb-roleBody' },
             h('div', { className:'sb-roleBoundary' }, t('role.boundary')),
-            loading ? h(Spinner, { label:t('role.loading') }) : null,
-            unavailable ? h('div', { className:'sb-roleNotice' },
-              h('strong', null, t('role.unavailableTitle')),
-              h('p', null, t('role.unavailable')),
-              h('div', { className:'sb-row' }, h(Btn, { small:true, onClick:() => void refresh() }, t('common.retry')))) : null,
-            available ? h(React.Fragment, null,
-              !directory.personas.length ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.empty'))) : null,
-              h('div', { className:'sb-roleGrid' },
-                h('section', { className:'sb-roleSlot' },
-                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:companion, name:t('role.companionNeutral'), size:40 }), h('div', null, h('h3', null, t('role.companionTitle')), h('p', { className:'sb-small sb-muted' }, t('role.companionDesc')))),
-                  h('label', { className:'sb-field' }, h('span', null, t('role.companionPick')),
-                    h('select', { className:'sb-select', value:bindings.companionId ?? '', onChange:event => setBinding('companionId', event.target.value || null) },
-                      h('option', { value:'' }, t('role.companionOff')),
-                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
-                  h('label', { className:'sb-field' }, h('span', null, t('role.companionModeLabel')),
-                    h('select', { className:'sb-select', value:bindings.companionMode ?? 'companion', onChange:event => setBinding('companionMode', event.target.value) },
-                      h('option', { value:'companion' }, t('role.companionMode.companion')),
-                      h('option', { value:'coach' }, t('role.companionMode.coach')))),
-                  h('p', { className:'sb-roleHint' }, bindings.companionMode === 'coach' ? t('role.companionModeNote.coach') : t('role.companionModeNote.companion')),
-                  companion ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionChosen', { name:companion.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.companionNone'))),
-                h('section', { className:'sb-roleSlot' },
-                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:mentor, name:t('role.mentorNeutral'), size:40 }), h('div', null, h('h3', null, t('role.mentorTitle')), h('p', { className:'sb-small sb-muted' }, t('role.mentorDesc')))),
-                  h('label', { className:'sb-field' }, h('span', null, t('role.mentorPick')),
-                    h('select', { className:'sb-select', value:bindings.mentorId ?? '', onChange:event => setBinding('mentorId', event.target.value || null) },
-                      h('option', { value:'' }, t('role.mentorNeutral')),
-                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
-                  h('label', { className:'sb-field' }, h('span', null, t('role.mentorContextLabel')),
-                    h('select', { className:'sb-select', value:bindings.mentorContext ?? 'frozen', onChange:event => setBinding('mentorContext', event.target.value) },
-                      h('option', { value:'frozen' }, t('role.mentorContext.frozen')),
-                      h('option', { value:'chapter' }, t('role.mentorContext.chapter')))),
-                  h('p', { className:'sb-roleHint' }, bindings.mentorContext === 'chapter' ? t('role.mentorContextNote.chapter') : t('role.mentorContextNote.frozen')),
-                  mentor ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorChosen', { name:mentor.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.mentorDefault'))),
-                h('section', { className:'sb-roleSlot sb-roleSlotWide' },
-                  h('div', { className:'sb-roleSlotHead' }, h(PersonaAvatar, { persona:examiner, name:t('role.examinerNeutral'), size:40 }), h('div', null, h('h3', null, t('role.examinerTitle')), h('p', { className:'sb-small sb-muted' }, t('role.examinerDesc')))),
-                  h('label', { className:'sb-field' }, h('span', null, t('role.examinerPick')),
-                    h('select', { className:'sb-select', value:bindings.examinerId ?? '', onChange:event => setBinding('examinerId', event.target.value || null) },
-                      h('option', { value:'' }, t('role.examinerNeutral')),
-                      directory.personas.map(persona => h('option', { key:persona.id, value:persona.id }, optionLabel(persona))))),
-                  h('p', { className:'sb-roleHint' }, t('role.examinerNote')),
-                  examiner ? h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.examinerChosen', { name:examiner.name })) : h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('role.examinerDefault')))))
-            : null),
-          h('footer', { className:'sb-roleFoot' },
-            h('span', { className:'sb-small sb-muted' }, available ? t('role.savedLocally') : t('role.optional')),
-            h('div', { className:'sb-row' }, h(Btn, { small:true, onClick:() => void refresh() }, t('role.refresh')), h(Btn, { variant:'primary', onClick:onClose }, t('common.close'))))))
+            notice ? h('div', { className:'sb-roleNotice', role:'status' }, h('p', null, notice)) : null,
+            view === 'assign' || view === 'library' ? tabs : null,
+            body),
+          footer))
     }
 
     function RoleIdentity({ persona, fallbackName, roleLabel, size = 28 }) {
@@ -788,7 +1355,7 @@ function round1(value) {
     }
 
     function CompanionDock({ course, nodeId, persona, mode = 'companion', t, onClose }) {
-      const key = roleThreadKey(course.id, 'companion')
+      const key = roleThreadKey(course.id, 'companion', '', persona?.id ?? null)
       const [messages, setMessages] = useState(() => loadRoleThread(key))
       const [draft, setDraft] = useState('')
       const [busy, setBusy] = useState(false)
@@ -847,7 +1414,7 @@ function round1(value) {
     function MentorDock({ course, persona, context = 'frozen', t, language, onClose }) {
       const sessions = mentorReviewSessions(course)
       const [sessionId, setSessionId] = useState(sessions[0]?.id ?? null)
-      const key = roleThreadKey(course.id, 'mentor', sessionId ?? 'none')
+      const key = roleThreadKey(course.id, 'mentor', sessionId ?? 'none', persona?.id ?? null)
       const [messages, setMessages] = useState(() => loadRoleThread(key))
       const [draft, setDraft] = useState('')
       const [busy, setBusy] = useState(false)
@@ -1518,14 +2085,56 @@ function round1(value) {
 .sb-roleBoundary { padding:11px 13px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); font-size:12px; }
 .sb-roleNotice { padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:10px; }
 .sb-roleNotice p { margin:4px 0 10px; color:var(--dsw-alias-label-secondary); font-size:12px; }
-.sb-roleGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
-.sb-roleSlot { min-width:0; padding:14px; border:1px solid var(--dsw-alias-border-l1); border-radius:13px; background:var(--dsw-alias-bg-base); display:flex; flex-direction:column; gap:11px; }
-.sb-roleSlotWide { grid-column:1 / -1; }
 .sb-roleHint { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
-.sb-roleSlotHead { display:flex; gap:9px; align-items:flex-start; }
-.sb-roleSlotHead h3 { margin:0; font-size:14px; }
-.sb-roleSlotHead p { margin:2px 0 0; }
 .sb-roleFoot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 22px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-roleWorkshop { width:min(900px,100%); max-height:min(90vh,900px); }
+.sb-roleTabs { display:flex; flex:none; gap:3px; border-bottom:1px solid var(--dsw-alias-border-l1); }
+.sb-roleTab { padding:8px 12px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--dsw-alias-label-secondary); cursor:pointer; font-size:12px; }
+.sb-roleTabActive { border-bottom-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-label-primary); font-weight:600; }
+.sb-roleAssignView, .sb-roleLibraryView, .sb-roleEditorView, .sb-rolePickerView { display:flex; flex-direction:column; gap:13px; }
+.sb-roleAssignBar, .sb-roleLibraryBar { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.sb-roleAssignBar p, .sb-roleLibraryBar p { margin:0; }
+.sb-roleLibraryBar h3 { margin:0 0 3px; font-size:15px; }
+.sb-roleSlots { display:flex; flex-direction:column; gap:12px; }
+.sb-roleSlotCard { display:flex; flex-direction:column; gap:9px; padding:14px; border:1px solid var(--dsw-alias-border-l1); border-radius:14px; background:var(--dsw-alias-bg-base); }
+.sb-roleSlotTop { display:flex; align-items:flex-start; gap:11px; }
+.sb-roleSlotInfo { min-width:0; flex:1; }
+.sb-roleSlotInfo h3 { margin:2px 0; font-size:16px; }
+.sb-roleSlotInfo p { margin:0; }
+.sb-roleEyebrow { color:var(--dsw-alias-label-secondary); font-size:10px; letter-spacing:.04em; }
+.sb-roleSlotActions, .sb-roleCardActions { display:flex; flex-wrap:wrap; gap:7px; }
+.sb-roleMode { margin:0; }
+.sb-roleMissing { margin:0; padding:7px 9px; border:1px solid color-mix(in srgb, var(--dsw-alias-state-warning-primary, var(--dsw-alias-brand-primary)) 40%, var(--dsw-alias-border-l1)); border-radius:8px; color:var(--dsw-alias-label-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent); font-size:11px; line-height:1.55; }
+.sb-roleEmptyHint { margin:0; }
+.sb-roleCards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.sb-roleCard { display:flex; flex-direction:column; gap:10px; padding:12px; border:1px solid var(--dsw-alias-border-l1); border-radius:12px; background:var(--dsw-alias-bg-base); }
+.sb-roleCardHead { display:flex; align-items:flex-start; gap:10px; }
+.sb-roleCardText { min-width:0; flex:1; }
+.sb-roleCardText h3 { margin:0 0 2px; font-size:14px; }
+.sb-roleCardText p { margin:0; }
+.sb-roleImportBox { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; }
+.sb-roleImportBox p { margin:3px 0 0; }
+.sb-roleOption { display:flex; align-items:flex-start; gap:9px; width:100%; padding:10px 11px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); cursor:pointer; text-align:left; }
+.sb-roleOption:hover { border-color:var(--dsw-alias-brand-primary); }
+.sb-roleOption > span { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.sb-roleOptionSelected { border-color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-base)); }
+.sb-roleImportOption { cursor:default; align-items:center; }
+.sb-roleOption button { flex:none; }
+.sb-rolePickerList { display:flex; flex-direction:column; gap:8px; }
+.sb-rolePickerView h3 { margin:0; font-size:17px; }
+.sb-roleBack { align-self:flex-start; padding:0; border:0; background:transparent; color:var(--dsw-alias-brand-primary); cursor:pointer; font-size:12px; }
+.sb-roleEditor { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(220px,.9fr); gap:17px; align-items:start; }
+.sb-roleForm { display:flex; flex-direction:column; gap:10px; }
+.sb-roleField { margin:0; }
+.sb-roleFieldGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.sb-roleAvatarEdit { display:flex; align-items:center; gap:12px; }
+.sb-roleAvatarEdit strong { display:block; margin-bottom:4px; font-size:12px; }
+.sb-roleAvatarPick { cursor:pointer; }
+.sb-rolePreview { position:sticky; top:0; display:flex; flex-direction:column; gap:10px; padding:13px; border:1px solid var(--dsw-alias-border-l1); border-radius:12px; background:var(--dsw-alias-bg-layer-2); }
+.sb-rolePreviewIdentity { display:flex; align-items:center; gap:12px; }
+.sb-rolePreviewIdentity h3 { margin:0 0 2px; font-size:16px; }
+.sb-rolePreview p { margin:0; font-size:12px; line-height:1.65; }
+.sb-rolePreviewSpeech { white-space:pre-wrap; }
 .sb-roleDock { position:absolute; top:0; right:0; bottom:0; z-index:40; width:min(370px,42%); min-width:310px; display:flex; flex-direction:column; gap:10px; padding:14px; border-left:1px solid var(--dsw-alias-border-l2); background:var(--dsw-alias-bg-base); box-shadow:-14px 0 40px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent); }
 .sb-roleDockHead { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .sb-roleDockActions { display:flex; align-items:center; gap:4px; flex:none; }
@@ -1579,7 +2188,7 @@ function round1(value) {
 @media (max-width: 880px) {
   .sb-storyBook { grid-template-columns:minmax(0,1fr); }
   .sb-storyCover { width:min(180px,68%); padding:14px; }
-  .sb-storyJourneyGrid, .sb-roleGrid { grid-template-columns:minmax(0,1fr); }
+  .sb-storyJourneyGrid { grid-template-columns:minmax(0,1fr); }
   .sb-roleDock { width:min(390px,100%); min-width:0; }
   .sb-rehearsalEntry { align-items:flex-start; }
   .sb-storyOther .sb-storyBook { grid-template-columns:82px minmax(0,1fr); }
@@ -1602,10 +2211,18 @@ function round1(value) {
   .sb-roleFoot { padding:11px 15px; }
   .sb-roleDock { width:100%; border-left:0; }
   .sb-roleFoot > .sb-small { max-width:100%; }
+  .sb-roleWorkshop { max-height:calc(100vh - 14px); }
+  .sb-roleCards, .sb-roleEditor, .sb-roleFieldGrid { grid-template-columns:1fr; }
+  .sb-rolePreview { position:static; }
+  .sb-roleImportBox, .sb-roleAssignBar, .sb-roleLibraryBar { flex-direction:column; align-items:stretch; }
+  .sb-roleSlotCard { padding:12px; }
   .sb-rehearsalEntry { flex-direction:column; align-items:stretch; }
   .sb-rehearsalHead { flex-direction:column; }
   .sb-rehearsalNotice { flex-direction:column; }
   .sb-rehearsalComposeBar { align-items:flex-start; }
+}
+@media (max-width: 900px) {
+  .sb-roleFoot { padding-right:64px; }
 }
 `
 
@@ -2795,10 +3412,11 @@ function round1(value) {
             h(Btn, { variant:'primary', disabled:dueCards.length === 0, onClick:start }, t('review.start')))))
     }
 
-    const REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v1.'
+    const REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v2.'
+    const LEGACY_REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v1.'
 
-    function rehearsalThreadKey(courseId, sessionId) {
-      return `${REHEARSAL_THREAD_PREFIX}${courseId}.${sessionId}`
+    function rehearsalThreadKey(courseId, sessionId, roleRef = null) {
+      return `${REHEARSAL_THREAD_PREFIX}${courseId}.${sessionId}.${encodeRoleRef(roleRef)}`
     }
 
     function normalizeRehearsalThread(raw) {
@@ -2826,11 +3444,11 @@ function round1(value) {
     function clearCourseRehearsalPrefs(courseId) {
       if (!courseId) return
       try {
-        const prefix = `${REHEARSAL_THREAD_PREFIX}${courseId}.`
+        const prefixes = [`${REHEARSAL_THREAD_PREFIX}${courseId}.`, `${LEGACY_REHEARSAL_THREAD_PREFIX}${courseId}.`]
         const remove = []
         for (let index = 0; index < window.localStorage.length; index += 1) {
           const key = window.localStorage.key(index)
-          if (key && key.startsWith(prefix)) remove.push(key)
+          if (key && prefixes.some(prefix => key.startsWith(prefix))) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }
@@ -2856,7 +3474,7 @@ function round1(value) {
     }
 
     function RehearsalPane({ course, session, t, language, onBack, examiner = null }) {
-      const key = rehearsalThreadKey(course.id, session.id)
+      const key = rehearsalThreadKey(course.id, session.id, examiner?.id ?? null)
       const node = (course.nodes ?? []).find(item => item.id === session.nodeId)
       const [messages, setMessages] = useState(() => loadRehearsalThread(key))
       const [draft, setDraft] = useState('')
@@ -4051,10 +4669,11 @@ function round1(value) {
       const [toast, setToast] = useState('')
       const [builtinNotice, setBuiltinNotice] = useState('')
       const [rolesOpen, setRolesOpen] = useState(false)
-      const [roleBindings, setRoleBindings] = useState(loadRoleBindings)
+      const [roleState, setRoleState] = useState(loadRoleState)
       const [personaDirectory, setPersonaDirectory] = useState({ status:'loading', reason:'', personas:[] })
       const toastTimer = useRef(null)
       const syncedLanguageRef = useRef(null)
+      const roleThreadsMigratedRef = useRef(false)
 
       async function refreshPersonas() {
         setPersonaDirectory(current => ({ ...current, status:current.personas.length > 0 ? 'ready' : 'loading' }))
@@ -4064,16 +4683,46 @@ function round1(value) {
           : { status:'error', reason:result.reason, personas:[] })
       }
 
-      function setRoleBinding(slot, value) {
-        const next = { ...roleBindings, [slot]:value }
-        setRoleBindings(next)
-        saveRoleBindings(next)
-      }
-
       function notify(text) {
         setToast(text)
         if (toastTimer.current) clearTimeout(toastTimer.current)
         toastTimer.current = setTimeout(() => setToast(''), 2600)
+      }
+      function commitRoleState(nextState) {
+        const saved = saveRoleState(nextState)
+        if (!saved.ok) { notify(t('role.saveFailed')); return false }
+        setRoleState(saved.state)
+        return true
+      }
+      function setRoleField(key, value) {
+        const bindings = { ...roleState.bindings, [key]:key.endsWith('Ref') ? normalizeRoleRef(value) : value }
+        return commitRoleState({ ...roleState, bindings })
+      }
+      function saveRole(draft) {
+        const result = saveLocalRole(roleState, draft)
+        if (result.error) return { ok:false, error:result.error }
+        if (!commitRoleState(result.state)) return { ok:false, error:'storage' }
+        return { ok:true, role:result.role }
+      }
+      function duplicateRole(id, name) {
+        const result = duplicateLocalRole(roleState, id, name)
+        if (result.error) return { ok:false, error:result.error }
+        if (!commitRoleState(result.state)) return { ok:false, error:'storage' }
+        return { ok:true, role:result.role }
+      }
+      function deleteRole(id) {
+        if (!commitRoleState(removeLocalRole(roleState, id).state)) return false
+        clearRoleLocalData(`local:${id}`)
+        return true
+      }
+      async function importPersona(persona) {
+        let avatar = typeof persona?.avatar === 'string' ? persona.avatar : ''
+        if (avatar) {
+          try { avatar = await shrinkRoleAvatar(avatar) } catch { avatar = '' }
+        }
+        const profile = roleFromWorkbench({ ...persona, avatar })
+        if (!profile) return { ok:false, error:'invalid' }
+        return saveRole(profile)
       }
       function builtinSyncNotice(sync, courses) {
         if (sync?.action === 'updated') {
@@ -4115,6 +4764,23 @@ function round1(value) {
         }).catch(err => { if (alive) notify(studyError(t, err)) })
         return () => { alive = false }
       }, [language, loading])
+      useEffect(() => {
+        if (roleThreadsMigratedRef.current) return
+        roleThreadsMigratedRef.current = true
+        migrateLegacyRoleThreads(roleState.bindings)
+        const saved = saveRoleState(roleState)
+        if (saved.ok) setRoleState(saved.state)
+      }, [])
+      useEffect(() => {
+        if (personaDirectory.status !== 'ready' || personaDirectory.personas.length === 0) return
+        const result = importBoundWorkbenchRoles(roleState, personaDirectory.personas)
+        if (result.mapped.length === 0) return
+        const saved = saveRoleState(result.state)
+        if (!saved.ok) { notify(t('role.saveFailed')); return }
+        for (const pair of result.mapped) rekeyRoleThreads(pair.from, pair.to)
+        setRoleState(saved.state)
+        notify(t('role.migratedWorkbench', { count:result.mapped.length }))
+      }, [personaDirectory.status, personaDirectory.personas, roleState])
 
       function accept(data) {
         if (!data || !Array.isArray(data.courses)) return
@@ -4156,12 +4822,17 @@ function round1(value) {
       const courses = snapshot?.courses ?? []
       const activeCourse = activeCourseId ? courses.find(course => course.id === activeCourseId) : null
       const roles = {
-        bindings:roleBindings,
+        bindings:roleState.bindings,
         directory:personaDirectory,
-        companion:findRolePersona(personaDirectory.personas, roleBindings.companionId),
-        mentor:findRolePersona(personaDirectory.personas, roleBindings.mentorId),
-        examiner:findRolePersona(personaDirectory.personas, roleBindings.examinerId),
-        setBinding:setRoleBinding,
+        profiles:roleState.roles,
+        companion:resolveRole(roleState.bindings.companionRef, roleState, personaDirectory.personas),
+        mentor:resolveRole(roleState.bindings.mentorRef, roleState, personaDirectory.personas),
+        examiner:resolveRole(roleState.bindings.examinerRef, roleState, personaDirectory.personas),
+        setBinding:setRoleField,
+        saveRole,
+        duplicateRole,
+        deleteRole,
+        importPersona,
         refresh:refreshPersonas,
       }
       let content
@@ -4229,7 +4900,11 @@ function round1(value) {
         descendantIds: nodeDescendants, nodePath,
         storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
         clearCourseStoryPrefs, clearCourseRolePrefs,
-        normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
+        normalizeRoleBindings, normalizeRoleState, loadRoleState, saveRoleState, normalizeRoleProfile,
+        normalizeRoleRef, normalizeRoleAvatar, resolveRole, saveLocalRole, duplicateLocalRole, removeLocalRole,
+        importBoundWorkbenchRoles, roleFromWorkbench, roleThreadKey, encodeRoleRef,
+        migrateLegacyRoleThreads, rekeyRoleThreads, clearRoleLocalData, newRoleId, ROLE_LIMIT, ROLE_AVATAR_MAX,
+        mentorReviewSessions,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
         paneModeForWidth, retellLayoutForWidth, retellActionPhase, retellPromptCopy,

@@ -1,7 +1,8 @@
-    const REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v1.'
+    const REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v2.'
+    const LEGACY_REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v1.'
 
-    function rehearsalThreadKey(courseId, sessionId) {
-      return `${REHEARSAL_THREAD_PREFIX}${courseId}.${sessionId}`
+    function rehearsalThreadKey(courseId, sessionId, roleRef = null) {
+      return `${REHEARSAL_THREAD_PREFIX}${courseId}.${sessionId}.${encodeRoleRef(roleRef)}`
     }
 
     function normalizeRehearsalThread(raw) {
@@ -29,11 +30,11 @@
     function clearCourseRehearsalPrefs(courseId) {
       if (!courseId) return
       try {
-        const prefix = `${REHEARSAL_THREAD_PREFIX}${courseId}.`
+        const prefixes = [`${REHEARSAL_THREAD_PREFIX}${courseId}.`, `${LEGACY_REHEARSAL_THREAD_PREFIX}${courseId}.`]
         const remove = []
         for (let index = 0; index < window.localStorage.length; index += 1) {
           const key = window.localStorage.key(index)
-          if (key && key.startsWith(prefix)) remove.push(key)
+          if (key && prefixes.some(prefix => key.startsWith(prefix))) remove.push(key)
         }
         for (const key of remove) window.localStorage.removeItem(key)
       } catch { /* cleanup is best-effort */ }
@@ -59,7 +60,7 @@
     }
 
     function RehearsalPane({ course, session, t, language, onBack, examiner = null }) {
-      const key = rehearsalThreadKey(course.id, session.id)
+      const key = rehearsalThreadKey(course.id, session.id, examiner?.id ?? null)
       const node = (course.nodes ?? []).find(item => item.id === session.nodeId)
       const [messages, setMessages] = useState(() => loadRehearsalThread(key))
       const [draft, setDraft] = useState('')
