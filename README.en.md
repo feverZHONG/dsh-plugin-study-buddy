@@ -8,11 +8,11 @@ A reading and closed-book retelling plugin for the DeepSeek Harness (DSH) WebUI.
 >
 > **v1.7.1 (2026-12-24), README subtraction**: the README is now a product guide rather than an implementation manual. Core capabilities, quick start, data boundaries, the documentation index, and development entry points remain; repeated feature detail and the internal test inventory are removed. Headings, links, tables, code fences, the screenshot, and language switching are kept. Runtime behavior is unchanged from v1.7.0, including the built-in role workshop.
 
-## Screenshot
+## Feature illustration
 
-![Study Buddy wide learning workspace: a knowledge map on the left, a learning card and explanation in the middle, and numbered source passages on the right](docs/images/workspace-wide.png)
+![Study Buddy feature illustration: close the book, retell it in your own words, and get one focused follow-up](docs/images/feature-overview.en.png)
 
-*An early DSH UI example (v1.0.0); the installed panel is the current reference.*
+*Illustration, not an actual UI screenshot; the installed DSH panel and colours are the current reference.*
 
 ## Features
 
