@@ -8,109 +8,64 @@
     {
       "id": "brand",
       "box": [
-        72,
-        46,
-        900,
-        112
+        76,
+        36,
+        479,
+        87
+      ]
+    },
+    {
+      "id": "status",
+      "box": [
+        1117,
+        36,
+        1524,
+        81
       ]
     },
     {
       "id": "headline",
       "box": [
         70,
-        122,
-        822,
-        412
+        138,
+        773,
+        451
       ]
     },
     {
       "id": "subtitle",
       "box": [
-        72,
-        426,
-        810,
-        548
+        76,
+        494,
+        763,
+        676
       ]
     },
     {
-      "id": "sheet",
+      "id": "footer",
       "box": [
-        892,
-        208,
-        1254,
-        266
-      ]
-    },
-    {
-      "id": "noteTop",
-      "box": [
-        1202,
-        188,
-        1454,
-        238
-      ]
-    },
-    {
-      "id": "noteBottom",
-      "box": [
-        1202,
-        242,
-        1454,
-        292
-      ]
-    },
-    {
-      "id": "step1",
-      "box": [
-        102,
-        720,
-        323.5,
-        762
-      ]
-    },
-    {
-      "id": "step2",
-      "box": [
-        495.01041666666663,
-        720,
-        688.0104166666666,
-        762
-      ]
-    },
-    {
-      "id": "step3",
-      "box": [
-        859.5208333333333,
-        720,
-        1148.5208333333333,
-        762
-      ]
-    },
-    {
-      "id": "step4",
-      "box": [
-        1320.03125,
-        720,
-        1498.0,
-        762
-      ]
-    },
-    {
-      "id": "disclaimer",
-      "box": [
-        72,
-        812,
-        880,
-        876
+        78,
+        771,
+        643,
+        860
       ]
     },
     {
       "id": "author",
       "box": [
-        1242.5,
-        821,
-        1498,
-        855
+        1172,
+        812,
+        1524,
+        865
+      ]
+    },
+    {
+      "id": "paper",
+      "box": [
+        861,
+        125,
+        1504,
+        784
       ]
     }
   ],
@@ -120,139 +75,219 @@
       "region": "brand",
       "box": [
         88.0,
-        67.5,
-        418.0,
-        92.0
+        48.0,
+        466.25,
+        74.5
       ]
     },
     {
-      "text": "Retell first.",
+      "text": "FUNCTIONAL ILLUSTRATION",
+      "region": "status",
+      "box": [
+        1129.4,
+        48.0,
+        1512.0,
+        68.5
+      ]
+    },
+    {
+      "text": "Your words.",
       "region": "headline",
       "box": [
-        88.0,
-        190.5,
-        477.0,
-        251.5
+        82.0,
+        150.0,
+        642.0,
+        224.5
       ]
     },
     {
-      "text": "Then one question.",
+      "text": "One follow-up.",
       "region": "headline",
       "box": [
-        88.0,
-        289.5,
-        784.0,
-        367.0
+        82.0,
+        256.0,
+        760.8,
+        353.0
       ]
     },
     {
-      "text": "Close the book and write your explanation.",
+      "text": "Your call.",
+      "region": "headline",
+      "box": [
+        82.0,
+        364.0,
+        525.9,
+        438.5
+      ]
+    },
+    {
+      "text": "Close the source. Write your explanation.",
       "region": "subtitle",
       "box": [
-        90.0,
-        448.5,
-        655.0,
-        478.0
+        89.0,
+        506.0,
+        736.5,
+        539.5
       ]
     },
     {
       "text": "The examiner asks one focused follow-up.",
       "region": "subtitle",
       "box": [
+        89.0,
+        562.0,
+        750.95,
+        596.5
+      ]
+    },
+    {
+      "text": "You decide: note the gap, or ignore it.",
+      "region": "subtitle",
+      "box": [
+        88.5,
+        629.5,
+        693.9,
+        664.0
+      ]
+    },
+    {
+      "text": "Functional illustration · synthetic example.",
+      "region": "footer",
+      "box": [
         90.0,
-        496.0,
-        642.5,
-        525.5
+        783.5,
+        630.3,
+        810.0
       ]
     },
     {
-      "text": "Your explanation",
-      "region": "sheet",
+      "text": "Not a UI screenshot or real model output.",
+      "region": "footer",
       "box": [
-        901.0,
-        229.5,
-        1110.5,
-        255.5
-      ]
-    },
-    {
-      "text": "One focused follow-up",
-      "region": "noteTop",
-      "box": [
-        1204.0,
-        200.5,
-        1443.0,
-        223.5
-      ]
-    },
-    {
-      "text": "From this point’s source",
-      "region": "noteBottom",
-      "box": [
-        1204.0,
-        252.0,
-        1428.0,
-        273.0
-      ]
-    },
-    {
-      "text": "Close the source",
-      "region": "step1",
-      "box": [
-        139.0,
-        733.0,
-        310.5,
-        750.5
-      ]
-    },
-    {
-      "text": "Write it down",
-      "region": "step2",
-      "box": [
-        532.0,
-        733.0,
-        675.0,
-        750.5
-      ]
-    },
-    {
-      "text": "One focused follow-up",
-      "region": "step3",
-      "box": [
-        896.5,
-        733.0,
-        1135.5,
-        756.0
-      ]
-    },
-    {
-      "text": "You confirm",
-      "region": "step4",
-      "box": [
-        1357.0,
-        733.0,
-        1485.0,
-        750.5
-      ]
-    },
-    {
-      "text": "Illustration · not an actual UI screenshot",
-      "region": "disclaimer",
-      "box": [
-        88.0,
-        837.5,
-        490.5,
-        855.0
+        90.0,
+        821.5,
+        593.0,
+        847.5
       ]
     },
     {
       "text": "By Liya · @feverZHONG",
       "region": "author",
       "box": [
-        1250.0,
-        830.0,
-        1489.5,
-        853.0
+        1184.5,
+        824.0,
+        1512.0,
+        852.5
+      ]
+    },
+    {
+      "text": "SYNTHETIC EXAMPLE  ·  PRESSURE COOKING",
+      "region": "paper",
+      "box": [
+        877.11,
+        140.11,
+        1461.19,
+        172.56
+      ]
+    },
+    {
+      "text": "Your explanation",
+      "region": "paper",
+      "box": [
+        876.16,
+        191.03,
+        1227.08,
+        243.08
+      ]
+    },
+    {
+      "text": "A pressure cooker seals in steam.",
+      "region": "paper",
+      "box": [
+        878.55,
+        267.02,
+        1488.81,
+        321.05
+      ]
+    },
+    {
+      "text": "Pressure builds inside,",
+      "region": "paper",
+      "box": [
+        883.18,
+        342.51,
+        1294.95,
+        389.96
+      ]
+    },
+    {
+      "text": "so the food cooks faster.",
+      "region": "paper",
+      "box": [
+        885.32,
+        412.89,
+        1322.63,
+        462.93
+      ]
+    },
+    {
+      "text": "EXAMINER  ·  ONE FOCUSED FOLLOW-UP",
+      "region": "paper",
+      "box": [
+        887.38,
+        499.23,
+        1460.27,
+        533.41
+      ]
+    },
+    {
+      "text": "Why does higher pressure",
+      "region": "paper",
+      "box": [
+        888.64,
+        555.64,
+        1378.45,
+        607.89
+      ]
+    },
+    {
+      "text": "cook food faster?",
+      "region": "paper",
+      "box": [
+        890.02,
+        619.52,
+        1210.88,
+        667.88
+      ]
+    },
+    {
+      "text": "YOUR CONFIRMATION",
+      "region": "paper",
+      "box": [
+        890.81,
+        675.61,
+        1207.12,
+        704.38
+      ]
+    },
+    {
+      "text": "I'll note this gap.",
+      "region": "paper",
+      "box": [
+        891.25,
+        715.95,
+        1236.7,
+        768.87
+      ]
+    },
+    {
+      "text": "(or ignore it)",
+      "region": "paper",
+      "box": [
+        1259.86,
+        720.52,
+        1428.48,
+        752.89
       ]
     }
   ]
