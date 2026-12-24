@@ -1,6 +1,6 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "type": "module",
   "description": "DSH code plugin: retell-first coaching with a sourced AI examiner, learner-confirmed misconceptions, independent FSRS retelling, a local study archive, follow-up rehearsal, and a built-in role workshop.",
