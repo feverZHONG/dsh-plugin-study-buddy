@@ -14,7 +14,7 @@ DeepSeek Harness（DSH）WebUI 里的学习同伴插件。学习搭子先陪你�
 
 ## 效果图
 
-![学习搭子功能示意：陪你读，合上资料写下解释；考官只追一个关键缺口，由你确认记下或忽略；高压锅示例为合成内容](https://raw.githubusercontent.com/feverZHONG/dsh-plugin-study-buddy/main/docs/images/workspace-wide.png)
+![学习搭子功能示意：陪你读，合上资料写下解释；考官只追一个关键缺口，由你确认记下或忽略；高压锅示例为合成内容](https://raw.githubusercontent.com/feverZHONG/dsh-plugin-study-buddy/main/docs/images/workspace-wide.png?v=1.7.2-art4)
 
 *功能示意图，非实际界面截图；高压锅示例与追问为合成内容，并非真实模型输出。考官反馈仅作参考，是否记下由你决定；实际界面和配色以安装后的 DSH 为准。*
 

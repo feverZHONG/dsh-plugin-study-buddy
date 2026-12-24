@@ -14,7 +14,7 @@ A learning companion plugin for the DeepSeek Harness (DSH) WebUI. Study Buddy re
 
 ## Feature illustration
 
-![Study Buddy functional illustration: read together, write the explanation from memory, receive one focused follow-up, and decide whether to note the gap; the pressure-cooker example is synthetic](https://raw.githubusercontent.com/feverZHONG/dsh-plugin-study-buddy/main/docs/images/workspace-wide.en.png)
+![Study Buddy functional illustration: read together, write the explanation from memory, receive one focused follow-up, and decide whether to note the gap; the pressure-cooker example is synthetic](https://raw.githubusercontent.com/feverZHONG/dsh-plugin-study-buddy/main/docs/images/workspace-wide.en.png?v=1.7.2-art4)
 
 *Functional illustration, not an actual UI screenshot. The pressure-cooker example and its follow-up are synthetic—not real model output. Examiner feedback is advisory; you decide what to keep. The installed DSH panel and colours are the current reference.*
 
