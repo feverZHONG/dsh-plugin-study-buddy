@@ -4,6 +4,7 @@ import { extractSource } from './lib/extract.js'
 import { openStudyStore } from './lib/store.js'
 import { examineRetell, generateCourse, listModels } from './lib/ai.js'
 import { companionReply, examinerVoiceReply, mentorReply } from './lib/roles.js'
+import { rehearsalReply } from './lib/rehearsal.js'
 import { API_BASE, ARCHIVE_MAX_BYTES, LIMITS } from './shared/contract.js'
 
 export const name = 'study-buddy'
@@ -119,6 +120,7 @@ export async function apply(ctx) {
   register('/role/companion', 'POST', async (body, signal) => companionReply(ctx, store.snapshot(), body, signal))
   register('/role/mentor', 'POST', async (body, signal) => mentorReply(ctx, store.snapshot(), body, signal))
   register('/role/examiner-voice', 'POST', async (body, signal) => examinerVoiceReply(ctx, store.snapshot(), body, signal))
+  register('/role/rehearsal', 'POST', async (body, signal) => rehearsalReply(ctx, store.snapshot(), body, signal))
   register('/retell/evaluate', 'POST', async (body, signal) => {
     try {
       const assessed = await examineRetell(ctx, store, body, signal)

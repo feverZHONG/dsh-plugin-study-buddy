@@ -1,5 +1,5 @@
     Object.assign(DICTIONARY.zh, {
-      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师的本机对话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
+      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师对话与追问排练？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
       'role.open':'角色',
       'role.clear':'清空对话',
       'role.clearConfirm':'清空这段本机对话记录？这不影响课程、回答、误解或证据。',
@@ -61,7 +61,7 @@
     })
 
     Object.assign(DICTIONARY.en, {
-      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, and local companion/mentor conversations for “{title}”? The course content and your own courses stay. This cannot be undone.',
+      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, companion/mentor conversations, and follow-up rehearsals for “{title}”? The course content and your own courses stay. This cannot be undone.',
       'role.open':'Roles',
       'role.clear':'Clear thread',
       'role.clearConfirm':'Clear this local conversation? Courses, answers, misconceptions, and evidence are unchanged.',

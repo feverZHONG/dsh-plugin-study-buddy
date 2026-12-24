@@ -117,4 +117,5 @@
       companionChat: (body, signal) => apiRequest('/role/companion', { method: 'POST', body, signal }),
       mentorChat: (body, signal) => apiRequest('/role/mentor', { method: 'POST', body, signal }),
       examinerVoice: (body, signal) => apiRequest('/role/examiner-voice', { method: 'POST', body, signal }),
+      rehearsalChat: (body, signal) => apiRequest('/role/rehearsal', { method: 'POST', body, signal }),
     }

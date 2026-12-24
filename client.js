@@ -37,6 +37,10 @@ const LIMITS = Object.freeze({
   maxRetellAnswer: 8000,
   maxRetellAttempts: 3,
   maxRetellContext: 18000,
+  maxRehearsalAnswer: 4000,
+  maxRehearsalAnswers: 8,
+  maxRehearsalReply: 1600,
+  maxRehearsalMessages: 17,
   jsonBodyBytes: 12 * 1024 * 1024,
   sessionDefaultCount: 6,
   sessionMaxCount: 24,
@@ -54,7 +58,7 @@ function round1(value) {
       zh: {
         'app.name':'学习搭子', 'app.tagline':'你先讲，AI 才追问。', 'app.local':'本地记录 · 你的模型 · 反讲优先',
         'common.loading':'正在读取…', 'common.error':'出了点问题', 'common.retry':'重试', 'common.cancel':'取消', 'common.close':'关闭', 'common.save':'保存', 'common.delete':'删除', 'common.back':'返回', 'common.start':'开始', 'common.next':'下一题', 'common.finish':'完成', 'common.submit':'提交作答', 'common.stop':'停止', 'common.remove':'移除', 'common.confirm':'确认', 'common.no':'取消',
-        'library.title':'我的学习', 'library.emptyTitle':'先讲出来，才知道自己会不会', 'library.emptyBody':'不用先导入资料：随包课程可以直接开始反讲。也可以导入笔记或文档生成自己的课程，再合上资料讲给考官听。', 'library.import':'导入资料', 'library.courseCount':'{n} 门课程', 'library.open':'开始反讲', 'library.due':'{n} 张待复习', 'library.retellDue':'{n} 个点待重讲', 'library.misconceptions':'{n} 条误解待处理', 'library.questions':'{n} 道题', 'library.mastered':'已掌握 {done}/{total}', 'library.delete':'删除课程', 'library.deleteConfirm':'删除“{title}”以及它的全部资料、题目、反讲与误解记录、复习安排？此操作无法撤销。', 'library.continue':'进入课程', 'library.noDue':'今日复习已清空', 'library.new':'新建课程', 'library.builtinBadge':'内置课程', 'library.builtinFor':'适配 v{version} · 内容包 r{revision}', 'library.resetProgress':'重置进度', 'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。', 'library.builtinUpdated':'内置课程已更新到内容包 r{version}。{summary}', 'library.builtinDeferred':'内置课程有更新，但你还有未结束的练习或反讲；结束本轮后刷新页面即可应用，正在作答的内容不会中途消失。', 'library.builtinError':'内置课程包未能通过校验，本次没有改动已有课程；你仍可继续使用自己的课程。请更新或重新安装插件后再试。',
+        'library.title':'我的学习', 'library.emptyTitle':'先讲出来，才知道自己会不会', 'library.emptyBody':'不用先导入资料：随包课程可以直接开始反讲。也可以导入笔记或文档生成自己的课程，再合上资料讲给考官听。', 'library.import':'导入资料', 'library.courseCount':'{n} 门课程', 'library.open':'开始反讲', 'library.due':'{n} 张待复习', 'library.retellDue':'{n} 个点待重讲', 'library.misconceptions':'{n} 条误解待处理', 'library.questions':'{n} 道题', 'library.mastered':'已掌握 {done}/{total}', 'library.delete':'删除课程', 'library.deleteConfirm':'删除“{title}”以及它的全部资料、题目、反讲与误解记录、复习安排、本机角色对话和追问排练？此操作无法撤销。', 'library.continue':'进入课程', 'library.noDue':'今日复习已清空', 'library.new':'新建课程', 'library.builtinBadge':'内置课程', 'library.builtinFor':'适配 v{version} · 内容包 r{revision}', 'library.resetProgress':'重置进度', 'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话、本机角色对话与追问排练？课程内容会保留，你自己的课程不受影响。此操作无法撤销。', 'library.builtinUpdated':'内置课程已更新到内容包 r{version}。{summary}', 'library.builtinDeferred':'内置课程有更新，但你还有未结束的练习或反讲；结束本轮后刷新页面即可应用，正在作答的内容不会中途消失。', 'library.builtinError':'内置课程包未能通过校验，本次没有改动已有课程；你仍可继续使用自己的课程。请更新或重新安装插件后再试。',
         'import.title':'导入资料，生成课程草稿', 'import.hint':'资料只在提取和生成时使用。点击生成会把下面的内容交给所选模型；生成结果先预览，保存前不会入库。', 'import.files':'选择文档', 'import.drop':'也可以把文件拖到这里', 'import.formats':'Markdown、TXT、HTML、带文字层的 PDF、DOCX、PPTX、EPUB', 'import.paste':'或者直接粘贴笔记', 'import.pastePlaceholder':'在这里粘贴学习资料…', 'import.addPaste':'加入这段文字', 'import.pastedName':'粘贴的笔记', 'import.sources':'已准备的资料', 'import.chars':'{n} 字', 'import.totalChars':'合计字数', 'import.limit':'项目合计最多 {n} 字', 'import.titleLabel':'课程标题（可选）', 'import.titlePlaceholder':'例如：数据库索引基础', 'import.goalLabel':'学习目标（可选）', 'import.goalPlaceholder':'我想能解释……并解决……', 'import.modelLabel':'使用的模型', 'import.followDefault':'跟随 DSH 默认模型', 'import.generate':'生成课程草稿', 'import.generating':'正在生成', 'import.cancel':'取消生成', 'import.preview':'课程草稿预览', 'import.previewHint':'这是模型草稿，还没有保存。内容可能出错；请对照原文，移除不想学习的知识点后保存。', 'import.saveCourse':'保存课程', 'import.saving':'保存中…', 'import.nodeTitle':'知识点', 'import.toggleNode':'保留此知识点', 'import.noNodes':'至少保留一个带题目的知识点。', 'import.retry':'重新生成', 'import.readError':'无法读取这份资料：{message}', 'import.addMore':'添加资料', 'import.needSources':'至少添加一份有文字的资料来源。', 'import.modelUnavailable':'当前没有可调用模型，资料仍可保留，但生成不可用。', 'import.building':'模型正在阅读并设计课程。可以先看进度，也可以随时停止；取消不会留下半份课程。',
         'stage.waiting':'等待模型响应', 'stage.reasoning':'模型正在梳理资料', 'stage.generating':'正在组织讲解、题目与闪卡', 'stage.finalizing':'正在完成输出', 'stage.preparing':'正在检查原文分段', 'stage.condensing':'正在分段归纳', 'stage.outlining':'正在整理知识地图', 'stage.validating':'正在校验引用与题目', 'stage.connecting':'正在准备请求',
         'tabs.retell':'反讲', 'tabs.misconceptions':'误解', 'tabs.learn':'学习地图', 'tabs.practice':'练习', 'tabs.review':'复习', 'workspace.map':'知识框架', 'workspace.outline':'文字大纲', 'workspace.mapHint':'点击知识点打开学习卡片。', 'workspace.expand':'展开全部', 'workspace.collapse':'收起全部', 'workspace.zoomIn':'放大地图', 'workspace.zoomOut':'缩小地图', 'workspace.sources':'原文资料', 'workspace.openSources':'原文', 'workspace.openMap':'地图', 'workspace.untitled':'未选择知识点', 'workspace.choosePoint':'从左侧知识地图选择一个知识点开始。', 'workspace.chooseLeaf':'可以阅读概述；小测会在有题目的具体知识点上开放。', 'workspace.chapterTest':'章节检测', 'workspace.startPointQuiz':'小测这个知识点', 'workspace.fullCourse':'整门课程',
@@ -72,7 +76,7 @@ function round1(value) {
       en: {
         'app.name':'Study buddy', 'app.tagline':'You explain first. The examiner follows up.', 'app.local':'Local records · your model · retell first',
         'common.loading':'Loading…', 'common.error':'Something went wrong', 'common.retry':'Retry', 'common.cancel':'Cancel', 'common.close':'Close', 'common.save':'Save', 'common.delete':'Delete', 'common.back':'Back', 'common.start':'Start', 'common.next':'Next question', 'common.finish':'Finish', 'common.submit':'Submit answer', 'common.stop':'Stop', 'common.remove':'Remove', 'common.confirm':'Confirm', 'common.no':'Cancel',
-        'library.title':'My learning', 'library.emptyTitle':'You only know it once you can explain it', 'library.emptyBody':'Start retelling the bundled course without importing anything. You can also turn your own notes into a course, then close the material and explain it to the examiner.', 'library.import':'Import material', 'library.courseCount':'{n} courses', 'library.open':'Start retelling', 'library.due':'{n} due for review', 'library.retellDue':'{n} due to retell', 'library.misconceptions':'{n} misconceptions to work on', 'library.questions':'{n} questions', 'library.mastered':'{done}/{total} mastered', 'library.delete':'Delete course', 'library.deleteConfirm':'Delete “{title}”, including its sources, questions, retell and misconception records, and review schedule? This cannot be undone.', 'library.continue':'Open course', 'library.noDue':'No reviews left for today', 'library.new':'New course', 'library.builtinBadge':'Built-in course', 'library.builtinFor':'For v{version} · content pack r{revision}', 'library.resetProgress':'Reset progress', 'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, and sessions for “{title}”? The course content and your own courses stay. This cannot be undone.', 'library.builtinUpdated':'The built-in course was updated to content pack r{version}. {summary}', 'library.builtinDeferred':'The built-in course has an update, but an unfinished practice or retell round is still open. Finish it and refresh to apply the update; current work will not disappear mid-round.', 'library.builtinError':'The built-in course pack did not pass validation, so existing courses were not changed. Your own courses still work. Update or reinstall the plugin and try again.',
+        'library.title':'My learning', 'library.emptyTitle':'You only know it once you can explain it', 'library.emptyBody':'Start retelling the bundled course without importing anything. You can also turn your own notes into a course, then close the material and explain it to the examiner.', 'library.import':'Import material', 'library.courseCount':'{n} courses', 'library.open':'Start retelling', 'library.due':'{n} due for review', 'library.retellDue':'{n} due to retell', 'library.misconceptions':'{n} misconceptions to work on', 'library.questions':'{n} questions', 'library.mastered':'{done}/{total} mastered', 'library.delete':'Delete course', 'library.deleteConfirm':'Delete “{title}”, including its sources, questions, retell and misconception records, review schedule, local role conversations, and follow-up rehearsals? This cannot be undone.', 'library.continue':'Open course', 'library.noDue':'No reviews left for today', 'library.new':'New course', 'library.builtinBadge':'Built-in course', 'library.builtinFor':'For v{version} · content pack r{revision}', 'library.resetProgress':'Reset progress', 'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, local role conversations, and follow-up rehearsals for “{title}”? The course content and your own courses stay. This cannot be undone.', 'library.builtinUpdated':'The built-in course was updated to content pack r{version}. {summary}', 'library.builtinDeferred':'The built-in course has an update, but an unfinished practice or retell round is still open. Finish it and refresh to apply the update; current work will not disappear mid-round.', 'library.builtinError':'The built-in course pack did not pass validation, so existing courses were not changed. Your own courses still work. Update or reinstall the plugin and try again.',
         'import.title':'Turn material into a course draft', 'import.hint':'Sources are used for extraction and generation. Clicking generate sends the content below to the selected model. The result is only a preview until you save it.', 'import.files':'Choose documents', 'import.drop':'or drop files here', 'import.formats':'Markdown, TXT, HTML, text-layer PDF, DOCX, PPTX, EPUB', 'import.paste':'Or paste notes directly', 'import.pastePlaceholder':'Paste your study material here…', 'import.addPaste':'Add this text', 'import.pastedName':'Pasted note', 'import.sources':'Prepared sources', 'import.chars':'{n} characters', 'import.totalChars':'Total characters', 'import.limit':'Up to {n} characters per project', 'import.titleLabel':'Course title (optional)', 'import.titlePlaceholder':'e.g. Database indexing fundamentals', 'import.goalLabel':'Learning goal (optional)', 'import.goalPlaceholder':'I want to be able to explain… and use it to…', 'import.modelLabel':'Model', 'import.followDefault':'Follow my DSH default', 'import.generate':'Generate course draft', 'import.generating':'Generating', 'import.cancel':'Cancel generation', 'import.preview':'Course draft preview', 'import.previewHint':'This is an unsaved model draft and may contain mistakes. Check it against the sources. Remove any point you do not want, then save.', 'import.saveCourse':'Save course', 'import.saving':'Saving…', 'import.nodeTitle':'Knowledge point', 'import.toggleNode':'Keep this point', 'import.noNodes':'Keep at least one point that contains questions.', 'import.retry':'Generate again', 'import.readError':'Could not read this material: {message}', 'import.addMore':'Add more material', 'import.needSources':'Add at least one source with readable text.', 'import.modelUnavailable':'No model is available right now. You can keep your sources, but generation is unavailable.', 'import.building':'The model is reading and designing the course. Watch the progress or stop at any time; cancelling never leaves half a course behind.',
         'stage.waiting':'Waiting for the model', 'stage.reasoning':'The model is thinking through the material', 'stage.generating':'Drafting explanations, questions, and cards', 'stage.finalizing':'Finishing the response', 'stage.preparing':'Checking source passages', 'stage.condensing':'Condensing longer sources', 'stage.outlining':'Building the knowledge map', 'stage.validating':'Checking citations and questions', 'stage.connecting':'Preparing the request',
         'tabs.retell':'Retell', 'tabs.misconceptions':'Gaps', 'tabs.learn':'Learn', 'tabs.practice':'Practice', 'tabs.review':'Review', 'workspace.map':'Knowledge map', 'workspace.outline':'Text outline', 'workspace.mapHint':'Select a knowledge point to open its study card.', 'workspace.expand':'Expand all', 'workspace.collapse':'Collapse all', 'workspace.zoomIn':'Zoom in on map', 'workspace.zoomOut':'Zoom out on map', 'workspace.sources':'Sources', 'workspace.openSources':'Sources', 'workspace.openMap':'Map', 'workspace.untitled':'No point selected', 'workspace.choosePoint':'Choose a knowledge point in the map to begin.', 'workspace.chooseLeaf':'Read the overview here. Practice opens on specific points that contain questions.', 'workspace.chapterTest':'Chapter test', 'workspace.startPointQuiz':'Quiz this point', 'workspace.fullCourse':'Entire course',
@@ -88,6 +92,57 @@ function round1(value) {
         'error.retell-variant-not-ready':'A delayed variant retest is not ready: you need a gap confirmed resolved at least 24 hours ago that has not had a delayed recheck.', 'error.retell-delayed-not-verified':'Complete an immediate cold retell and confirm the gap yourself before waiting at least 24 hours for a delayed variant.', 'error.retell-delayed-unavailable':'No delayed evidence is ready to review yet. At least 24 hours after confirming resolution, start a new cold variant round with a different cue and receive examiner feedback.',
       },
     }
+
+    Object.assign(DICTIONARY.zh, {
+      'rehearsal.title':'追问排练', 'rehearsal.kicker':'一轮结束后的低压练习', 'rehearsal.subtitle':'从这一轮已经冻结的回答和反馈继续练。',
+      'rehearsal.badge':'练习 · 不计证据', 'rehearsal.partner':'排练官',
+      'rehearsal.scope':'{name} 会顺着你的实际回答，一次追问一个问题。卡住时可以请它换个问法，或只要一条最小提示；这里不评分。',
+      'rehearsal.restart':'重新开始', 'rehearsal.restartConfirm':'清空这次追问排练，从头开始？它不会改动正式反讲记录。',
+      'rehearsal.roundMode':'来自：{mode}', 'rehearsal.turnCount':'已回答 {n} / {max} 次',
+      'rehearsal.intro':'正在开始排练，先听它问第一个问题。', 'rehearsal.introHint':'这是练习。正式反讲的回答、判定和排期都不会改变。',
+      'rehearsal.start':'开始排练', 'rehearsal.thinking':'排练官正在听你的回答…', 'rehearsal.thinkingShort':'正在回应…',
+      'rehearsal.limitReached':'这一轮 8 次回答练完了。', 'rehearsal.limitHint':'这里没有分数，也没有“通过”。可以重新开始，或回到本轮反馈再核对。',
+      'rehearsal.composeLabel':'接着回答', 'rehearsal.placeholder':'用你自己的话回答；卡住时可以要提示…',
+      'rehearsal.charCount':'{n} / {max} 字', 'rehearsal.enterHint':'Ctrl+Enter 发送', 'rehearsal.send':'发送回答',
+      'rehearsal.entryTitle':'这一轮结束了，还可以继续练追问',
+      'rehearsal.entryHint':'进入追问排练会保留上面的正式反馈；排练只作练习，不评分，也不计证据。',
+      'rehearsal.entryButton':'继续追问排练',
+      'error.rehearsal-message-invalid':'这次追问排练的记录格式不对。请重新开始排练。',
+      'error.rehearsal-message-required':'还没写回答。',
+      'error.rehearsal-message-too-long':'这次回答最多 4000 字。',
+      'error.rehearsal-message-limit':'这一轮追问排练已达到上限，请重新开始。',
+      'error.rehearsal-session-required':'请从一轮已经结束的反讲开始排练。',
+      'error.rehearsal-round-not-ready':'这轮反讲还没有结束；结束后才能继续追问排练。',
+      'error.rehearsal-round-empty':'这一轮还没有有效的考官反馈，暂时不能继续排练。',
+      'error.rehearsal-source-unavailable':'这一轮对应的知识点已经不存在，不能继续排练。',
+      'error.rehearsal-source-stale':'这一轮的资料版本已经变化，不能用当前内容继续排练。',
+      'error.invalid-rehearsal-request':'追问排练请求无效。',
+    })
+    Object.assign(DICTIONARY.en, {
+      'rehearsal.title':'Follow-up rehearsal', 'rehearsal.kicker':'Low-pressure practice after a round', 'rehearsal.subtitle':'Continue from this round’s frozen answer and feedback.',
+      'rehearsal.badge':'Practice · not evidence', 'rehearsal.partner':'Rehearsal partner',
+      'rehearsal.scope':'{name} replies to what you actually said and asks one question at a time. If you are stuck, ask for a rephrase or one minimal hint. There is no score here.',
+      'rehearsal.restart':'Start over', 'rehearsal.restartConfirm':'Clear this follow-up rehearsal and start again? The formal retell record will not change.',
+      'rehearsal.roundMode':'Source: {mode}', 'rehearsal.turnCount':'{n} / {max} answers used',
+      'rehearsal.intro':'Starting the rehearsal. Listen for the first question.', 'rehearsal.introHint':'This is practice. The formal retell answer, verdict, and schedule stay unchanged.',
+      'rehearsal.start':'Start rehearsal', 'rehearsal.thinking':'The rehearsal partner is listening…', 'rehearsal.thinkingShort':'Replying…',
+      'rehearsal.limitReached':'You have used all 8 rehearsal answers.', 'rehearsal.limitHint':'There is no score and no pass or fail here. Start over or return to this round’s feedback to check it.',
+      'rehearsal.composeLabel':'Your next answer', 'rehearsal.placeholder':'Answer in your own words; ask for a hint if you are stuck…',
+      'rehearsal.charCount':'{n} / {max} characters', 'rehearsal.enterHint':'Ctrl+Enter to send', 'rehearsal.send':'Send answer',
+      'rehearsal.entryTitle':'This round is over; you can keep practising follow-ups',
+      'rehearsal.entryHint':'Follow-up rehearsal keeps this formal feedback in place. It is practice only: no score and no evidence.',
+      'rehearsal.entryButton':'Continue follow-up rehearsal',
+      'error.rehearsal-message-invalid':'The rehearsal record has an invalid shape. Start the rehearsal again.',
+      'error.rehearsal-message-required':'Write an answer before sending.',
+      'error.rehearsal-message-too-long':'Keep this rehearsal answer within 4000 characters.',
+      'error.rehearsal-message-limit':'This rehearsal has reached its answer limit. Start over to continue practising.',
+      'error.rehearsal-session-required':'Start rehearsing from a finished retell round.',
+      'error.rehearsal-round-not-ready':'This retell round is still active. Follow-up rehearsal opens after it ends.',
+      'error.rehearsal-round-empty':'This round has no validated examiner feedback yet, so rehearsal is not available.',
+      'error.rehearsal-source-unavailable':'The knowledge point for this round no longer exists, so rehearsal is unavailable.',
+      'error.rehearsal-source-stale':'The material for this knowledge point has changed version, so this round cannot be rehearsed against the current material.',
+      'error.invalid-rehearsal-request':'The follow-up rehearsal request was invalid.',
+    })
 
     function languageOf(snapshot) {
       const active = String(snapshot?.active ?? snapshot?.locale ?? snapshot ?? 'zh').toLowerCase()
@@ -120,7 +175,7 @@ function round1(value) {
     const en = DICTIONARY.en
 
     Object.assign(DICTIONARY.zh, {
-      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师的本机对话？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
+      'library.builtinResetConfirm':'重置“{title}”的全部作答、掌握、复习排期、反讲与误解记录、会话，以及同行者／导师对话与追问排练？课程内容会保留，你自己的课程不受影响。此操作无法撤销。',
       'role.open':'角色',
       'role.clear':'清空对话',
       'role.clearConfirm':'清空这段本机对话记录？这不影响课程、回答、误解或证据。',
@@ -182,7 +237,7 @@ function round1(value) {
     })
 
     Object.assign(DICTIONARY.en, {
-      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, and local companion/mentor conversations for “{title}”? The course content and your own courses stay. This cannot be undone.',
+      'library.builtinResetConfirm':'Reset all answers, mastery, review schedules, retell and misconception records, sessions, companion/mentor conversations, and follow-up rehearsals for “{title}”? The course content and your own courses stay. This cannot be undone.',
       'role.open':'Roles',
       'role.clear':'Clear thread',
       'role.clearConfirm':'Clear this local conversation? Courses, answers, misconceptions, and evidence are unchanged.',
@@ -956,6 +1011,7 @@ function round1(value) {
       companionChat: (body, signal) => apiRequest('/role/companion', { method: 'POST', body, signal }),
       mentorChat: (body, signal) => apiRequest('/role/mentor', { method: 'POST', body, signal }),
       examinerVoice: (body, signal) => apiRequest('/role/examiner-voice', { method: 'POST', body, signal }),
+      rehearsalChat: (body, signal) => apiRequest('/role/rehearsal', { method: 'POST', body, signal }),
     }
 
     const CSS = `
@@ -1458,6 +1514,21 @@ function round1(value) {
 .sb-examinerNeutral summary { cursor:pointer; }
 .sb-examinerNeutral p { margin:7px 0 0; white-space:pre-wrap; }
 .sb-examinerNeutral ul { margin:7px 0 0; padding-left:18px; }
+.sb-rehearsalEntry { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, var(--dsw-alias-border-l1)); border-radius:12px; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-base)); }
+.sb-rehearsalEntry p { margin:3px 0 0; color:var(--dsw-alias-label-secondary); font-size:12px; line-height:1.55; }
+.sb-rehearsalPane { overflow:hidden; }
+.sb-rehearsalHead { flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.sb-rehearsalHead h2 { font-size:22px; }
+.sb-rehearsalNotice { flex:none; display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--dsw-alias-border-l1); border-radius:11px; background:var(--dsw-alias-bg-layer-2); }
+.sb-rehearsalNotice p { margin:1px 0 0; color:var(--dsw-alias-label-secondary); font-size:12px; line-height:1.55; }
+.sb-rehearsalBadge { flex:none; padding:2px 8px; border-radius:99px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 11%, transparent); font-size:11px; font-weight:600; white-space:nowrap; }
+.sb-rehearsalMeta { flex:none; display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--dsw-alias-label-secondary); font-size:11px; }
+.sb-rehearsalThread { min-height:180px; padding:8px 2px; }
+.sb-rehearsalCompose { flex:none; display:flex; flex-direction:column; gap:6px; padding-top:10px; border-top:1px solid var(--dsw-alias-border-l1); }
+.sb-rehearsalTextarea { min-height:78px; resize:vertical; font-size:14px; }
+.sb-rehearsalComposeBar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.sb-rehearsalLimit { flex:none; padding:12px 14px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; background:var(--dsw-alias-bg-layer-2); }
+.sb-rehearsalLimit p { margin:0 0 3px; font-size:13px; }
 
 @media (max-width: 1100px) {
   .sb-storyReadingGrid, .sb-storyReadingGrid.notes-collapsed { grid-template-columns:minmax(0,1fr); }
@@ -1472,6 +1543,7 @@ function round1(value) {
   .sb-storyCover { width:min(180px,68%); padding:14px; }
   .sb-storyJourneyGrid, .sb-roleGrid { grid-template-columns:minmax(0,1fr); }
   .sb-roleDock { width:min(390px,100%); min-width:0; }
+  .sb-rehearsalEntry { align-items:flex-start; }
   .sb-storyOther .sb-storyBook { grid-template-columns:82px minmax(0,1fr); }
   .sb-storyOther .sb-storyCover { width:82px; }
 }
@@ -1492,6 +1564,10 @@ function round1(value) {
   .sb-roleFoot { padding:11px 15px; }
   .sb-roleDock { width:100%; border-left:0; }
   .sb-roleFoot > .sb-small { max-width:100%; }
+  .sb-rehearsalEntry { flex-direction:column; align-items:stretch; }
+  .sb-rehearsalHead { flex-direction:column; }
+  .sb-rehearsalNotice { flex-direction:column; }
+  .sb-rehearsalComposeBar { align-items:flex-start; }
 }
 `
 
@@ -2681,6 +2757,189 @@ function round1(value) {
             h(Btn, { variant:'primary', disabled:dueCards.length === 0, onClick:start }, t('review.start')))))
     }
 
+    const REHEARSAL_THREAD_PREFIX = 'dsh.study-buddy.rehearsal.v1.'
+
+    function rehearsalThreadKey(courseId, sessionId) {
+      return `${REHEARSAL_THREAD_PREFIX}${courseId}.${sessionId}`
+    }
+
+    function normalizeRehearsalThread(raw) {
+      if (!Array.isArray(raw)) return []
+      return raw
+        .filter(item => item && (item.role === 'user' || item.role === 'assistant') && typeof item.text === 'string' && item.text.trim())
+        .map(item => ({ role:item.role, text:item.text.trim().slice(0, LIMITS.maxRehearsalAnswer) }))
+        .slice(-LIMITS.maxRehearsalMessages)
+    }
+
+    function loadRehearsalThread(key) {
+      try {
+        return normalizeRehearsalThread(JSON.parse(window.localStorage.getItem(key) || '[]'))
+      } catch { return [] }
+    }
+
+    function saveRehearsalThread(key, messages) {
+      try {
+        const trimmed = normalizeRehearsalThread(messages)
+        if (trimmed.length === 0) window.localStorage.removeItem(key)
+        else window.localStorage.setItem(key, JSON.stringify(trimmed))
+      } catch { /* rehearsal history is an optional local record */ }
+    }
+
+    function clearCourseRehearsalPrefs(courseId) {
+      if (!courseId) return
+      try {
+        const prefix = `${REHEARSAL_THREAD_PREFIX}${courseId}.`
+        const remove = []
+        for (let index = 0; index < window.localStorage.length; index += 1) {
+          const key = window.localStorage.key(index)
+          if (key && key.startsWith(prefix)) remove.push(key)
+        }
+        for (const key of remove) window.localStorage.removeItem(key)
+      } catch { /* cleanup is best-effort */ }
+    }
+
+    function rehearsalSourceAttempt(course, session) {
+      if (!course || !session || session.status !== 'completed') return null
+      const node = (course.nodes ?? []).find(item => item.id === session.nodeId)
+      if (!node || (session.nodeVersion ?? 1) !== (node.retellVersion ?? 1)) return null
+      const attempts = (course.retellAttempts ?? [])
+        .filter(item => item.sessionId === session.id && item.status === 'assessed' && item.evaluation)
+        .slice().sort((a, b) => Number(a.index ?? 0) - Number(b.index ?? 0))
+      return attempts.at(-1) ?? null
+    }
+
+    function rehearsalEligibleSession(course, session) {
+      return Boolean(rehearsalSourceAttempt(course, session))
+    }
+
+    function rehearsalProgress(messages) {
+      const answers = Array.isArray(messages) ? messages.filter(message => message?.role === 'user').length : 0
+      return { answers, limitReached: answers >= LIMITS.maxRehearsalAnswers }
+    }
+
+    function RehearsalPane({ course, session, t, language, onBack, examiner = null }) {
+      const key = rehearsalThreadKey(course.id, session.id)
+      const node = (course.nodes ?? []).find(item => item.id === session.nodeId)
+      const [messages, setMessages] = useState(() => loadRehearsalThread(key))
+      const [draft, setDraft] = useState('')
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState(null)
+      const openedRef = useRef('')
+      const endRef = useRef(null)
+      const partnerName = examiner?.name || t('rehearsal.partner')
+      const { answers, limitReached } = rehearsalProgress(messages)
+
+      useEffect(() => {
+        setMessages(loadRehearsalThread(key))
+        setDraft('')
+        setError(null)
+        openedRef.current = ''
+      }, [key])
+      useEffect(() => { endRef.current?.scrollIntoView({ block:'nearest' }) }, [messages.length, busy])
+
+      async function request(history) {
+        const data = await studyApi.rehearsalChat({
+          courseId:course.id,
+          sessionId:session.id,
+          messages:history,
+          persona:projectRolePersona(examiner, 'examiner'),
+        })
+        const all = [...history, { role:'assistant', text:data.reply }]
+        setMessages(all)
+        saveRehearsalThread(key, all)
+      }
+
+      async function open() {
+        if (messages.length > 0 || busy) return
+        setBusy(true)
+        setError(null)
+        try { await request([]) }
+        catch (err) { setError(studyError(t, err)) }
+        finally { setBusy(false) }
+      }
+
+      useEffect(() => {
+        if (messages.length > 0 || openedRef.current === key) return
+        openedRef.current = key
+        void open()
+      }, [key, messages.length])
+
+      async function send() {
+        const text = draft.trim()
+        if (!text || busy || limitReached) return
+        const previous = messages
+        const next = [...previous, { role:'user', text }]
+        setMessages(next)
+        setDraft('')
+        setBusy(true)
+        setError(null)
+        try { await request(next) }
+        catch (err) {
+          setError(studyError(t, err))
+          setMessages(previous)
+          setDraft(text)
+        } finally { setBusy(false) }
+      }
+
+      function restart() {
+        if (!window.confirm(t('rehearsal.restartConfirm'))) return
+        setMessages([])
+        saveRehearsalThread(key, [])
+        setDraft('')
+        setError(null)
+        openedRef.current = ''
+      }
+
+      return h('div', { className:'sb-retellWrap sb-rehearsalPane', 'aria-label':t('rehearsal.title') },
+        h('div', { className:'sb-retellHomeBar' }, h(Btn, { variant:'ghost', small:true, onClick:onBack }, `← ${t('common.back')}`)),
+        h('div', { className:'sb-rehearsalHead' },
+          h('div', null,
+            h('div', { className:'sb-retellEyebrow' }, t('rehearsal.kicker')),
+            h('h2', { style:{ margin:'3px 0 0' } }, node?.title ?? session.prompt ?? t('rehearsal.title')),
+            h('p', { className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, t('rehearsal.subtitle'))),
+          messages.length > 0 ? h(Btn, { small:true, variant:'ghost', disabled:busy, onClick:restart }, t('rehearsal.restart')) : null),
+        h('div', { className:'sb-rehearsalNotice' },
+          h('span', { className:'sb-rehearsalBadge' }, t('rehearsal.badge')),
+          h('p', null, t('rehearsal.scope', { name:partnerName }))),
+        h('div', { className:'sb-rehearsalMeta' },
+          h('span', null, t('rehearsal.roundMode', { mode:t(`mentor.mode.${session.mode === 'variant' ? 'variant' : session.mode === 'targeted' ? 'targeted' : 'cold'}`) })),
+          h('span', null, t('rehearsal.turnCount', { n:answers, max:LIMITS.maxRehearsalAnswers }))),
+        h('div', { className:'sb-rehearsalThread sb-roleThread', role:'log', 'aria-live':'polite' },
+          messages.length === 0 && !busy ? h('div', { className:'sb-roleIntro' },
+            h(PersonaAvatar, { persona:examiner, name:partnerName, size:46 }),
+            h('p', null, t('rehearsal.intro')),
+            h('p', { className:'sb-small sb-muted' }, t('rehearsal.introHint')),
+            error ? h(Btn, { small:true, variant:'primary', onClick:() => { openedRef.current = ''; void open() } }, t('rehearsal.start')) : null) : null,
+          messages.map((message, index) => h('div', { key:index, className:classNames('sb-roleMsg', message.role === 'user' && 'sb-roleMsgUser') },
+            message.role === 'assistant' ? h(PersonaAvatar, { persona:examiner, name:partnerName, size:24 }) : null,
+            h('div', { className:'sb-roleBubble' },
+              h('span', { className:'sb-small sb-muted' }, message.role === 'user' ? t('role.you') : partnerName),
+              h('p', null, message.text)))),
+          busy ? h(Spinner, { label:t('rehearsal.thinking') }) : null,
+          h('div', { ref:endRef })),
+        error ? h('div', { className:'sb-roleError', role:'alert' }, error) : null,
+        limitReached ? h('div', { className:'sb-rehearsalLimit' },
+          h('p', null, t('rehearsal.limitReached')),
+          h('span', { className:'sb-small sb-muted' }, t('rehearsal.limitHint'))) : null,
+        !limitReached ? h('div', { className:'sb-rehearsalCompose' },
+          h('label', { className:'sb-small sb-muted', htmlFor:`sb-rehearsal-input-${session.id}` }, t('rehearsal.composeLabel')),
+          h('textarea', {
+            id:`sb-rehearsal-input-${session.id}`,
+            className:'sb-textarea sb-rehearsalTextarea',
+            value:draft,
+            maxLength:LIMITS.maxRehearsalAnswer,
+            placeholder:t('rehearsal.placeholder'),
+            disabled:busy || messages.length === 0,
+            onChange:event => { setDraft(event.target.value); if (error) setError(null) },
+            onKeyDown:event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void send() } },
+          }),
+          h('div', { className:'sb-rehearsalComposeBar' },
+            h('span', { className:'sb-small sb-muted' }, t('rehearsal.charCount', { n:draft.length, max:LIMITS.maxRehearsalAnswer })),
+            h('div', { className:'sb-row', style:{ gap:'8px', flexWrap:'wrap' } },
+              h('span', { className:'sb-small sb-muted' }, t('rehearsal.enterHint')),
+              h(Btn, { variant:'primary', small:true, disabled:busy || !draft.trim() || messages.length === 0, onClick:() => void send() }, busy ? t('rehearsal.thinkingShort') : t('rehearsal.send'))))) : null)
+    }
+
     function retellDate(value, language) {
       try { return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }).format(new Date(value)) }
       catch { return String(value ?? '').slice(0, 16) }
@@ -2753,13 +3012,16 @@ function round1(value) {
             h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:onRetry }, t('retell.retry'))) : null) : null)
     }
 
-    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null }) {
+    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null, onRehearse = null }) {
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellHomeBar' },
           readOnly ? h(Btn, { variant:'ghost', small:true, onClick:onBack }, `← ${t('common.back')}`) : null,
           h('div', null,
             h('div', { className:'sb-small sb-muted' }, t('retell.historyTitle')),
             h('h2', { style:{ margin:'3px 0 0' } }, session.prompt))),
+        readOnly && onRehearse ? h('div', { className:'sb-rehearsalEntry' },
+          h('div', null, h('strong', null, t('rehearsal.entryTitle')), h('p', null, t('rehearsal.entryHint'))),
+          h(Btn, { small:true, variant:'primary', onClick:onRehearse }, t('rehearsal.entryButton'))) : null,
         attempts.length === 0 ? h('p', { className:'sb-muted' }, t('retell.historyEmpty')) :
           h('div', { className:'sb-retellHistory' }, attempts.map(attempt => h(RetellAttemptView, {
             key:attempt.id, course, attempt, t, active:editable, editable, busy:attempt.id === attempts.at(-1)?.id ? busy : null, gapBusy,
@@ -2961,11 +3223,13 @@ function round1(value) {
       const [error, setError] = useState(null)
       const [finished, setFinished] = useState(null)
       const [historyId, setHistoryId] = useState(null)
+      const [rehearsalId, setRehearsalId] = useState(null)
       const recent = (course.retellSessions ?? [])
         .filter(session => session.status !== 'active' && (course.retellAttempts ?? []).some(attempt => attempt.sessionId === session.id && attempt.status === 'assessed'))
         .slice().sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))).slice(0, 6)
       const selectedHistory = historyId ? (course.retellSessions ?? []).find(session => session.id === historyId) : null
       const selectedAttempts = selectedHistory ? (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === selectedHistory.id).sort((a, b) => a.index - b.index) : []
+      const selectedRehearsal = rehearsalId ? (course.retellSessions ?? []).find(session => session.id === rehearsalId) : null
       useEffect(() => {
         if (active || !initialNodeId) return
         if (points.some(node => node.id === initialNodeId)) setSelectedNodeId(initialNodeId)
@@ -2976,6 +3240,7 @@ function round1(value) {
         setError(null)
         setFinished(null)
         setHistoryId(null)
+        setRehearsalId(null)
         try { onSnapshot(await studyApi.startRetell({ courseId:course.id, nodeId })); setSelectedNodeId(nodeId) }
         catch (err) { setError(studyError(t, err)) }
         finally { setBusy(false) }
@@ -2986,7 +3251,15 @@ function round1(value) {
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
-      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null), examiner })
+      if (selectedRehearsal && rehearsalEligibleSession(course, selectedRehearsal)) return h(RehearsalPane, {
+        key:`rehearsal-${selectedRehearsal.id}`, course, session:selectedRehearsal, t, language, examiner,
+        onBack:() => { setRehearsalId(null); setHistoryId(selectedRehearsal.id) },
+      })
+      if (selectedHistory) return h(RetellHistory, {
+        course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, examiner,
+        onBack:() => { setHistoryId(null); setRehearsalId(null) },
+        onRehearse:rehearsalEligibleSession(course, selectedHistory) ? () => setRehearsalId(selectedHistory.id) : null,
+      })
       const dueLabel = t('retell.dueTitle')
       const pointButton = (node, isDue) => h('button', { key:node.id, type:'button', className:'sb-retellPoint', disabled:busy, onClick:() => start(node.id) },
         h('span', { style:{ minWidth:0 } },
@@ -3021,7 +3294,7 @@ function round1(value) {
             h('div', { className:'sb-retellPoints' }, rest.map(node => pointButton(node, false))))),
         recent.length > 0 ? h('section', { className:'sb-retellList' },
           h('h3', null, t('retell.recentRounds')),
-          h('div', { className:'sb-retellRecent' }, recent.map(session => h('button', { key:session.id, type:'button', className:'sb-retellRecentRow', onClick:() => setHistoryId(session.id) },
+          h('div', { className:'sb-retellRecent' }, recent.map(session => h('button', { key:session.id, type:'button', className:'sb-retellRecentRow', onClick:() => { setHistoryId(session.id); setRehearsalId(null) } },
             h('span', null, h('strong', null, session.prompt), h('span', { className:'sb-small sb-muted' }, ` · ${retellDate(session.startedAt, language)}`)),
             h('span', { className:'sb-small sb-muted' }, t('retell.viewRound')))))) : null)
     }
@@ -3672,6 +3945,7 @@ function round1(value) {
           accept(data)
           clearCourseStoryPrefs(course.id)
           clearCourseRolePrefs(course.id)
+          clearCourseRehearsalPrefs(course.id)
           if (activeCourseId === course.id) setActiveCourseId(null)
           notify(t('toast.deleted'))
         } catch (err) {
@@ -3687,6 +3961,7 @@ function round1(value) {
           accept(data)
           clearCourseStoryPrefs(course.id)
           clearCourseRolePrefs(course.id)
+          clearCourseRehearsalPrefs(course.id)
           notify(t('toast.builtinReset'))
         } catch (err) {
           notify(studyError(t, err))
@@ -3771,6 +4046,8 @@ function round1(value) {
         storyNodes, storyLastNodeId, savedStoryNodeId, loadStoryPosition, saveStoryPosition, loadStoryStep, saveStoryStep,
         clearCourseStoryPrefs, clearCourseRolePrefs,
         normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
+        rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
+        rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
         LIMITS,
       },
     }

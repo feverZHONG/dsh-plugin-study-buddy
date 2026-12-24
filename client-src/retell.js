@@ -70,13 +70,16 @@
             h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:onRetry }, t('retell.retry'))) : null) : null)
     }
 
-    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null }) {
+    function RetellHistory({ course, session, attempts, t, language, onBack, onCite, readOnly = false, editable = false, gapBusy = false, onGap = null, busy = null, onRetry = null, onCancel = null, examiner = null, onRehearse = null }) {
       return h('div', { className:'sb-retellWrap' },
         h('div', { className:'sb-retellHomeBar' },
           readOnly ? h(Btn, { variant:'ghost', small:true, onClick:onBack }, `← ${t('common.back')}`) : null,
           h('div', null,
             h('div', { className:'sb-small sb-muted' }, t('retell.historyTitle')),
             h('h2', { style:{ margin:'3px 0 0' } }, session.prompt))),
+        readOnly && onRehearse ? h('div', { className:'sb-rehearsalEntry' },
+          h('div', null, h('strong', null, t('rehearsal.entryTitle')), h('p', null, t('rehearsal.entryHint'))),
+          h(Btn, { small:true, variant:'primary', onClick:onRehearse }, t('rehearsal.entryButton'))) : null,
         attempts.length === 0 ? h('p', { className:'sb-muted' }, t('retell.historyEmpty')) :
           h('div', { className:'sb-retellHistory' }, attempts.map(attempt => h(RetellAttemptView, {
             key:attempt.id, course, attempt, t, active:editable, editable, busy:attempt.id === attempts.at(-1)?.id ? busy : null, gapBusy,
@@ -278,11 +281,13 @@
       const [error, setError] = useState(null)
       const [finished, setFinished] = useState(null)
       const [historyId, setHistoryId] = useState(null)
+      const [rehearsalId, setRehearsalId] = useState(null)
       const recent = (course.retellSessions ?? [])
         .filter(session => session.status !== 'active' && (course.retellAttempts ?? []).some(attempt => attempt.sessionId === session.id && attempt.status === 'assessed'))
         .slice().sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))).slice(0, 6)
       const selectedHistory = historyId ? (course.retellSessions ?? []).find(session => session.id === historyId) : null
       const selectedAttempts = selectedHistory ? (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === selectedHistory.id).sort((a, b) => a.index - b.index) : []
+      const selectedRehearsal = rehearsalId ? (course.retellSessions ?? []).find(session => session.id === rehearsalId) : null
       useEffect(() => {
         if (active || !initialNodeId) return
         if (points.some(node => node.id === initialNodeId)) setSelectedNodeId(initialNodeId)
@@ -293,6 +298,7 @@
         setError(null)
         setFinished(null)
         setHistoryId(null)
+        setRehearsalId(null)
         try { onSnapshot(await studyApi.startRetell({ courseId:course.id, nodeId })); setSelectedNodeId(nodeId) }
         catch (err) { setError(studyError(t, err)) }
         finally { setBusy(false) }
@@ -303,7 +309,15 @@
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
-      if (selectedHistory) return h(RetellHistory, { course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, onBack:() => setHistoryId(null), examiner })
+      if (selectedRehearsal && rehearsalEligibleSession(course, selectedRehearsal)) return h(RehearsalPane, {
+        key:`rehearsal-${selectedRehearsal.id}`, course, session:selectedRehearsal, t, language, examiner,
+        onBack:() => { setRehearsalId(null); setHistoryId(selectedRehearsal.id) },
+      })
+      if (selectedHistory) return h(RetellHistory, {
+        course, session:selectedHistory, attempts:selectedAttempts, t, language, onCite, readOnly:true, examiner,
+        onBack:() => { setHistoryId(null); setRehearsalId(null) },
+        onRehearse:rehearsalEligibleSession(course, selectedHistory) ? () => setRehearsalId(selectedHistory.id) : null,
+      })
       const dueLabel = t('retell.dueTitle')
       const pointButton = (node, isDue) => h('button', { key:node.id, type:'button', className:'sb-retellPoint', disabled:busy, onClick:() => start(node.id) },
         h('span', { style:{ minWidth:0 } },
@@ -338,7 +352,7 @@
             h('div', { className:'sb-retellPoints' }, rest.map(node => pointButton(node, false))))),
         recent.length > 0 ? h('section', { className:'sb-retellList' },
           h('h3', null, t('retell.recentRounds')),
-          h('div', { className:'sb-retellRecent' }, recent.map(session => h('button', { key:session.id, type:'button', className:'sb-retellRecentRow', onClick:() => setHistoryId(session.id) },
+          h('div', { className:'sb-retellRecent' }, recent.map(session => h('button', { key:session.id, type:'button', className:'sb-retellRecentRow', onClick:() => { setHistoryId(session.id); setRehearsalId(null) } },
             h('span', null, h('strong', null, session.prompt), h('span', { className:'sb-small sb-muted' }, ` · ${retellDate(session.startedAt, language)}`)),
             h('span', { className:'sb-small sb-muted' }, t('retell.viewRound')))))) : null)
     }

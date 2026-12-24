@@ -90,6 +90,7 @@
           accept(data)
           clearCourseStoryPrefs(course.id)
           clearCourseRolePrefs(course.id)
+          clearCourseRehearsalPrefs(course.id)
           if (activeCourseId === course.id) setActiveCourseId(null)
           notify(t('toast.deleted'))
         } catch (err) {
@@ -105,6 +106,7 @@
           accept(data)
           clearCourseStoryPrefs(course.id)
           clearCourseRolePrefs(course.id)
+          clearCourseRehearsalPrefs(course.id)
           notify(t('toast.builtinReset'))
         } catch (err) {
           notify(studyError(t, err))

@@ -152,3 +152,57 @@ test('mentor sessions allow an active targeted practice after assessment but not
     assert.equal(sessions.length > 0, expected, `${status}/${mode}`)
   }
 })
+
+test('follow-up rehearsal needs a completed current-version round with validated feedback', () => {
+  const client = loadClient().__test
+  const base = {
+    id:'course-1', nodes:[{ id:'node-1', retellVersion:2 }],
+    retellAttempts:[
+      { id:'old', sessionId:'session-1', status:'assessed', index:0, evaluation:{}, text:'old' },
+      { id:'latest', sessionId:'session-1', status:'assessed', index:1, evaluation:{}, text:'latest' },
+    ],
+  }
+  const session = { id:'session-1', nodeId:'node-1', nodeVersion:2, status:'completed' }
+  assert.equal(client.rehearsalEligibleSession(base, session), true)
+  assert.equal(client.rehearsalSourceAttempt(base, session).id, 'latest')
+  assert.equal(client.rehearsalEligibleSession(base, { ...session, status:'active' }), false)
+  assert.equal(client.rehearsalEligibleSession(base, { ...session, status:'abandoned' }), false)
+  assert.equal(client.rehearsalEligibleSession(base, { ...session, nodeVersion:1 }), false)
+  assert.equal(client.rehearsalEligibleSession(base, { ...session, nodeId:'missing' }), false)
+  assert.equal(client.rehearsalEligibleSession({ ...base, retellAttempts:[] }, session), false)
+})
+
+test('follow-up rehearsal threads stay local and are removed with their course only', () => {
+  const storage = makeStorage()
+  const client = loadClient(storage).__test
+  const courseId = 'course-1'
+  const key = client.rehearsalThreadKey(courseId, 'session-1')
+  assert.equal(key, 'dsh.study-buddy.rehearsal.v1.course-1.session-1')
+  client.saveRehearsalThread(key, [
+    { role:'assistant', text:'First question?' },
+    { role:'user', text:'My answer.' },
+  ])
+  assert.deepEqual(JSON.parse(JSON.stringify(client.loadRehearsalThread(key))), [
+    { role:'assistant', text:'First question?' },
+    { role:'user', text:'My answer.' },
+  ])
+  const otherCourseKey = client.rehearsalThreadKey('course-10', 'session-1')
+  client.saveRehearsalThread(otherCourseKey, [{ role:'assistant', text:'Other course.' }])
+  storage.setItem('dsh.study-buddy.companion.v1.course-1', '[]')
+  storage.setItem('dsh.study-buddy.mentor.v1.course-1.session-1', '[]')
+  client.clearCourseRehearsalPrefs(courseId)
+  assert.equal(storage.getItem(key), null)
+  assert.equal(storage.getItem('dsh.study-buddy.companion.v1.course-1'), '[]', 'rehearsal cleanup must not clear role threads')
+  assert.notEqual(storage.getItem(otherCourseKey), null)
+})
+
+test('follow-up rehearsal stops accepting answers after the eighth learner reply', () => {
+  const client = loadClient().__test
+  const messages = Array.from({ length: 8 }, (_, index) => [
+    { role:'assistant', text:`question ${index}` },
+    { role:'user', text:`answer ${index}` },
+  ]).flat()
+  assert.deepEqual(JSON.parse(JSON.stringify(client.rehearsalProgress(messages.slice(0, -1)))), { answers:7, limitReached:false })
+  assert.deepEqual(JSON.parse(JSON.stringify(client.rehearsalProgress(messages))), { answers:8, limitReached:true })
+  assert.deepEqual(JSON.parse(JSON.stringify(client.rehearsalProgress([{ role:'assistant', text:'open' }]))), { answers:0, limitReached:false })
+})
