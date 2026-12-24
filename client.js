@@ -107,6 +107,9 @@ function round1(value) {
       'rehearsal.entryTitle':'这一轮结束了，还可以继续练追问',
       'rehearsal.entryHint':'进入追问排练会保留上面的正式反馈；排练只作练习，不评分，也不计证据。',
       'rehearsal.entryButton':'继续追问排练',
+      'retell.laneExaminer':'考官 · 反馈与追问', 'retell.laneYou':'你 · 回答与继续',
+      'retell.examinerLaneEmpty':'考官反馈会出现在这里。',
+      'retell.currentFollowUp':'当前追问',
       'error.rehearsal-message-invalid':'这次追问排练的记录格式不对。请重新开始排练。',
       'error.rehearsal-message-required':'还没写回答。',
       'error.rehearsal-message-too-long':'这次回答最多 4000 字。',
@@ -132,6 +135,9 @@ function round1(value) {
       'rehearsal.entryTitle':'This round is over; you can keep practising follow-ups',
       'rehearsal.entryHint':'Follow-up rehearsal keeps this formal feedback in place. It is practice only: no score and no evidence.',
       'rehearsal.entryButton':'Continue follow-up rehearsal',
+      'retell.laneExaminer':'Examiner · feedback and follow-up', 'retell.laneYou':'You · answers and next step',
+      'retell.examinerLaneEmpty':'Examiner feedback will appear here.',
+      'retell.currentFollowUp':'Current follow-up',
       'error.rehearsal-message-invalid':'The rehearsal record has an invalid shape. Start the rehearsal again.',
       'error.rehearsal-message-required':'Write an answer before sending.',
       'error.rehearsal-message-too-long':'Keep this rehearsal answer within 4000 characters.',
@@ -1224,7 +1230,7 @@ function round1(value) {
 .sb-retellPrompt h3 { margin:0 0 8px; font-size:clamp(20px,2.5vw,27px); line-height:1.35; }
 .sb-retellPrompt p { margin-top:0; }
 .sb-retellCompose { display:flex; flex-direction:column; gap:8px; padding:18px; border:1px solid var(--dsw-alias-border-l2); border-radius:18px; background:var(--dsw-alias-bg-layer-1); box-shadow:0 1px 1px rgba(0,0,0,.03); }
-.sb-retellTextarea { min-height:190px !important; font-size:16px; line-height:1.65; resize:vertical; }
+.sb-retellTextarea { min-height:112px !important; max-height:220px; font-size:16px; line-height:1.65; resize:vertical; }
 .sb-retellComposeBar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 .sb-retellEndBar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .sb-retellStats { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; color:var(--dsw-alias-label-secondary); }
@@ -1257,6 +1263,32 @@ function round1(value) {
 .sb-retellDone { padding:20px; border-radius:18px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 40%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-layer-1)); }
 .sb-retellDone h3 { margin:0 0 6px; font-size:20px; }
 .sb-retellNextDue { font-weight:650; color:var(--dsw-alias-brand-primary); }
+.sb-retellWrap.sb-retellRound { max-width:980px; gap:12px; padding-bottom:18px; overflow:hidden; }
+.sb-retellWrap.sb-retellRoundWide { max-width:1280px; }
+.sb-retellRoundHead { flex:none; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.sb-retellRoundBody { flex:1; min-width:0; min-height:0; }
+.sb-retellRoundBodyWide { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(350px,.9fr); gap:14px; align-items:stretch; }
+.sb-retellRoundBodyCompact { display:flex; flex-direction:column; gap:10px; }
+.sb-retellLane { min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--dsw-alias-border-l1); border-radius:16px; background:var(--dsw-alias-bg-layer-1); }
+.sb-retellLaneLearner { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, var(--dsw-alias-bg-layer-1)); }
+.sb-retellLaneHead { flex:none; padding:9px 13px; border-bottom:1px solid var(--dsw-alias-border-l1); color:var(--dsw-alias-label-secondary); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.sb-retellLaneLearner .sb-retellLaneHead { color:var(--dsw-alias-brand-primary); border-bottom-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, var(--dsw-alias-border-l1)); }
+.sb-retellLaneScroll { position:relative; flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:12px; padding:11px 12px 14px; }
+.sb-retellCurrentPrompt { flex:none; max-height:38%; overflow:auto; overscroll-behavior:contain; padding:11px 12px 12px; border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 28%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-1)); }
+.sb-retellCurrentPrompt .sb-retellFollowUp { padding:0; border:0; border-radius:0; background:transparent; }
+.sb-retellLaneEmpty { margin:16px 4px; color:var(--dsw-alias-label-secondary); font-size:13px; }
+.sb-retellTurn { min-width:0; }
+.sb-retellTurnExaminer { align-self:flex-start; width:100%; }
+.sb-retellTurnLearner { align-self:flex-end; width:min(90%,560px); padding:11px 13px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, var(--dsw-alias-border-l1)); border-radius:14px 5px 14px 14px; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-layer-1)); }
+.sb-retellTurnHead { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 9px; margin-bottom:5px; }
+.sb-retellSpeaker { color:var(--dsw-alias-brand-primary); font-size:11px; font-weight:700; letter-spacing:.06em; }
+.sb-retellTurnText { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.68; }
+.sb-retellActionDock { flex:none; min-width:0; max-height:68%; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:10px; padding:12px 12px 13px; border-top:1px solid var(--dsw-alias-border-l1); background:color-mix(in srgb, var(--dsw-alias-bg-base) 42%, var(--dsw-alias-bg-layer-1)); }
+.sb-retellActionDock .sb-retellCompose { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; gap:7px; }
+.sb-retellActionDock .sb-retellRating { padding:0; border:0; border-radius:0; background:transparent; }
+.sb-retellRoundBodyCompact .sb-retellConversation { position:relative; flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:12px; padding:2px; }
+.sb-retellRoundBodyCompact .sb-retellActionDock { max-height:min(42vh,52%); border:1px solid var(--dsw-alias-border-l2); border-radius:14px; background:var(--dsw-alias-bg-layer-1); padding:11px 12px; }
+.sb-retellRoundCompact .sb-retellActionDock { padding-right:52px; }
 @media (max-width: 620px) {
   .sb-retellWrap { padding:18px 14px 38px; }
   .sb-retellTop { flex-direction:column; }
@@ -1264,7 +1296,7 @@ function round1(value) {
   .sb-retellClosed { align-items:flex-start; flex-direction:column; gap:3px; }
   .sb-retellRatings { grid-template-columns:1fr; }
   .sb-retellPrompt, .sb-retellCompose, .sb-retellAttempt, .sb-retellDone { padding:15px; }
-  .sb-retellTextarea { min-height:170px !important; }
+  .sb-retellTextarea { min-height:96px !important; }
 }
 .sb-retellTargeted { display:flex; flex-direction:column; padding:14px 16px; border:1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary) 42%, var(--dsw-alias-border-l1)); border-radius:12px; background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 8%, var(--dsw-alias-bg-layer-1)); }
 .sb-retellTargetedBadge { display:inline-flex; align-items:center; align-self:center; padding:3px 8px; border-radius:999px; color:var(--dsw-alias-state-warn-primary); background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 14%, transparent); font-size:11px; font-weight:700; }
@@ -2949,7 +2981,16 @@ function round1(value) {
       return `dsh.study-buddy.retell-draft.v1.${courseId}.${sessionId}`
     }
 
-    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
+    function retellActionPhase({ attemptCount = 0, latestStatus = '', busy = null, ratingOpen = false, inputAllowed = false }) {
+      if (ratingOpen) return 'rating'
+      if (busy === 'evaluate') return 'evaluating'
+      if (latestStatus === 'waiting') return 'waiting'
+      if (latestStatus === 'failed') return 'failed'
+      if (inputAllowed) return 'compose'
+      return attemptCount > 0 ? 'end' : 'idle'
+    }
+
+    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null, hideFollowUp = false }) {
       const evaluation = attempt.evaluation
       const styled = useExaminerVoice(course.id, attempt, examiner)
       if (!evaluation) return null
@@ -2986,7 +3027,7 @@ function round1(value) {
         styled ? h('details', { className:'sb-examinerNeutral', open:true },
           h('summary', null, t('retell.neutralOriginal')),
           neutralBasis,
-          evaluation.followUp ? h('p', { className:'sb-small sb-muted', style:{ marginTop:'8px' } }, evaluation.followUp) : null) : neutralBasis)
+          evaluation.followUp && !hideFollowUp ? h('p', { className:'sb-small sb-muted', style:{ marginTop:'8px' } }, evaluation.followUp) : null) : neutralBasis)
     }
 
     function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
@@ -3030,7 +3071,30 @@ function round1(value) {
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null }) {
+    function RetellPromptCard({ t, variant = false }) {
+      return h('div', { className:'sb-retellPrompt' },
+        h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
+        h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote')))
+    }
+
+    function RetellFollowUpCard({ t, followUp, current = false }) {
+      return h('div', { className:'sb-retellFollowUp' },
+        h('div', { className:'sb-retellEyebrow' }, t(current ? 'retell.currentFollowUp' : 'retell.followUp')),
+        h('p', { className:'sb-prose', style:{ margin:'5px 0 0', fontSize:'16px' } }, followUp),
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.followUpHint')))
+    }
+
+    function RetellLearnerTurn({ attempt, t, language, anchorRef = null }) {
+      return h('article', { ref:anchorRef, className:'sb-retellTurn sb-retellTurnLearner' },
+        h('div', { className:'sb-retellTurnHead' },
+          h('span', { className:'sb-retellSpeaker' }, t('role.you')),
+          h('span', { className:'sb-small sb-muted' }, t('retell.answerN', { n:attempt.index + 1 })),
+          h('span', { className:'sb-small sb-muted' }, retellDate(attempt.createdAt, language))),
+        h('p', { className:'sb-prose sb-retellTurnText' }, attempt.text))
+    }
+
+    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null, layout = 'compact' }) {
       const key = retellDraftKey(course.id, session.id)
       const [draft, setDraftState] = useState(() => {
         try { return JSON.parse(window.localStorage.getItem(key) || '{}').text || '' } catch { return '' }
@@ -3041,6 +3105,12 @@ function round1(value) {
       const [gapBusy, setGapBusy] = useState(false)
       const abortRef = useRef(null)
       const pendingRef = useRef(null)
+      const examinerScrollRef = useRef(null)
+      const learnerScrollRef = useRef(null)
+      const conversationScrollRef = useRef(null)
+      const latestFeedbackRef = useRef(null)
+      const currentFollowUpRef = useRef(null)
+      const latestAnswerRef = useRef(null)
       const latest = attempts.at(-1) ?? null
       const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
@@ -3060,6 +3130,25 @@ function round1(value) {
         try { onSnapshot(await studyApi.state()) } catch { /* keep the last snapshot */ }
       }
       useEffect(() => () => { abortRef.current?.abort() }, [])
+      useEffect(() => {
+        if (layout !== 'wide') return
+        const lane = examinerScrollRef.current
+        const target = latestFeedbackRef.current
+        if (lane && target && latest?.status === 'assessed') lane.scrollTop = Math.max(0, target.offsetTop - 8)
+      }, [layout, attempts.length, latest?.id, latest?.status, latest?.evaluation?.generatedAt])
+      useEffect(() => {
+        if (layout !== 'wide') return
+        const lane = learnerScrollRef.current
+        const target = latestAnswerRef.current
+        if (lane && target) lane.scrollTop = Math.max(0, target.offsetTop - 8)
+      }, [layout, attempts.length, latest?.status, latest?.evaluation?.generatedAt])
+      useEffect(() => {
+        if (layout === 'wide') return
+        const container = conversationScrollRef.current
+        if (!container) return
+        const target = currentFollowUpRef.current
+        container.scrollTop = target ? Math.max(0, target.offsetTop) : container.scrollHeight
+      }, [layout, attempts.length, latest?.id, latest?.status, latest?.evaluation?.generatedAt, latest?.evaluation?.followUp, styledLatest?.followUp])
 
       async function evaluate(attemptId) {
         setBusy('evaluate')
@@ -3145,7 +3234,92 @@ function round1(value) {
         ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)
         : []
       const variant = session.mode === 'variant'
-      return h('div', { className:'sb-retellWrap' },
+      const wide = layout === 'wide'
+      const phase = retellActionPhase({
+        attemptCount: attempts.length, latestStatus: latest?.status ?? '', busy, ratingOpen, inputAllowed,
+      })
+      const learnerTurn = attempt => h(RetellLearnerTurn, { key:`answer-${attempt.id}`, attempt, t, language, anchorRef:attempt.id === latest?.id ? latestAnswerRef : null })
+      const feedbackTurn = attempt => h('div', { key:`feedback-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? latestFeedbackRef : null },
+        h(RetellFeedback, { course, attempt, t, editable:true, gapBusy, onGap:changeGap, onCite, examiner, hideFollowUp:true }))
+      const promptTurn = attempts.length === 0
+        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, variant }))
+        : null
+      const followUpFor = (attempt, latestAttempt = false) => {
+        if (attempt?.status !== 'assessed' || !attempt.evaluation?.followUp) return ''
+        if (latestAttempt && !canMore) return ''
+        return latestAttempt ? (styledLatest?.followUp || attempt.evaluation.followUp) : attempt.evaluation.followUp
+      }
+      const followUpTurn = (attempt, latestAttempt = false) => {
+        const text = followUpFor(attempt, latestAttempt)
+        return text
+          ? h('div', { key:`follow-up-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? currentFollowUpRef : null }, h(RetellFollowUpCard, { t, followUp:text, current:latestAttempt }))
+          : null
+      }
+      const learnerTurns = attempts.map(learnerTurn)
+      const examinerContent = attempts.length === 0
+        ? [promptTurn]
+        : attempts.flatMap(attempt => {
+          if (attempt.status !== 'assessed' || !attempt.evaluation) return []
+          const turn = attempt.id === latest?.id ? null : followUpTurn(attempt, false)
+          return turn ? [feedbackTurn(attempt), turn] : [feedbackTurn(attempt)]
+        })
+      const conversationItems = []
+      if (promptTurn) conversationItems.push(promptTurn)
+      for (const attempt of attempts) {
+        conversationItems.push(learnerTurn(attempt))
+        if (attempt.status === 'assessed' && attempt.evaluation) {
+          conversationItems.push(feedbackTurn(attempt))
+          const turn = followUpTurn(attempt, attempt.id === latest?.id)
+          if (turn) conversationItems.push(turn)
+        }
+      }
+
+      const ratingPanel = h('div', { className:'sb-retellRating' },
+        h('h3', null, t('retell.rateTitle')),
+        h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('retell.rateHint')),
+        failed ? h('p', { className:'sb-small sb-warn' }, t('retell.noFeedback')) : null,
+        h('div', { className:'sb-retellRatings' }, [
+          ['again', 'retell.rateAgain'], ['hard', 'retell.rateHard'], ['good', 'retell.rateGood'], ['easy', 'retell.rateEasy'],
+        ].map(([rating, label]) => h(Btn, { key:rating, disabled:Boolean(busy), onClick:() => rate(rating) }, t(label)))),
+        h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater')))
+      const retryLatest = () => { if (latest) void evaluate(latest.id) }
+      const composePanel = h('div', { className:'sb-retellCompose' },
+        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
+        h('textarea', {
+          id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
+          maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
+          disabled:Boolean(busy), onChange:event => { updateDraft(event.target.value); if (error) setError(null) },
+        }),
+        h('div', { className:'sb-retellComposeBar' },
+          h('span', { className:'sb-small sb-muted' }, t('retell.charCount', { n:draft.length, max:LIMITS.maxRetellAnswer })),
+          h('div', { className:'sb-row', style:{ gap:'8px', flexWrap:'wrap' } },
+            h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit },
+              busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : (attempts.length === 0 ? t('retell.submit') : t('retell.sendFollowUp'))))))
+      const statusPanel = phase === 'evaluating'
+        ? h('div', { className:'sb-retellWaiting' },
+          h(Spinner, { label:t('retell.evaluating') }),
+          h(Btn, { small:true, variant:'ghost', onClick:() => abortRef.current?.abort() }, t('common.stop')))
+        : phase === 'waiting'
+          ? h('div', { className:'sb-retellWaiting' },
+            h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.waiting')),
+            h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:retryLatest }, t('retell.retry')))
+          : phase === 'failed'
+            ? h('div', { className:'sb-retellWaiting' },
+              h('p', { className:'sb-small sb-warn', style:{ margin:0 } }, t('retell.failed')),
+              h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
+                h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:retryLatest }, t('retell.retry')),
+                h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:() => onOpenReference(session.nodeId) }, t('retell.openReference'))))
+            : phase === 'compose' ? composePanel
+              : phase === 'rating' ? ratingPanel : null
+      const endBar = attempts.length > 0 && !waiting && !busy && !ratingOpen
+        ? h('div', { className:'sb-retellEndBar' },
+          h(Btn, { variant:'ghost', onClick:() => setRatingOpen(true) }, t('retell.endRound')),
+          !assessed ? h('span', { className:'sb-small sb-muted' }, t('retell.selfRate')) : null)
+        : null
+      const actionDock = statusPanel || endBar
+        ? h('div', { className:'sb-retellActionDock' }, statusPanel, endBar)
+        : null
+      const roundHead = h('div', { className:'sb-retellRoundHead' },
         h('div', { className:'sb-retellTop' },
           h('div', null,
             h('div', { className:'sb-retellEyebrow' }, t('retell.heading')),
@@ -3171,46 +3345,31 @@ function round1(value) {
           h('div', { className:'sb-retellClosed' },
             h('strong', null, t('retell.closedBook')),
             h('span', null, t('retell.tagline'))),
-        error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
-        attempts.length === 0 ? h('div', { className:'sb-retellPrompt' },
-          h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
-          h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
-          h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote'))) : null,
-        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy, examiner,
-          onRetry:() => latest ? evaluate(latest.id) : null, onCancel:() => abortRef.current?.abort() }) : null,
-        followUp ? h('div', { className:'sb-retellFollowUp' },
-          h('div', { className:'sb-retellEyebrow' }, t('retell.followUp')),
-          h('p', { className:'sb-prose', style:{ margin:'5px 0 0', fontSize:'16px' } }, followUp),
-          h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.followUpHint'))) : null,
-        inputAllowed ? h('div', { className:'sb-retellCompose' },
-          h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
-          h('textarea', {
-            id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
-            maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
-            disabled:Boolean(busy), onChange:event => { updateDraft(event.target.value); if (error) setError(null) },
-          }),
-          h('div', { className:'sb-retellComposeBar' },
-            h('span', { className:'sb-small sb-muted' }, t('retell.charCount', { n:draft.length, max:LIMITS.maxRetellAnswer })),
-            h('div', { className:'sb-row', style:{ gap:'8px', flexWrap:'wrap' } },
-              attempts.length === 0 ? h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit }, busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : t('retell.submit')) :
-                h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit }, busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : t('retell.sendFollowUp'))))) : null,
-        busy === 'evaluate' && latest?.status !== 'waiting' ? h(Spinner, { label:t('retell.evaluating') }) : null,
-        failed && !waiting ? h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
-          h(Btn, { small:true, variant:'ghost', onClick:() => onOpenReference(session.nodeId) }, t('retell.openReference'))) : null,
-        attempts.length > 0 && !waiting && !busy && !ratingOpen ? h('div', { className:'sb-retellEndBar' },
-          h(Btn, { variant:'ghost', onClick:() => setRatingOpen(true) }, t('retell.endRound')),
-          !assessed ? h('span', { className:'sb-small sb-muted' }, t('retell.selfRate')) : null) : null,
-        ratingOpen ? h('div', { className:'sb-retellRating' },
-          h('h3', null, t('retell.rateTitle')),
-          h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('retell.rateHint')),
-          failed ? h('p', { className:'sb-small sb-warn' }, t('retell.noFeedback')) : null,
-          h('div', { className:'sb-retellRatings' }, [
-            ['again', 'retell.rateAgain'], ['hard', 'retell.rateHard'], ['good', 'retell.rateGood'], ['easy', 'retell.rateEasy'],
-          ].map(([rating, label]) => h(Btn, { key:rating, disabled:Boolean(busy), onClick:() => rate(rating) }, t(label)))),
-          h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
+        error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null)
+
+      return h('div', {
+        className:classNames('sb-retellWrap', 'sb-retellRound', wide ? 'sb-retellRoundWide' : 'sb-retellRoundCompact'),
+        'data-retell-layout':wide ? 'wide' : 'compact',
+      },
+        roundHead,
+        wide
+          ? h('div', { className:'sb-retellRoundBody sb-retellRoundBodyWide' },
+            h('section', { className:'sb-retellLane sb-retellLaneExaminer', 'aria-label':t('retell.laneExaminer') },
+              h('div', { className:'sb-retellLaneHead' }, t('retell.laneExaminer')),
+              followUp ? h('div', { className:'sb-retellCurrentPrompt' }, h(RetellFollowUpCard, { t, followUp, current:true })) : null,
+              h('div', { className:'sb-retellLaneScroll', ref:examinerScrollRef },
+                ...examinerContent,
+                examinerContent.length === 0 ? h('p', { className:'sb-retellLaneEmpty' }, t('retell.examinerLaneEmpty')) : null)),
+            h('section', { className:'sb-retellLane sb-retellLaneLearner', 'aria-label':t('retell.laneYou') },
+              h('div', { className:'sb-retellLaneHead' }, t('retell.laneYou')),
+              h('div', { className:'sb-retellLaneScroll', ref:learnerScrollRef }, ...learnerTurns),
+              actionDock))
+          : h('div', { className:'sb-retellRoundBody sb-retellRoundBodyCompact' },
+            h('div', { className:'sb-retellConversation', ref:conversationScrollRef, role:'log', 'aria-live':'polite' }, ...conversationItems),
+            actionDock))
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null, layout = 'compact' }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
@@ -3247,7 +3406,7 @@ function round1(value) {
       }
       if (active) {
         const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === active.id).sort((a, b) => a.index - b.index)
-        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner,
+        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner, layout,
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
@@ -3646,6 +3805,14 @@ function round1(value) {
       return Math.min(max, Math.max(min, value))
     }
 
+    function paneModeForWidth(width) {
+      return width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
+    }
+
+    function retellLayoutForWidth(width) {
+      return width >= 960 ? 'wide' : 'compact'
+    }
+
     function loadPaneWidths() {
       try {
         const raw = JSON.parse(window.localStorage.getItem('dsh.study-buddy.panes.v1') || 'null')
@@ -3672,7 +3839,7 @@ function round1(value) {
       const [storyBusy, setStoryBusy] = useState(false)
       const [storyError, setStoryError] = useState(null)
       const nonceRef = useRef(0)
-      const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
+      const mode = paneModeForWidth(width)
 
       useEffect(() => {
         if (!rootRef.current) return undefined
@@ -3829,7 +3996,7 @@ function round1(value) {
           h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null, layout:retellLayoutForWidth(width) })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
@@ -4048,6 +4215,7 @@ function round1(value) {
         normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
+        paneModeForWidth, retellLayoutForWidth, retellActionPhase,
         LIMITS,
       },
     }

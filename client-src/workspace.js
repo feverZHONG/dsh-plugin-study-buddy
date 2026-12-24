@@ -2,6 +2,14 @@
       return Math.min(max, Math.max(min, value))
     }
 
+    function paneModeForWidth(width) {
+      return width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
+    }
+
+    function retellLayoutForWidth(width) {
+      return width >= 960 ? 'wide' : 'compact'
+    }
+
     function loadPaneWidths() {
       try {
         const raw = JSON.parse(window.localStorage.getItem('dsh.study-buddy.panes.v1') || 'null')
@@ -28,7 +36,7 @@
       const [storyBusy, setStoryBusy] = useState(false)
       const [storyError, setStoryError] = useState(null)
       const nonceRef = useRef(0)
-      const mode = width >= 1120 ? 'wide' : width >= 800 ? 'medium' : 'narrow'
+      const mode = paneModeForWidth(width)
 
       useEffect(() => {
         if (!rootRef.current) return undefined
@@ -185,7 +193,7 @@
           h('div', { style:{ display:tab === 'journey' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(StoryJourney, { course, t, language, companion:roles?.companion ?? null, onOpenNode:openStoryNode, onGoTab:goTab })),
           h('div', { style:{ display:tab === 'retell' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
-            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null })),
+            h(RetellPane, { course, t, language, onSnapshot, onCite:cite, onOpenReference:openNode, initialNodeId:selectedNodeId, examiner:roles?.examiner ?? null, layout:retellLayoutForWidth(width) })),
           h('div', { style:{ display:tab === 'misconceptions' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },
             h(MisconceptionsPane, { course, t, language, onSnapshot, onCite:cite, onStarted:() => goTab('retell') })),
           h('div', { style:{ display:tab === 'learn' ? 'flex' : 'none', flex:1, minHeight:0, minWidth:0, overflow:'hidden' } },

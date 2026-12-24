@@ -206,3 +206,25 @@ test('follow-up rehearsal stops accepting answers after the eighth learner reply
   assert.deepEqual(JSON.parse(JSON.stringify(client.rehearsalProgress(messages))), { answers:8, limitReached:true })
   assert.deepEqual(JSON.parse(JSON.stringify(client.rehearsalProgress([{ role:'assistant', text:'open' }]))), { answers:0, limitReached:false })
 })
+
+test('workspace uses actual pane width for wide, medium, and narrow layouts', () => {
+  const client = loadClient().__test
+  assert.equal(client.paneModeForWidth(1120), 'wide')
+  assert.equal(client.paneModeForWidth(1119), 'medium')
+  assert.equal(client.paneModeForWidth(800), 'medium')
+  assert.equal(client.paneModeForWidth(799), 'narrow')
+  assert.equal(client.retellLayoutForWidth(960), 'wide')
+  assert.equal(client.retellLayoutForWidth(959), 'compact')
+})
+
+test('retell action dock distinguishes compose, waiting, failure, rating, and end states', () => {
+  const phase = loadClient().__test.retellActionPhase
+  assert.equal(phase({ attemptCount:0, latestStatus:'', busy:null, ratingOpen:false, inputAllowed:true }), 'compose')
+  assert.equal(phase({ attemptCount:1, latestStatus:'assessed', busy:'evaluate', ratingOpen:false, inputAllowed:true }), 'evaluating')
+  assert.equal(phase({ attemptCount:1, latestStatus:'waiting', busy:null, ratingOpen:false, inputAllowed:false }), 'waiting')
+  assert.equal(phase({ attemptCount:1, latestStatus:'failed', busy:null, ratingOpen:false, inputAllowed:false }), 'failed')
+  assert.equal(phase({ attemptCount:1, latestStatus:'assessed', busy:null, ratingOpen:false, inputAllowed:true }), 'compose')
+  assert.equal(phase({ attemptCount:1, latestStatus:'assessed', busy:null, ratingOpen:true, inputAllowed:true }), 'rating')
+  assert.equal(phase({ attemptCount:1, latestStatus:'assessed', busy:null, ratingOpen:false, inputAllowed:false }), 'end')
+  assert.equal(phase({ attemptCount:0, latestStatus:'', busy:null, ratingOpen:false, inputAllowed:false }), 'idle')
+})

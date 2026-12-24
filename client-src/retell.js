@@ -7,7 +7,16 @@
       return `dsh.study-buddy.retell-draft.v1.${courseId}.${sessionId}`
     }
 
-    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null }) {
+    function retellActionPhase({ attemptCount = 0, latestStatus = '', busy = null, ratingOpen = false, inputAllowed = false }) {
+      if (ratingOpen) return 'rating'
+      if (busy === 'evaluate') return 'evaluating'
+      if (latestStatus === 'waiting') return 'waiting'
+      if (latestStatus === 'failed') return 'failed'
+      if (inputAllowed) return 'compose'
+      return attemptCount > 0 ? 'end' : 'idle'
+    }
+
+    function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null, hideFollowUp = false }) {
       const evaluation = attempt.evaluation
       const styled = useExaminerVoice(course.id, attempt, examiner)
       if (!evaluation) return null
@@ -44,7 +53,7 @@
         styled ? h('details', { className:'sb-examinerNeutral', open:true },
           h('summary', null, t('retell.neutralOriginal')),
           neutralBasis,
-          evaluation.followUp ? h('p', { className:'sb-small sb-muted', style:{ marginTop:'8px' } }, evaluation.followUp) : null) : neutralBasis)
+          evaluation.followUp && !hideFollowUp ? h('p', { className:'sb-small sb-muted', style:{ marginTop:'8px' } }, evaluation.followUp) : null) : neutralBasis)
     }
 
     function RetellAttemptView({ course, attempt, t, active, editable, busy, gapBusy, onRetry, onCancel, onGap, onCite, examiner = null }) {
@@ -88,7 +97,30 @@
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null }) {
+    function RetellPromptCard({ t, variant = false }) {
+      return h('div', { className:'sb-retellPrompt' },
+        h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
+        h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote')))
+    }
+
+    function RetellFollowUpCard({ t, followUp, current = false }) {
+      return h('div', { className:'sb-retellFollowUp' },
+        h('div', { className:'sb-retellEyebrow' }, t(current ? 'retell.currentFollowUp' : 'retell.followUp')),
+        h('p', { className:'sb-prose', style:{ margin:'5px 0 0', fontSize:'16px' } }, followUp),
+        h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.followUpHint')))
+    }
+
+    function RetellLearnerTurn({ attempt, t, language, anchorRef = null }) {
+      return h('article', { ref:anchorRef, className:'sb-retellTurn sb-retellTurnLearner' },
+        h('div', { className:'sb-retellTurnHead' },
+          h('span', { className:'sb-retellSpeaker' }, t('role.you')),
+          h('span', { className:'sb-small sb-muted' }, t('retell.answerN', { n:attempt.index + 1 })),
+          h('span', { className:'sb-small sb-muted' }, retellDate(attempt.createdAt, language))),
+        h('p', { className:'sb-prose sb-retellTurnText' }, attempt.text))
+    }
+
+    function RetellRound({ course, session, attempts, t, language, isHidden, onSnapshot, onCite, onOpenReference, onRated, onAbandoned, examiner = null, layout = 'compact' }) {
       const key = retellDraftKey(course.id, session.id)
       const [draft, setDraftState] = useState(() => {
         try { return JSON.parse(window.localStorage.getItem(key) || '{}').text || '' } catch { return '' }
@@ -99,6 +131,12 @@
       const [gapBusy, setGapBusy] = useState(false)
       const abortRef = useRef(null)
       const pendingRef = useRef(null)
+      const examinerScrollRef = useRef(null)
+      const learnerScrollRef = useRef(null)
+      const conversationScrollRef = useRef(null)
+      const latestFeedbackRef = useRef(null)
+      const currentFollowUpRef = useRef(null)
+      const latestAnswerRef = useRef(null)
       const latest = attempts.at(-1) ?? null
       const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
@@ -118,6 +156,25 @@
         try { onSnapshot(await studyApi.state()) } catch { /* keep the last snapshot */ }
       }
       useEffect(() => () => { abortRef.current?.abort() }, [])
+      useEffect(() => {
+        if (layout !== 'wide') return
+        const lane = examinerScrollRef.current
+        const target = latestFeedbackRef.current
+        if (lane && target && latest?.status === 'assessed') lane.scrollTop = Math.max(0, target.offsetTop - 8)
+      }, [layout, attempts.length, latest?.id, latest?.status, latest?.evaluation?.generatedAt])
+      useEffect(() => {
+        if (layout !== 'wide') return
+        const lane = learnerScrollRef.current
+        const target = latestAnswerRef.current
+        if (lane && target) lane.scrollTop = Math.max(0, target.offsetTop - 8)
+      }, [layout, attempts.length, latest?.status, latest?.evaluation?.generatedAt])
+      useEffect(() => {
+        if (layout === 'wide') return
+        const container = conversationScrollRef.current
+        if (!container) return
+        const target = currentFollowUpRef.current
+        container.scrollTop = target ? Math.max(0, target.offsetTop) : container.scrollHeight
+      }, [layout, attempts.length, latest?.id, latest?.status, latest?.evaluation?.generatedAt, latest?.evaluation?.followUp, styledLatest?.followUp])
 
       async function evaluate(attemptId) {
         setBusy('evaluate')
@@ -203,7 +260,92 @@
         ? (session.focusGapIds ?? []).map(id => (course.misconceptions?.items ?? []).find(item => item.id === id)).filter(Boolean)
         : []
       const variant = session.mode === 'variant'
-      return h('div', { className:'sb-retellWrap' },
+      const wide = layout === 'wide'
+      const phase = retellActionPhase({
+        attemptCount: attempts.length, latestStatus: latest?.status ?? '', busy, ratingOpen, inputAllowed,
+      })
+      const learnerTurn = attempt => h(RetellLearnerTurn, { key:`answer-${attempt.id}`, attempt, t, language, anchorRef:attempt.id === latest?.id ? latestAnswerRef : null })
+      const feedbackTurn = attempt => h('div', { key:`feedback-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? latestFeedbackRef : null },
+        h(RetellFeedback, { course, attempt, t, editable:true, gapBusy, onGap:changeGap, onCite, examiner, hideFollowUp:true }))
+      const promptTurn = attempts.length === 0
+        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, variant }))
+        : null
+      const followUpFor = (attempt, latestAttempt = false) => {
+        if (attempt?.status !== 'assessed' || !attempt.evaluation?.followUp) return ''
+        if (latestAttempt && !canMore) return ''
+        return latestAttempt ? (styledLatest?.followUp || attempt.evaluation.followUp) : attempt.evaluation.followUp
+      }
+      const followUpTurn = (attempt, latestAttempt = false) => {
+        const text = followUpFor(attempt, latestAttempt)
+        return text
+          ? h('div', { key:`follow-up-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? currentFollowUpRef : null }, h(RetellFollowUpCard, { t, followUp:text, current:latestAttempt }))
+          : null
+      }
+      const learnerTurns = attempts.map(learnerTurn)
+      const examinerContent = attempts.length === 0
+        ? [promptTurn]
+        : attempts.flatMap(attempt => {
+          if (attempt.status !== 'assessed' || !attempt.evaluation) return []
+          const turn = attempt.id === latest?.id ? null : followUpTurn(attempt, false)
+          return turn ? [feedbackTurn(attempt), turn] : [feedbackTurn(attempt)]
+        })
+      const conversationItems = []
+      if (promptTurn) conversationItems.push(promptTurn)
+      for (const attempt of attempts) {
+        conversationItems.push(learnerTurn(attempt))
+        if (attempt.status === 'assessed' && attempt.evaluation) {
+          conversationItems.push(feedbackTurn(attempt))
+          const turn = followUpTurn(attempt, attempt.id === latest?.id)
+          if (turn) conversationItems.push(turn)
+        }
+      }
+
+      const ratingPanel = h('div', { className:'sb-retellRating' },
+        h('h3', null, t('retell.rateTitle')),
+        h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('retell.rateHint')),
+        failed ? h('p', { className:'sb-small sb-warn' }, t('retell.noFeedback')) : null,
+        h('div', { className:'sb-retellRatings' }, [
+          ['again', 'retell.rateAgain'], ['hard', 'retell.rateHard'], ['good', 'retell.rateGood'], ['easy', 'retell.rateEasy'],
+        ].map(([rating, label]) => h(Btn, { key:rating, disabled:Boolean(busy), onClick:() => rate(rating) }, t(label)))),
+        h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater')))
+      const retryLatest = () => { if (latest) void evaluate(latest.id) }
+      const composePanel = h('div', { className:'sb-retellCompose' },
+        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
+        h('textarea', {
+          id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
+          maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
+          disabled:Boolean(busy), onChange:event => { updateDraft(event.target.value); if (error) setError(null) },
+        }),
+        h('div', { className:'sb-retellComposeBar' },
+          h('span', { className:'sb-small sb-muted' }, t('retell.charCount', { n:draft.length, max:LIMITS.maxRetellAnswer })),
+          h('div', { className:'sb-row', style:{ gap:'8px', flexWrap:'wrap' } },
+            h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit },
+              busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : (attempts.length === 0 ? t('retell.submit') : t('retell.sendFollowUp'))))))
+      const statusPanel = phase === 'evaluating'
+        ? h('div', { className:'sb-retellWaiting' },
+          h(Spinner, { label:t('retell.evaluating') }),
+          h(Btn, { small:true, variant:'ghost', onClick:() => abortRef.current?.abort() }, t('common.stop')))
+        : phase === 'waiting'
+          ? h('div', { className:'sb-retellWaiting' },
+            h('p', { className:'sb-small sb-muted', style:{ margin:0 } }, t('retell.waiting')),
+            h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:retryLatest }, t('retell.retry')))
+          : phase === 'failed'
+            ? h('div', { className:'sb-retellWaiting' },
+              h('p', { className:'sb-small sb-warn', style:{ margin:0 } }, t('retell.failed')),
+              h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
+                h(Btn, { small:true, variant:'primary', disabled:Boolean(busy), onClick:retryLatest }, t('retell.retry')),
+                h(Btn, { small:true, variant:'ghost', disabled:Boolean(busy), onClick:() => onOpenReference(session.nodeId) }, t('retell.openReference'))))
+            : phase === 'compose' ? composePanel
+              : phase === 'rating' ? ratingPanel : null
+      const endBar = attempts.length > 0 && !waiting && !busy && !ratingOpen
+        ? h('div', { className:'sb-retellEndBar' },
+          h(Btn, { variant:'ghost', onClick:() => setRatingOpen(true) }, t('retell.endRound')),
+          !assessed ? h('span', { className:'sb-small sb-muted' }, t('retell.selfRate')) : null)
+        : null
+      const actionDock = statusPanel || endBar
+        ? h('div', { className:'sb-retellActionDock' }, statusPanel, endBar)
+        : null
+      const roundHead = h('div', { className:'sb-retellRoundHead' },
         h('div', { className:'sb-retellTop' },
           h('div', null,
             h('div', { className:'sb-retellEyebrow' }, t('retell.heading')),
@@ -229,46 +371,31 @@
           h('div', { className:'sb-retellClosed' },
             h('strong', null, t('retell.closedBook')),
             h('span', null, t('retell.tagline'))),
-        error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null,
-        attempts.length === 0 ? h('div', { className:'sb-retellPrompt' },
-          h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
-          h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
-          h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote'))) : null,
-        attempts.length > 0 ? h(RetellHistory, { course, session, attempts, t, language, onCite, editable:true, gapBusy, onGap:changeGap, busy, examiner,
-          onRetry:() => latest ? evaluate(latest.id) : null, onCancel:() => abortRef.current?.abort() }) : null,
-        followUp ? h('div', { className:'sb-retellFollowUp' },
-          h('div', { className:'sb-retellEyebrow' }, t('retell.followUp')),
-          h('p', { className:'sb-prose', style:{ margin:'5px 0 0', fontSize:'16px' } }, followUp),
-          h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.followUpHint'))) : null,
-        inputAllowed ? h('div', { className:'sb-retellCompose' },
-          h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
-          h('textarea', {
-            id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
-            maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
-            disabled:Boolean(busy), onChange:event => { updateDraft(event.target.value); if (error) setError(null) },
-          }),
-          h('div', { className:'sb-retellComposeBar' },
-            h('span', { className:'sb-small sb-muted' }, t('retell.charCount', { n:draft.length, max:LIMITS.maxRetellAnswer })),
-            h('div', { className:'sb-row', style:{ gap:'8px', flexWrap:'wrap' } },
-              attempts.length === 0 ? h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit }, busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : t('retell.submit')) :
-                h(Btn, { variant:'primary', disabled:Boolean(busy) || !draft.trim(), onClick:submit }, busy === 'saving' ? t('retell.saving') : busy === 'evaluate' ? t('retell.evaluating') : t('retell.sendFollowUp'))))) : null,
-        busy === 'evaluate' && latest?.status !== 'waiting' ? h(Spinner, { label:t('retell.evaluating') }) : null,
-        failed && !waiting ? h('div', { className:'sb-row', style:{ flexWrap:'wrap', gap:'8px' } },
-          h(Btn, { small:true, variant:'ghost', onClick:() => onOpenReference(session.nodeId) }, t('retell.openReference'))) : null,
-        attempts.length > 0 && !waiting && !busy && !ratingOpen ? h('div', { className:'sb-retellEndBar' },
-          h(Btn, { variant:'ghost', onClick:() => setRatingOpen(true) }, t('retell.endRound')),
-          !assessed ? h('span', { className:'sb-small sb-muted' }, t('retell.selfRate')) : null) : null,
-        ratingOpen ? h('div', { className:'sb-retellRating' },
-          h('h3', null, t('retell.rateTitle')),
-          h('p', { className:'sb-small sb-muted', style:{ marginTop:0 } }, t('retell.rateHint')),
-          failed ? h('p', { className:'sb-small sb-warn' }, t('retell.noFeedback')) : null,
-          h('div', { className:'sb-retellRatings' }, [
-            ['again', 'retell.rateAgain'], ['hard', 'retell.rateHard'], ['good', 'retell.rateGood'], ['easy', 'retell.rateEasy'],
-          ].map(([rating, label]) => h(Btn, { key:rating, disabled:Boolean(busy), onClick:() => rate(rating) }, t(label)))),
-          h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater'))) : null)
+        error ? h(Banner, { tone:'error', onClose:() => setError(null) }, error) : null)
+
+      return h('div', {
+        className:classNames('sb-retellWrap', 'sb-retellRound', wide ? 'sb-retellRoundWide' : 'sb-retellRoundCompact'),
+        'data-retell-layout':wide ? 'wide' : 'compact',
+      },
+        roundHead,
+        wide
+          ? h('div', { className:'sb-retellRoundBody sb-retellRoundBodyWide' },
+            h('section', { className:'sb-retellLane sb-retellLaneExaminer', 'aria-label':t('retell.laneExaminer') },
+              h('div', { className:'sb-retellLaneHead' }, t('retell.laneExaminer')),
+              followUp ? h('div', { className:'sb-retellCurrentPrompt' }, h(RetellFollowUpCard, { t, followUp, current:true })) : null,
+              h('div', { className:'sb-retellLaneScroll', ref:examinerScrollRef },
+                ...examinerContent,
+                examinerContent.length === 0 ? h('p', { className:'sb-retellLaneEmpty' }, t('retell.examinerLaneEmpty')) : null)),
+            h('section', { className:'sb-retellLane sb-retellLaneLearner', 'aria-label':t('retell.laneYou') },
+              h('div', { className:'sb-retellLaneHead' }, t('retell.laneYou')),
+              h('div', { className:'sb-retellLaneScroll', ref:learnerScrollRef }, ...learnerTurns),
+              actionDock))
+          : h('div', { className:'sb-retellRoundBody sb-retellRoundBodyCompact' },
+            h('div', { className:'sb-retellConversation', ref:conversationScrollRef, role:'log', 'aria-live':'polite' }, ...conversationItems),
+            actionDock))
     }
 
-    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null }) {
+    function RetellPane({ course, t, language, onSnapshot, onCite, onOpenReference, initialNodeId, examiner = null, layout = 'compact' }) {
       const points = course.nodes.filter(node => course.questions.some(question => question.nodeId === node.id))
       const schedules = course.retellSchedules ?? {}
       const nowIso = new Date().toISOString()
@@ -305,7 +432,7 @@
       }
       if (active) {
         const attempts = (course.retellAttempts ?? []).filter(attempt => attempt.sessionId === active.id).sort((a, b) => a.index - b.index)
-        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner,
+        return h(RetellRound, { key:active.id, course, session:active, attempts, t, language, onSnapshot, onCite, onOpenReference, examiner, layout,
           onRated:info => { setSelectedNodeId(active.nodeId); setFinished({ ...info, nodeId:active.nodeId }) },
           onAbandoned:() => { setFinished(null); setHistoryId(null) } })
       }
