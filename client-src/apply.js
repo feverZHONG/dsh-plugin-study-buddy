@@ -34,7 +34,7 @@
         normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
-        paneModeForWidth, retellLayoutForWidth, retellActionPhase,
+        paneModeForWidth, retellLayoutForWidth, retellActionPhase, retellPromptCopy,
         LIMITS,
       },
     }

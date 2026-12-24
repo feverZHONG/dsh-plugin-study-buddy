@@ -110,6 +110,9 @@ function round1(value) {
       'retell.laneExaminer':'考官 · 反馈与追问', 'retell.laneYou':'你 · 回答与继续',
       'retell.examinerLaneEmpty':'考官反馈会出现在这里。',
       'retell.currentFollowUp':'当前追问',
+      'retell.promptTitleFor':'如果你对面坐着一个完全没学过「{title}」的人，你会怎么讲？',
+      'retell.promptBodyFor':'先回答上面的问题，再把「{title}」讲完整：它是什么、为什么重要、怎样用，以及容易误解的边界。不要照读原文，也不要先找答案。',
+      'retell.promptLabelFor':'这次要讲清：{title}',
       'error.rehearsal-message-invalid':'这次追问排练的记录格式不对。请重新开始排练。',
       'error.rehearsal-message-required':'还没写回答。',
       'error.rehearsal-message-too-long':'这次回答最多 4000 字。',
@@ -138,6 +141,9 @@ function round1(value) {
       'retell.laneExaminer':'Examiner · feedback and follow-up', 'retell.laneYou':'You · answers and next step',
       'retell.examinerLaneEmpty':'Examiner feedback will appear here.',
       'retell.currentFollowUp':'Current follow-up',
+      'retell.promptTitleFor':'If someone who has never studied “{title}” were sitting across from you, how would you explain it?',
+      'retell.promptBodyFor':'First answer the question above, then explain “{title}” completely: what it is, why it matters, how to use it, and where it is easy to misunderstand. Do not reread the source or look for the answer first.',
+      'retell.promptLabelFor':'Explain this from memory: {title}',
       'error.rehearsal-message-invalid':'The rehearsal record has an invalid shape. Start the rehearsal again.',
       'error.rehearsal-message-required':'Write an answer before sending.',
       'error.rehearsal-message-too-long':'Keep this rehearsal answer within 4000 characters.',
@@ -2990,6 +2996,15 @@ function round1(value) {
       return attemptCount > 0 ? 'end' : 'idle'
     }
 
+    function retellPromptCopy(t, { nodeTitle = '', thinkPrompt = '', variant = false } = {}) {
+      if (variant) return { title:t('retell.variantAskTitle'), body:t('retell.variantAskBody') }
+      const title = String(nodeTitle ?? '').trim()
+      const question = String(thinkPrompt ?? '').trim()
+      if (question) return { title:question, body:title ? t('retell.promptBodyFor', { title }) : t('retell.promptBody') }
+      if (title) return { title:t('retell.promptTitleFor', { title }), body:t('retell.promptBody') }
+      return { title:t('retell.promptTitle'), body:t('retell.promptBody') }
+    }
+
     function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null, hideFollowUp = false }) {
       const evaluation = attempt.evaluation
       const styled = useExaminerVoice(course.id, attempt, examiner)
@@ -3071,10 +3086,11 @@ function round1(value) {
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellPromptCard({ t, variant = false }) {
+    function RetellPromptCard({ t, nodeTitle = '', thinkPrompt = '', variant = false }) {
+      const copy = retellPromptCopy(t, { nodeTitle, thinkPrompt, variant })
       return h('div', { className:'sb-retellPrompt' },
-        h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
-        h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
+        h('h3', null, copy.title),
+        h('p', { className:'sb-prose sb-muted' }, copy.body),
         h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote')))
     }
 
@@ -3114,7 +3130,8 @@ function round1(value) {
       const latest = attempts.at(-1) ?? null
       const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
-      const nodeTitle = course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt
+      const node = course.nodes.find(item => item.id === session.nodeId) ?? null
+      const nodeTitle = node?.title ?? session.prompt
 
       function updateDraft(value) {
         setDraftState(value)
@@ -3242,7 +3259,7 @@ function round1(value) {
       const feedbackTurn = attempt => h('div', { key:`feedback-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? latestFeedbackRef : null },
         h(RetellFeedback, { course, attempt, t, editable:true, gapBusy, onGap:changeGap, onCite, examiner, hideFollowUp:true }))
       const promptTurn = attempts.length === 0
-        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, variant }))
+        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, nodeTitle, thinkPrompt:node?.thinkPrompt ?? '', variant }))
         : null
       const followUpFor = (attempt, latestAttempt = false) => {
         if (attempt?.status !== 'assessed' || !attempt.evaluation?.followUp) return ''
@@ -3284,7 +3301,7 @@ function round1(value) {
         h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater')))
       const retryLatest = () => { if (latest) void evaluate(latest.id) }
       const composePanel = h('div', { className:'sb-retellCompose' },
-        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
+        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabelFor', { title:nodeTitle }) : t('retell.yourExplanation')),
         h('textarea', {
           id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
           maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
@@ -4215,7 +4232,7 @@ function round1(value) {
         normalizeRoleBindings, loadRoleBindings, saveRoleBindings, mentorReviewSessions,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
-        paneModeForWidth, retellLayoutForWidth, retellActionPhase,
+        paneModeForWidth, retellLayoutForWidth, retellActionPhase, retellPromptCopy,
         LIMITS,
       },
     }

@@ -228,3 +228,20 @@ test('retell action dock distinguishes compose, waiting, failure, rating, and en
   assert.equal(phase({ attemptCount:1, latestStatus:'assessed', busy:null, ratingOpen:false, inputAllowed:false }), 'end')
   assert.equal(phase({ attemptCount:0, latestStatus:'', busy:null, ratingOpen:false, inputAllowed:false }), 'idle')
 })
+
+test('retell opening prefers the point-specific thinking prompt and falls back to a titled prompt', () => {
+  const { retellPromptCopy } = loadClient().__test
+  const zh = makeT('zh')
+  const withQuestion = retellPromptCopy(zh, { nodeTitle:'循环', thinkPrompt:'如果模型暂时不可用，哪些步骤还能完成？' })
+  assert.equal(withQuestion.title, '如果模型暂时不可用，哪些步骤还能完成？')
+  assert.match(withQuestion.body, /循环/)
+  assert.match(withQuestion.body, /不要照读原文/)
+  const titleOnly = retellPromptCopy(zh, { nodeTitle:'循环' })
+  assert.match(titleOnly.title, /循环/)
+  assert.match(titleOnly.title, /你会怎么讲/)
+  const variant = retellPromptCopy(zh, { nodeTitle:'循环', thinkPrompt:'隐藏的问题', variant:true })
+  assert.equal(variant.title, zh('retell.variantAskTitle'))
+  assert.equal(variant.body, zh('retell.variantAskBody'))
+  const empty = retellPromptCopy(zh, {})
+  assert.equal(empty.title, zh('retell.promptTitle'))
+})

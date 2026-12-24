@@ -16,6 +16,15 @@
       return attemptCount > 0 ? 'end' : 'idle'
     }
 
+    function retellPromptCopy(t, { nodeTitle = '', thinkPrompt = '', variant = false } = {}) {
+      if (variant) return { title:t('retell.variantAskTitle'), body:t('retell.variantAskBody') }
+      const title = String(nodeTitle ?? '').trim()
+      const question = String(thinkPrompt ?? '').trim()
+      if (question) return { title:question, body:title ? t('retell.promptBodyFor', { title }) : t('retell.promptBody') }
+      if (title) return { title:t('retell.promptTitleFor', { title }), body:t('retell.promptBody') }
+      return { title:t('retell.promptTitle'), body:t('retell.promptBody') }
+    }
+
     function RetellFeedback({ course, attempt, t, editable, gapBusy, onGap, onCite, examiner = null, hideFollowUp = false }) {
       const evaluation = attempt.evaluation
       const styled = useExaminerVoice(course.id, attempt, examiner)
@@ -97,10 +106,11 @@
         readOnly ? h('div', { className:'sb-retellEndBar' }, h(Btn, { onClick:onBack }, t('common.back'))) : null)
     }
 
-    function RetellPromptCard({ t, variant = false }) {
+    function RetellPromptCard({ t, nodeTitle = '', thinkPrompt = '', variant = false }) {
+      const copy = retellPromptCopy(t, { nodeTitle, thinkPrompt, variant })
       return h('div', { className:'sb-retellPrompt' },
-        h('h3', null, t(variant ? 'retell.variantAskTitle' : 'retell.promptTitle')),
-        h('p', { className:'sb-prose sb-muted' }, t(variant ? 'retell.variantAskBody' : 'retell.promptBody')),
+        h('h3', null, copy.title),
+        h('p', { className:'sb-prose sb-muted' }, copy.body),
         h('p', { className:'sb-small sb-muted', style:{ marginBottom:0 } }, t('retell.draftNote')))
     }
 
@@ -140,7 +150,8 @@
       const latest = attempts.at(-1) ?? null
       const styledLatest = useExaminerVoice(course.id, latest, examiner)
       const canMore = attempts.length < LIMITS.maxRetellAttempts
-      const nodeTitle = course.nodes.find(node => node.id === session.nodeId)?.title ?? session.prompt
+      const node = course.nodes.find(item => item.id === session.nodeId) ?? null
+      const nodeTitle = node?.title ?? session.prompt
 
       function updateDraft(value) {
         setDraftState(value)
@@ -268,7 +279,7 @@
       const feedbackTurn = attempt => h('div', { key:`feedback-${attempt.id}`, className:'sb-retellTurn sb-retellTurnExaminer', ref:attempt.id === latest?.id ? latestFeedbackRef : null },
         h(RetellFeedback, { course, attempt, t, editable:true, gapBusy, onGap:changeGap, onCite, examiner, hideFollowUp:true }))
       const promptTurn = attempts.length === 0
-        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, variant }))
+        ? h('div', { key:'prompt', className:'sb-retellTurn sb-retellTurnExaminer' }, h(RetellPromptCard, { t, nodeTitle, thinkPrompt:node?.thinkPrompt ?? '', variant }))
         : null
       const followUpFor = (attempt, latestAttempt = false) => {
         if (attempt?.status !== 'assessed' || !attempt.evaluation?.followUp) return ''
@@ -310,7 +321,7 @@
         h(Btn, { variant:'ghost', small:true, disabled:Boolean(busy), onClick:() => setRatingOpen(false) }, t('retell.rateLater')))
       const retryLatest = () => { if (latest) void evaluate(latest.id) }
       const composePanel = h('div', { className:'sb-retellCompose' },
-        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabel') : t('retell.yourExplanation')),
+        h('label', { className:'sb-small sb-muted', htmlFor:`sb-retell-input-${session.id}` }, attempts.length === 0 ? t('retell.promptLabelFor', { title:nodeTitle }) : t('retell.yourExplanation')),
         h('textarea', {
           id:`sb-retell-input-${session.id}`, className:'sb-textarea sb-retellTextarea', value:draft,
           maxLength:LIMITS.maxRetellAnswer, placeholder:attempts.length === 0 ? t('retell.placeholder') : t('retell.followUpPlaceholder'),
