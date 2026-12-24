@@ -6,288 +6,328 @@
   },
   "regions": [
     {
-      "id": "brand",
+      "id": "hero",
       "box": [
-        76,
-        36,
-        479,
-        87
+        86,
+        42,
+        1206,
+        286
       ]
     },
     {
-      "id": "status",
+      "id": "featurePill",
       "box": [
-        1117,
-        36,
-        1524,
-        81
+        1236.44,
+        69,
+        1515,
+        117
       ]
     },
     {
-      "id": "headline",
+      "id": "card1",
       "box": [
-        70,
-        138,
-        773,
-        451
+        106,
+        328,
+        472,
+        748
       ]
     },
     {
-      "id": "subtitle",
+      "id": "card2",
       "box": [
-        76,
-        494,
-        763,
-        676
+        562,
+        328,
+        976,
+        748
       ]
     },
     {
-      "id": "footer",
+      "id": "card3",
       "box": [
-        78,
-        771,
-        800,
-        860
+        1066,
+        328,
+        1494,
+        748
+      ]
+    },
+    {
+      "id": "trust",
+      "box": [
+        98,
+        822,
+        920.23,
+        856
       ]
     },
     {
       "id": "author",
       "box": [
-        1172,
-        812,
-        1524,
-        865
-      ]
-    },
-    {
-      "id": "paper",
-      "box": [
-        861,
-        125,
-        1504,
-        784
+        1208.11,
+        825,
+        1502,
+        855
       ]
     }
   ],
   "texts": [
     {
       "text": "dsh-plugin-study-buddy",
-      "region": "brand",
+      "region": "hero",
       "box": [
-        88.0,
-        48.0,
-        466.25,
-        74.5
+        96,
+        56,
+        429.27,
+        87.25
       ]
     },
     {
-      "text": "FUNCTIONAL ILLUSTRATION",
-      "region": "status",
+      "text": "Study Buddy",
+      "region": "hero",
       "box": [
-        1129.4,
-        48.0,
-        1512.0,
-        68.5
+        88,
+        100,
+        667.72,
+        197.75
       ]
     },
     {
-      "text": "Study Buddy.",
-      "region": "headline",
+      "text": "Read together · Write from memory · One focused follow-up · Your call",
+      "region": "hero",
       "box": [
-        82.0,
-        150.0,
-        689.1,
-        247.0
+        96,
+        219,
+        962.38,
+        252.75
       ]
     },
     {
-      "text": "One follow-up.",
-      "region": "headline",
+      "text": "Feature illustration",
+      "region": "featurePill",
       "box": [
-        82.0,
-        256.0,
-        760.8,
-        353.0
+        1290.44,
+        81,
+        1495,
+        105
       ]
     },
     {
-      "text": "Your call.",
-      "region": "headline",
+      "text": "Read together",
+      "region": "card1",
       "box": [
-        82.0,
-        364.0,
-        525.9,
-        438.5
+        140,
+        338,
+        354.25,
+        377.59
       ]
     },
     {
-      "text": "Close the source. Write your explanation.",
-      "region": "subtitle",
+      "text": "Read by chapter. Pause to close.",
+      "region": "card1",
       "box": [
-        89.0,
-        506.0,
-        736.5,
-        539.5
+        121,
+        395,
+        409.78,
+        422
       ]
     },
     {
-      "text": "The examiner asks one focused follow-up.",
-      "region": "subtitle",
+      "text": "Synthetic example",
+      "region": "card1",
       "box": [
-        89.0,
-        562.0,
-        750.95,
-        596.5
+        154,
+        481,
+        426,
+        501.39
       ]
     },
     {
-      "text": "You decide: note the gap, or ignore it.",
-      "region": "subtitle",
+      "text": "Why does a pressure",
+      "region": "card1",
       "box": [
-        88.5,
-        629.5,
-        693.9,
-        664.0
+        154,
+        512.39,
+        426,
+        540.11
       ]
     },
     {
-      "text": "Study Buddy functional illustration · synthetic example.",
-      "region": "footer",
+      "text": "cooker cook faster?",
+      "region": "card1",
       "box": [
-        90.0,
-        783.0,
-        788.0,
-        810.0
+        154,
+        540.11,
+        426,
+        567.83
       ]
     },
     {
-      "text": "Not a UI screenshot or real model output.",
-      "region": "footer",
+      "text": "Your explanation",
+      "region": "card2",
       "box": [
-        90.0,
+        575,
+        337,
+        822.22,
+        375.39
+      ]
+    },
+    {
+      "text": "Close the source. Write from memory.",
+      "region": "card2",
+      "box": [
+        576,
+        394,
+        919.61,
+        421
+      ]
+    },
+    {
+      "text": "Synthetic example",
+      "region": "card2",
+      "box": [
+        593.82,
+        465.42,
+        938.16,
+        492.42
+      ]
+    },
+    {
+      "text": "A pressure cooker seals in steam.",
+      "region": "card2",
+      "box": [
+        594.55,
+        500.58,
+        931.29,
+        538.2
+      ]
+    },
+    {
+      "text": "Pressure builds inside,",
+      "region": "card2",
+      "box": [
+        595.45,
+        545.89,
         821.5,
-        593.0,
-        847.5
+        581.2
+      ]
+    },
+    {
+      "text": "so the food cooks faster.",
+      "region": "card2",
+      "box": [
+        596.35,
+        588.38,
+        846.22,
+        624.19
+      ]
+    },
+    {
+      "text": "One focused follow-up",
+      "region": "card3",
+      "box": [
+        1100,
+        338,
+        1400.88,
+        372.8
+      ]
+    },
+    {
+      "text": "Grounded in the current source.",
+      "region": "card3",
+      "box": [
+        1081,
+        395,
+        1370.11,
+        422
+      ]
+    },
+    {
+      "text": "EXAMINER",
+      "region": "card3",
+      "box": [
+        1138,
+        472.7,
+        1235.28,
+        494.3
+      ]
+    },
+    {
+      "text": "SYNTHETIC EXAMPLE",
+      "region": "card3",
+      "box": [
+        1309.78,
+        476.5,
+        1450,
+        490.5
+      ]
+    },
+    {
+      "text": "Why does higher pressure",
+      "region": "card3",
+      "box": [
+        1102,
+        510,
+        1460,
+        546.17
+      ]
+    },
+    {
+      "text": "cook food faster?",
+      "region": "card3",
+      "box": [
+        1102,
+        546.17,
+        1460,
+        582.34
+      ]
+    },
+    {
+      "text": "Your call",
+      "region": "card3",
+      "box": [
+        1083,
+        653,
+        1162.88,
+        677
+      ]
+    },
+    {
+      "text": "Note it",
+      "region": "card3",
+      "box": [
+        1127,
+        699,
+        1192.55,
+        719
+      ]
+    },
+    {
+      "text": "Ignore it",
+      "region": "card3",
+      "box": [
+        1245.55,
+        699,
+        1326.28,
+        719
+      ]
+    },
+    {
+      "text": "Feedback is advisory · You confirm gaps · Roles change presentation only",
+      "region": "trust",
+      "box": [
+        152,
+        828,
+        905.23,
+        850
       ]
     },
     {
       "text": "By Liya · @feverZHONG",
       "region": "author",
       "box": [
-        1184.5,
-        824.0,
-        1512.0,
-        852.5
-      ]
-    },
-    {
-      "text": "SYNTHETIC EXAMPLE  ·  PRESSURE COOKING",
-      "region": "paper",
-      "box": [
-        877.11,
-        140.11,
-        1461.19,
-        172.56
-      ]
-    },
-    {
-      "text": "Your explanation",
-      "region": "paper",
-      "box": [
-        876.16,
-        191.03,
-        1227.08,
-        243.08
-      ]
-    },
-    {
-      "text": "A pressure cooker seals in steam.",
-      "region": "paper",
-      "box": [
-        878.55,
-        267.02,
-        1488.81,
-        321.05
-      ]
-    },
-    {
-      "text": "Pressure builds inside,",
-      "region": "paper",
-      "box": [
-        883.18,
-        342.51,
-        1294.95,
-        389.96
-      ]
-    },
-    {
-      "text": "so the food cooks faster.",
-      "region": "paper",
-      "box": [
-        885.32,
-        412.89,
-        1322.63,
-        462.93
-      ]
-    },
-    {
-      "text": "EXAMINER  ·  ONE FOCUSED FOLLOW-UP",
-      "region": "paper",
-      "box": [
-        887.38,
-        499.23,
-        1460.27,
-        533.41
-      ]
-    },
-    {
-      "text": "Why does higher pressure",
-      "region": "paper",
-      "box": [
-        888.64,
-        555.64,
-        1378.45,
-        607.89
-      ]
-    },
-    {
-      "text": "cook food faster?",
-      "region": "paper",
-      "box": [
-        890.02,
-        619.52,
-        1210.88,
-        667.88
-      ]
-    },
-    {
-      "text": "YOUR CONFIRMATION",
-      "region": "paper",
-      "box": [
-        890.81,
-        675.61,
-        1207.12,
-        704.38
-      ]
-    },
-    {
-      "text": "I'll note this gap.",
-      "region": "paper",
-      "box": [
-        891.25,
-        715.95,
-        1236.7,
-        768.87
-      ]
-    },
-    {
-      "text": "(or ignore it)",
-      "region": "paper",
-      "box": [
-        1259.86,
-        720.52,
-        1428.48,
-        752.89
+        1242.11,
+        829,
+        1487,
+        851
       ]
     }
   ]
