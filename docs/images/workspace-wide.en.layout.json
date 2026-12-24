@@ -46,7 +46,7 @@
       "box": [
         78,
         771,
-        643,
+        800,
         860
       ]
     },
@@ -91,13 +91,13 @@
       ]
     },
     {
-      "text": "Your words.",
+      "text": "Study Buddy.",
       "region": "headline",
       "box": [
         82.0,
         150.0,
-        642.0,
-        224.5
+        689.1,
+        247.0
       ]
     },
     {
@@ -151,12 +151,12 @@
       ]
     },
     {
-      "text": "Functional illustration · synthetic example.",
+      "text": "Study Buddy functional illustration · synthetic example.",
       "region": "footer",
       "box": [
         90.0,
-        783.5,
-        630.3,
+        783.0,
+        788.0,
         810.0
       ]
     },
