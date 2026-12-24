@@ -10,7 +10,7 @@ A reading and closed-book retelling plugin for the DeepSeek Harness (DSH) WebUI.
 
 ## Feature illustration
 
-![Study Buddy feature illustration: close the book, retell it in your own words, and get one focused follow-up](docs/images/feature-overview.en.png)
+![Study Buddy feature illustration: write your explanation, receive one focused follow-up, and decide whether to keep the gap](docs/images/feature-overview.en.png)
 
 *Illustration, not an actual UI screenshot; the installed DSH panel and colours are the current reference.*
 

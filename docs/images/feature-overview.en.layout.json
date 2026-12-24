@@ -19,7 +19,7 @@
       "box": [
         70,
         122,
-        810,
+        822,
         412
       ]
     },
@@ -27,27 +27,36 @@
       "id": "subtitle",
       "box": [
         72,
-        428,
+        426,
         810,
-        552
+        548
       ]
     },
     {
-      "id": "bubble",
+      "id": "sheet",
       "box": [
-        1129.0,
-        178,
-        1452,
-        366
+        892,
+        208,
+        1254,
+        266
       ]
     },
     {
-      "id": "focus",
+      "id": "noteTop",
       "box": [
-        1164.0,
-        325,
-        1417.0,
-        366
+        1202,
+        188,
+        1454,
+        238
+      ]
+    },
+    {
+      "id": "noteBottom",
+      "box": [
+        1202,
+        242,
+        1454,
+        292
       ]
     },
     {
@@ -55,23 +64,32 @@
       "box": [
         102,
         720,
-        296.9921875,
+        323.5,
         762
       ]
     },
     {
       "id": "step2",
       "box": [
-        657.2421875,
+        495.01041666666663,
         720,
-        878.7421875,
+        688.0104166666666,
         762
       ]
     },
     {
       "id": "step3",
       "box": [
-        1238.9921875,
+        859.5208333333333,
+        720,
+        1148.5208333333333,
+        762
+      ]
+    },
+    {
+      "id": "step4",
+      "box": [
+        1320.03125,
         720,
         1498.0,
         762
@@ -89,7 +107,7 @@
     {
       "id": "author",
       "box": [
-        1253.5,
+        1242.5,
         821,
         1498,
         855
@@ -108,103 +126,113 @@
       ]
     },
     {
-      "text": "Close the book.",
+      "text": "Retell first.",
       "region": "headline",
       "box": [
         88.0,
-        189.0,
-        763.5,
-        261.0
+        190.5,
+        477.0,
+        251.5
       ]
     },
     {
-      "text": "Tell it back.",
+      "text": "Then one question.",
       "region": "headline",
       "box": [
         88.0,
-        299.0,
-        581.0,
-        371.0
+        289.5,
+        784.0,
+        367.0
       ]
     },
     {
-      "text": "A cold retell. One focused follow-up.",
+      "text": "Close the book and write your explanation.",
       "region": "subtitle",
       "box": [
         90.0,
-        448.0,
-        571.5,
-        477.5
+        448.5,
+        655.0,
+        478.0
       ]
     },
     {
-      "text": "Gaps stay yours to confirm.",
+      "text": "The examiner asks one focused follow-up.",
       "region": "subtitle",
       "box": [
         90.0,
         496.0,
-        448.5,
-        526.0
+        642.5,
+        525.5
       ]
     },
     {
-      "text": "In your own",
-      "region": "bubble",
+      "text": "Your explanation",
+      "region": "sheet",
       "box": [
-        1177.0,
-        208.0,
-        1404.5,
-        247.5
-      ]
-    },
-    {
-      "text": "words.",
-      "region": "bubble",
-      "box": [
-        1227.5,
-        260.5,
-        1353.5,
-        292.0
+        901.0,
+        229.5,
+        1110.5,
+        255.5
       ]
     },
     {
       "text": "One focused follow-up",
-      "region": "focus",
+      "region": "noteTop",
       "box": [
-        1176.0,
-        333.5,
-        1405.0,
-        355.0
+        1204.0,
+        200.5,
+        1443.0,
+        223.5
       ]
     },
     {
-      "text": "Read to a rest",
-      "region": "step1",
+      "text": "From this point’s source",
+      "region": "noteBottom",
       "box": [
-        139.0,
-        733.0,
-        284.0,
-        750.5
+        1204.0,
+        252.0,
+        1428.0,
+        273.0
       ]
     },
     {
       "text": "Close the source",
-      "region": "step2",
+      "region": "step1",
       "box": [
-        694.0,
+        139.0,
         733.0,
-        865.5,
+        310.5,
         750.5
       ]
     },
     {
-      "text": "Retell from memory",
+      "text": "Write it down",
+      "region": "step2",
+      "box": [
+        532.0,
+        733.0,
+        675.0,
+        750.5
+      ]
+    },
+    {
+      "text": "One focused follow-up",
       "region": "step3",
       "box": [
-        1276.0,
+        896.5,
         733.0,
-        1485.5,
+        1135.5,
         756.0
+      ]
+    },
+    {
+      "text": "You confirm",
+      "region": "step4",
+      "box": [
+        1357.0,
+        733.0,
+        1485.0,
+        750.5
       ]
     },
     {
@@ -212,19 +240,19 @@
       "region": "disclaimer",
       "box": [
         88.0,
-        837.0,
-        472.5,
-        854.0
+        837.5,
+        490.5,
+        855.0
       ]
     },
     {
       "text": "By Liya · @feverZHONG",
       "region": "author",
       "box": [
-        1261.5,
+        1250.0,
         830.0,
-        1490.0,
-        852.0
+        1489.5,
+        853.0
       ]
     }
   ]

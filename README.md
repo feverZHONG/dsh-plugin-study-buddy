@@ -10,7 +10,7 @@ DeepSeek Harness（DSH）WebUI 的阅读与脱稿反讲插件。读到停点后�
 
 ## 效果图
 
-![学习搭子功能示意：合上书后脱稿反讲，用自己的话讲清，并只追一个关键问题](docs/images/feature-overview.png)
+![学习搭子功能示意：合上资料，写下自己的解释；考官只追一个关键缺口，是否记下由你确认](docs/images/feature-overview.png)
 
 *功能示意图，非实际界面截图；实际界面和配色以安装后的 DSH 为准。*
 
