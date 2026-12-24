@@ -10,7 +10,7 @@ A reading and closed-book retelling plugin for the DeepSeek Harness (DSH) WebUI.
 
 ## Feature illustration
 
-![Study Buddy functional illustration: a synthetic pressure-cooker explanation with one reasoning gap circled, one examiner follow-up, and the learner choosing whether to note it](docs/images/feature-overview.en.png)
+![Study Buddy functional illustration: a synthetic pressure-cooker explanation with one reasoning gap circled, one examiner follow-up, and the learner choosing whether to note it](docs/images/workspace-wide.en.png)
 
 *Functional illustration, not an actual UI screenshot. The pressure-cooker example and its follow-up are synthetic—not real model output. Examiner feedback is advisory; you decide what to keep. The installed DSH panel and colours are the current reference.*
 

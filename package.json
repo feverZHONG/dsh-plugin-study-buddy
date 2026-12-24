@@ -34,8 +34,7 @@
     "locale/*.json",
     "icon.svg",
     "docs/*.md",
-    "docs/images/feature-overview.png",
-    "docs/images/feature-overview.en.png",
+    "docs/images/workspace-wide.png",
     "README.md",
     "LICENSE",
     "LICENSE-DOCS"
