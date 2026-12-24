@@ -2,11 +2,15 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A reading and closed-book retelling plugin for the DeepSeek Harness (DSH) WebUI. Read to a resting point, close the book, explain it in your own words, then let an examiner follow up against the source. Keep only the gaps you accept and verify them later with a cold retell that shows no hints. The plugin runs inside a DSH main panel: no separate website and no plugin-managed API key.
+A learning companion plugin for the DeepSeek Harness (DSH) WebUI. Study Buddy reads with you, closes the book, and lets you write the explanation in your own words. A fixed examiner stays grounded in the current source and asks one focused follow-up; you decide which gaps are worth keeping. The plugin runs inside a DSH main panel, with no separate website or plugin-managed API key.
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.1 (2026-12-24), README subtraction**: the README is now a product guide rather than an implementation manual. Core capabilities, quick start, data boundaries, the documentation index, and development entry points remain; repeated feature detail and the internal test inventory are removed. Headings, links, tables, code fences, the screenshot, and language switching are kept. Runtime behavior is unchanged from v1.7.0, including the built-in role workshop.
+> **v1.7.2 (2026-12-25), Study Buddy positioning**: brings “Study Buddy is the core of this plugin” to the top of both READMEs, adds a short standalone section, and updates the related descriptions; replaces the feature artwork with a clearly labelled functional illustration. Runtime behavior is unchanged from v1.7.1, including the built-in role workshop, closed-book retell, misconception notebook, and study archive.
+
+## What is Study Buddy?
+
+**Study Buddy is the core of this plugin.** It is not a question bank or an answer generator. It is the companion that reads with you, closes the book, lets you put your understanding in writing, and helps you keep what you have not yet explained clearly. Reading, closed-book retell, the misconception notebook, the study archive, the role workshop, and follow-up rehearsal are all capabilities of this one Study Buddy. Roles change presentation and companionship only; they never change grading, evidence, or who confirms a gap.
 
 ## Feature illustration
 

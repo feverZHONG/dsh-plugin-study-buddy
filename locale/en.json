@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Study buddy",
-    "description": "Read a story as pages with resting points, close it, retell, then let a sourced AI examiner follow up. The companion can be pure or a reading coach, and mentor context is configurable. Feedback cards can voice the same validated examiner reference naturally in a character's style while keeping the neutral structured basis, with grading and evidence rules fixed. The active follow-up workspace adapts into examiner-left/you-right lanes or one conversation, with each side clearly placed. After a round, open follow-up rehearsal for practice that never counts as evidence. Keeps the misconception notebook, immediate and 24h+ delayed variant verification, a checked restorable local archive, and bundled bilingual course r5."
+    "title": "Study Buddy",
+    "description": "Study Buddy is your learning companion in DSH: read by original chapter, close the book, write your explanation, and let a fixed examiner give source-grounded feedback and one focused follow-up. You decide which gaps to keep. Customize local companion, mentor, and examiner presentation roles without changing grading or evidence. Includes follow-up rehearsal, a misconception notebook, immediate and 24h+ delayed variant verification, a checked local study archive, and bundled bilingual course r5."
   }
 }
