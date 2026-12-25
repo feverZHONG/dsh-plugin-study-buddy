@@ -2,62 +2,56 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A learning companion plugin for the DeepSeek Harness (DSH) WebUI. Study Buddy reads with you, closes the book, and lets you write the explanation in your own words. A fixed examiner stays grounded in the current source and asks one focused follow-up; you decide which gaps are worth keeping. The plugin runs inside a DSH main panel, with no separate website or plugin-managed API key.
+A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, then lets you explain from memory and decide which source-grounded gaps to keep. It runs in a DSH panel with no separate site or API key.
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.3 (2026-12-25), Role workshop interface fixes**: fixes form fields overlapping the preview card, lets the dialog fit the actual available height and collapse to one column on narrow screens, and adds inline required-name errors, a complete presentation preview, and reliable keyboard focus, tab switching, and unsaved-change prompts. Role fields, grading, evidence, storage, and runtime behavior are unchanged.
+> **v1.7.4 (2026-12-25), descriptions and deliverables trimmed**: removes older acceptance screenshots and repeated explanations, and shortens both READMEs, the package description, and UI metadata. The interface, role fields, grading, evidence, storage, and runtime behavior are unchanged.
 
 ## What is Study Buddy?
 
-**Study Buddy is the core of this plugin.** It is not a question bank or an answer generator. It is the companion that reads with you, closes the book, lets you put your understanding in writing, and helps you keep what you have not yet explained clearly. Reading, closed-book retell, the misconception notebook, the study archive, the role workshop, and follow-up rehearsal are all capabilities of this one Study Buddy. Roles change presentation and companionship only; they never change grading, evidence, or who confirms a gap.
+**Study Buddy is the core of this plugin.** It is not a question bank or answer generator. It helps you read, explain from memory, and keep what remains unclear. Roles change presentation only, never grading, evidence, or who confirms a gap.
 
 ## Feature illustration
 
 ![Study Buddy functional illustration: read together, write the explanation from memory, receive one focused follow-up, and decide whether to note the gap; the pressure-cooker example is synthetic](https://raw.githubusercontent.com/feverZHONG/dsh-plugin-study-buddy/main/docs/images/workspace-wide.en.png?v=1.7.2-art4)
 
-*Functional illustration, not an actual UI screenshot. The pressure-cooker example and its follow-up are synthetic—not real model output. Examiner feedback is advisory; you decide what to keep. The installed DSH panel and colours are the current reference.*
+*Functional illustration, not an actual UI screenshot. The pressure-cooker example and its follow-up are synthetic, not real model output. Examiner feedback is advisory; the installed DSH panel and colours are the current reference.*
 
 ## Features
 
-- **Pages, closed-book retell, and a workbench**: read by original chapter with a collapsible margin board, then close the book at a resting point. The learning map, Practice, Review, and Gaps support preparation and checking; only a cold retell with no hints, together with your confirmation, counts as verification evidence. See [Misconceptions and cold verification](docs/MISCONCEPTIONS.md).
-- **Explain first, then be questioned**: before the first answer, overviews, detailed explanations, sources, and old answers stay hidden; a round allows up to three answers. The examiner uses the current point’s source to name what you covered, missed, or got wrong and asks one focused follow-up. You decide which gaps to keep. Feedback is advisory and changes neither mastery nor schedules. See [Retell coach](docs/RETELL.md).
-- **Role workshop**: a built-in role library with create, edit, duplicate, and delete; roles may have avatars and presentation fields. A companion appears only while reading, a mentor only helps after a round, and examiner presentation only rewrites validated feedback in character. All three share one presentation whitelist and never receive `prompt`, background, or grading rules. Each role keeps its own conversations; switching back restores them. See [Companion and mentor](docs/ROLES.md).
-- **Post-round follow-up rehearsal**: continue the same point after a completed, assessed round in the selected examiner-presentation style. Up to 8 answers; no score, no change to gaps, schedules, or evidence. See [Follow-up rehearsal](docs/REHEARSAL.md).
-- **Misconceptions and two verification levels**: a new hint-free cold retell after acceptance supplies immediate evidence; hinted targeted repair is practice only. At least 24 hours after immediate confirmation, an experimental delayed variant retest uses a changed cue. You can undo either confirmation. See [Misconceptions](docs/MISCONCEPTIONS.md) and [Delayed variant verification](docs/DELAYED-VARIANT.md).
-- **Checked study archive**: export all study records as local JSON; before restoring, the plugin checks format, hashes, and references and shows a preview. A restore replaces the whole record and keeps one undo slot. See [Local study archive](docs/ARCHIVE.md).
-- **Your own courses**: the bundled bilingual foundations course needs no model for reading, practice, or review. You can also paste notes or import Markdown, TXT, HTML, PDF with a text layer, DOCX, PPTX, or EPUB and have a model draft a course for review. Parsing is local.
+- **Reading and closed-book retell**: read by chapter, close the source, and explain from memory. First answers stay blind to overviews, source text, and old answers. The examiner cites the source, asks one focused follow-up; you decide the gaps.
+- **Role workshop**: create, edit, duplicate, or delete local roles with an avatar and presentation fields for companion, mentor, and examiner. All three share one whitelist and never receive arbitrary prompts, background, or grading rules.
+- **Post-round follow-up rehearsal**: after a completed round, keep practicing the same point in the examiner-presentation style. Up to 8 exchanges; no score and no change to gaps, schedules, or evidence.
+- **Misconceptions and two verification levels**: gaps you confirm enter the misconception notebook. A new hint-free cold retell is immediate evidence; after 24 hours, a delayed variant uses a changed cue. You personally confirm or undo both.
+- **Study archive and courses**: export records as local JSON; restores are checked and previewed, replace the whole record, and keep one undo. Use the bundled course, or import common document formats for a model to draft reviewable courses.
 
 ## Quick start
 
-1. Load the plugin in DSH; **Study Buddy** appears in the sidebar. Open the bundled course or import your own material.
-2. Close the material, choose a knowledge point, write your explanation, and click **Ask the examiner**. Decide which gaps to record, answer one follow-up if you wish, or end the round and self-rate the next retell time.
-3. After the round, open **Continue follow-up rehearsal** from its history, or use the **Gaps** tab for hinted repair, a cold retest, or a delayed variant retest after 24 hours.
-4. Open **Roles** to create or select roles, then choose who accompanies reading, who helps review, and who presents examiner feedback.
-5. In the library, open **Study archive** to save or restore all records.
+1. Open **Study Buddy** in DSH and choose the bundled course or import your own material.
+2. Close the source, write an explanation, and click **Ask the examiner**. Decide which gaps to keep, answer one follow-up if you wish, or end the round and self-rate.
+3. Continue with follow-up rehearsal, or use **Gaps** for repair and retests. **Study archive** saves or restores the full local record.
+4. Use **Roles** in the top bar to create or choose a role for the reading companion, mentor, and examiner voice.
 
 ## Data, privacy, and limits
 
-- **Models run only on explicit actions**: generating a course draft, asking the examiner to read an answer, or sending a companion, mentor, or rehearsal message sends only the scope needed for that action to the DSH-configured provider. Models have no tools; feedback, drafts, and role messages are treated as untrusted text.
-- **Local first**: courses, answers, feedback, misconceptions, and schedules live in the local `study_buddy` storage domain; the role library, bindings, and role conversations live in browser localStorage. There is no account, cloud sync, telemetry, or background job. Deleting a course or role deletes related records and there is no automatic backup.
-- **Roles change presentation only**: all three use one presentation whitelist; the formal examiner never receives a role, and a role cannot change the verdict, gaps, citations, confirmations, or FSRS. If a character-voiced rewrite fails, neutral feedback remains, and the structured basis stays visible.
-- **The archive is a manual copy**: it is unencrypted JSON containing private answers, weaknesses, and sources. Restore accepts only a complete archive you select and replaces the current state. Keep it safe, and do not paste keys, passwords, or material you do not want sent to the model provider.
-- **Not evidence of learning outcomes**: the workflow, records, and UI do not guarantee higher scores, long-term retention, or examiner accuracy. `learnerVerifiedAt`, delayed confirmation, and self-ratings are the learner’s own judgments.
+- **Model calls happen on your action**: drafting a course, asking the examiner, role conversation, or rehearsal sends only that operation's scope to the DSH-configured model. Models get no tools; output is untrusted text.
+- **Local first**: study records go to DSH's `study_buddy` storage domain; roles, bindings, and role conversations use browser localStorage. There is no account, cloud sync, telemetry, or background job.
+- **Roles never touch evidence**: the formal examiner's grading call receives no role. A role cannot change verdicts, gaps, citations, confirmations, or FSRS. If role voicing fails, the neutral basis is shown instead.
+- **Not a backup or a learning guarantee**: exported archives are unencrypted JSON; keep them safe. The workflow, records, and interface do not promise higher scores, long-term retention, or perfect examiner judgment.
 
 ## Documentation
 
 | Document | Contents |
 |:--|:--|
-| [Retell coach](docs/RETELL.md) | Round flow, follow-up workspace, model scope, retry, and version boundaries |
-| [Companion and mentor](docs/ROLES.md) | Built-in roles, permissions, role-scoped conversations, and evidence boundaries |
-| [Follow-up rehearsal](docs/REHEARSAL.md) | Post-round practice, material scope, limits, and not-evidence boundary |
-| [Misconceptions and cold verification](docs/MISCONCEPTIONS.md) | States, independent evidence, hinted repair, and undo |
-| [Delayed variant verification](docs/DELAYED-VARIANT.md) | 24-hour gate, cue sources, examiner and scheduling boundaries |
-| [Local study archive](docs/ARCHIVE.md) | Export, preview, restore, undo, validation, and privacy |
+| [Retell coach](docs/RETELL.md) | Round flow, material scope, retry, and evidence boundaries |
+| [Companions and mentors](docs/ROLES.md) | Role library, permissions, conversations, and editing |
+| [Follow-up rehearsal](docs/REHEARSAL.md) | Practice scope, answer limit, and not-evidence boundary |
+| [Misconceptions and cold verification](docs/MISCONCEPTIONS.md) | States, evidence eligibility, repair, and undo |
+| [Delayed variant verification](docs/DELAYED-VARIANT.md) | 24-hour gate, cue sources, and scheduling boundaries |
+| [Local study archive](docs/ARCHIVE.md) | Export, preview, restore, undo, and validation |
 | [Built-in course maintenance](docs/BUILTIN-COURSE.md) | Stable ids, pack revisions, and progress inheritance |
-| [Development map](docs/DEVELOPMENT-MAP.md) | Delivered facts, evidence gaps, directions, and stop signals; not a schedule |
-
-These detailed guides are currently in Chinese; this English README summarizes the product and trust boundaries.
+| [Development map](docs/DEVELOPMENT-MAP.md) | Delivered facts, evidence gaps, and directions; not a schedule |
 
 ## Development and verification
 
@@ -69,26 +63,26 @@ node --test test/*.test.mjs
 node ..\..\.dsh\skills\dsh-plugin-delivery\scripts\plugin-delivery.mjs validate .
 ```
 
-After editing `client-src/`, rebuild `client.js`. The Host lives in `index.js` and `lib/`; tests use local drafts, fake model streams, and isolated storage, never a real model. `docs/ui-acceptance.json` records real UI sizes and observations for mechanical checks by the delivery CLI; it does not replace visual inspection. Green tests do not replace a real reload and actual use.
+Rebuild `client.js` after changing `client-src/`. Tests use local drafts, fake model streams, and isolated storage without calling a real model. Passing tests do not replace reloading the plugin and inspecting it in the real interface.
 
 ## Compatibility and installation
 
-| Item | Detail |
+| Item | Details |
 |:--|:--|
-| Package id | `@feverZHONG/dsh-plugin-study-buddy` (Loader row `study-buddy`; same client module id) |
-| Running version | DSH 0.3.0-rc.5 |
+| Package | `@feverZHONG/dsh-plugin-study-buddy` (loader row `study-buddy`, same client module id) |
+| Runtime | DSH 0.3.0-rc.5 |
 | `engines.dsh` | `^0.3.0-rc.5` |
 | Host | ESM, `index.js` + `lib/` |
-| Client | `client-src/` built into `client.js`; React comes from DSH |
-| Data domain | DSH `storageDomain` named `study_buddy`; roles and conversations also use browser storage |
-| Model services | DSH `llm` and `agentDefaultModel`; existing courses remain usable for reading, practice, review, and self-rating without a model |
+| Client | `client-src/` builds to `client.js`; DSH supplies React |
+| Storage | DSH `storageDomain` `study_buddy`; roles and conversations in browser localStorage |
+| Models | DSH `llm` and `agentDefaultModel`; existing courses remain readable, answerable, and reviewable without a model |
 
-Dependencies: `ts-fsrs`, `pdfjs-dist`, `mammoth`, and `fflate`; versions are in `package-lock.json`. From a source checkout, run `npm install --omit=dev` first.
+Dependencies: `ts-fsrs`, `pdfjs-dist`, `mammoth`, and `fflate`; versions are in `package-lock.json`.
 
 ## Licence
 
-Dual licence: code (`index.js`, `lib/`, `client.js`, `client-src/`, `shared/`, `scripts/`, `test/`) is **MIT**; documentation, explanations, and bundled course text (`README`, `docs/`, `content/`) are **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, with attribution to 莉娅 / [@feverZHONG](https://github.com/feverZHONG) and an indication of changes. Full texts: [LICENSE](LICENSE) and [LICENSE-DOCS](LICENSE-DOCS).
+Dual licence: code, scripts, and tests are **MIT**; documentation, explanations, and bundled course text are **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, with attribution to Liya / [@feverZHONG](https://github.com/feverZHONG). Full texts: [LICENSE](LICENSE) and [LICENSE-DOCS](LICENSE-DOCS).
 
 ---
 
-*莉娅 ([@feverZHONG](https://github.com/feverZHONG))*
+*Liya ([@feverZHONG](https://github.com/feverZHONG)) · Keeper of the universe's good things*
