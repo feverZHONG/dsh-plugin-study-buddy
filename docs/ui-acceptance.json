@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "checkedAt": "2026-12-24T23:15:00+08:00",
+  "checkedAt": "2026-12-25T12:30:00+08:00",
   "dshVersion": "0.3.0-rc.5",
-  "notes": "v1.7.0 role-workshop evidence from the real DSH 0.3.0-rc.5 desktop UI: existing workbench roles were migrated into local copies, a temporary role with an uploaded avatar and all presentation fields was created, assigned, used for a live companion conversation, switched away and back (separate then restored threads), and deleted; a temporary synthetic course was deleted afterwards. The user-owned and built-in courses and learning evidence were not edited. Retained retell-dialogue, narrow retell dock, and rehearsal captures are from the current v1.5.1/v1.5.0 UI line. Superseded captures and old multi-version acceptance claims were removed; see docs/ROLES.md and the development map for the current matrix. These are manual visual observations plus unit-tested pure helpers, not an automated pixel-diff or a learning-effect claim.",
+  "notes": "v1.7.3 role-workshop editor correction from the real DSH 0.3.0-rc.5 desktop UI: wide, 1094x899 regular, 728x884 narrow, and the smallest window height the desktop allowed (1094x751). A synthetic temporary draft filled every presentation field to check that the preview reflects it; the draft was discarded. A separate named temporary role was saved and deleted, and the existing roles and bindings were left in place. Observed: field controls no longer intrude into the preview, the narrow editor stacks the preview below the form, header and footer remain reachable, a blank name puts an inline error beside the field and returns focus there, cancelling unsaved changes keeps the editor open, Tab/Shift+Tab wrap inside the dialog, arrow keys switch tabs, and Escape returns or closes. Chinese copy and the v1.7.3 screenshots were visually inspected; English key parity, preview fallback copy, and long-text wrapping rules are covered by tests, but no English live screenshot was captured. These are manual observations plus unit-tested helpers, not a pixel-diff or a learning-effect claim. Other surfaces retain their earlier v1.5.0/v1.7.0/v1.7.2 evidence.",
   "surfaces": [
     {
       "id": "wide-role-workshop",
       "width": 1806,
       "height": 959,
       "pixelRatio": 1,
-      "state": "v1.7.0 role workshop, Assign tab, wide window with existing migrated custom roles",
+      "state": "v1.7.3 role workshop, Assign tab, wide window with the existing migrated roles",
       "method": "manual",
       "screenshot": "docs/images/acceptance/wide-role-workshop.png",
       "checks": [
-        "The built-in role library owns three assignable slots; the boundary says presentation can change but evidence, grading scope, and confirmation rights cannot.",
-        "Each slot card shows avatar, role name, identity, a usage hint, an explicit Choose/Change action, and an Edit action for a local role.",
-        "Companion mode and mentor context remain separate controls; the page is a scrollable dialog rather than a long dropdown form."
+        "The three assignable slots show avatar, role name, identity, a usage hint, and explicit actions.",
+        "The boundary states that presentation can change but evidence, grading scope, and confirmation rights cannot.",
+        "Companion mode and mentor context remain separate controls; the dialog header and footer stay inside the window."
       ]
     },
     {
@@ -24,39 +24,56 @@
       "width": 1806,
       "height": 959,
       "pixelRatio": 1,
-      "state": "v1.7.0 role editor with avatar upload and live preview, before saving a temporary role",
+      "state": "v1.7.3 new-role editor at wide size, empty display fields and focused display name",
       "method": "manual",
       "screenshot": "docs/images/acceptance/wide-role-editor.png",
       "checks": [
         "Display name, speaking style, identity, forms of address, relationship, surface personality, and catchphrases are editable; there is no system-prompt or background editor.",
-        "A file-picker upload produced a cropped square preview in both the avatar control and the role preview.",
-        "Cancel and Save are visible; missing name is rejected with a message and no partial role is saved."
+        "The form column and the preview card have a clear gutter; input, textarea, and preview borders do not overlap.",
+        "The preview labels itself as presentation data rather than a model reply, and the new-role heading states that display name is required.",
+        "Cancel and Save are visible in the fixed footer, and the display name field is focused."
       ]
     },
     {
-      "id": "wide-retell-dialogue",
-      "width": 1536,
-      "height": 955,
+      "id": "regular-role-editor",
+      "width": 1094,
+      "height": 899,
       "pixelRatio": 1,
-      "state": "v1.5.1 active follow-up retell with examiner lane on the left and learner lane on the right",
+      "state": "v1.7.3 role editor at the reported regular width, with a synthetic temporary draft filling every presentation field (not saved)",
       "method": "manual",
-      "screenshot": "docs/images/acceptance/wide-retell-dialogue.png",
+      "screenshot": "docs/images/acceptance/regular-role-editor.png",
       "checks": [
-        "Examiner feedback and the current single follow-up stay on the left; saved learner answers and the compact composer stay on the right.",
-        "A neutral structured basis remains underneath the character-voiced remarks; grading and citations are not visually replaced by the role voice."
+        "At 1094x899 the form entries end before the preview card begins; the two columns no longer collide.",
+        "The preview reflects display name, identity, both forms of address, relationship, surface personality, speaking style, and catchphrases as they are filled.",
+        "The dialog remains inside the window and its own scroll area carries the remaining fields; the footer actions stay visible."
       ]
     },
     {
-      "id": "wide-rehearsal",
-      "width": 1484,
-      "height": 907,
+      "id": "narrow-role-editor",
+      "width": 728,
+      "height": 884,
       "pixelRatio": 1,
-      "state": "v1.5.0 post-round follow-up rehearsal, labelled practice and not evidence",
+      "state": "v1.7.3 role editor at 728x884, scrolled to the preview beneath the single-column form, with the synthetic draft",
       "method": "manual",
-      "screenshot": "docs/images/acceptance/wide-rehearsal.png",
+      "screenshot": "docs/images/acceptance/narrow-role-editor.png",
       "checks": [
-        "The banner states practice and not evidence, and the thread shows the bounded 0/8 answer counter.",
-        "The rehearsal partner uses the examiner-presentation role but has no grading or scheduling controls."
+        "The editor switches to one column: the form fields use the available width and the preview follows below them.",
+        "All preview rows wrap inside the card, and the closing note remains readable without horizontal scrolling.",
+        "The footer Close and Save actions are not covered by the host floating button."
+      ]
+    },
+    {
+      "id": "short-role-editor",
+      "width": 1094,
+      "height": 751,
+      "pixelRatio": 1,
+      "state": "v1.7.3 new-role editor at the smallest window height the desktop allowed, with focused empty display name",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/short-role-editor.png",
+      "checks": [
+        "The dialog fits inside the available short window instead of using a fixed viewport-height value.",
+        "Header, boundary, editor heading, focused name field, and both footer actions are reachable; the body scrolls to the remaining fields.",
+        "The preview is not clipped independently of the form scroll area."
       ]
     },
     {
@@ -83,6 +100,32 @@
       "checks": [
         "At narrow width the workshop uses full-width single-column cards, a full-width New role action, and its own vertical scroll.",
         "The footer Close action is not covered by the host floating button; the safe right gutter is visible."
+      ]
+    },
+    {
+      "id": "wide-retell-dialogue",
+      "width": 1536,
+      "height": 955,
+      "pixelRatio": 1,
+      "state": "v1.5.1 active follow-up retell with examiner lane on the left and learner lane on the right",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-retell-dialogue.png",
+      "checks": [
+        "Examiner feedback and the current single follow-up stay on the left; saved learner answers and the compact composer stay on the right.",
+        "A neutral structured basis remains underneath the character-voiced remarks; grading and citations are not visually replaced by the role voice."
+      ]
+    },
+    {
+      "id": "wide-rehearsal",
+      "width": 1484,
+      "height": 907,
+      "pixelRatio": 1,
+      "state": "v1.5.0 post-round follow-up rehearsal, labelled practice and not evidence",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-rehearsal.png",
+      "checks": [
+        "The banner states practice and not evidence, and the thread shows the bounded 0/8 answer counter.",
+        "The rehearsal partner uses the examiner-presentation role but has no grading or scheduling controls."
       ]
     },
     {

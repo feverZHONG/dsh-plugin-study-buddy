@@ -1,6 +1,6 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "private": true,
   "type": "module",
   "description": "Study Buddy is a DSH learning companion for reading, closed-book retell with a source-grounded examiner, learner-confirmed misconceptions, a checked local study archive, follow-up rehearsal, and a built-in role workshop.",

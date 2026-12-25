@@ -6,7 +6,7 @@ A learning companion plugin for the DeepSeek Harness (DSH) WebUI. Study Buddy re
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.2 (2026-12-25), Study Buddy positioning**: brings “Study Buddy is the core of this plugin” to the top of both READMEs, adds a short standalone section, and updates the related descriptions; replaces the feature artwork with a clearly labelled functional illustration. Runtime behavior is unchanged from v1.7.1, including the built-in role workshop, closed-book retell, misconception notebook, and study archive.
+> **v1.7.3 (2026-12-25), Role workshop interface fixes**: fixes form fields overlapping the preview card, lets the dialog fit the actual available height and collapse to one column on narrow screens, and adds inline required-name errors, a complete presentation preview, and reliable keyboard focus, tab switching, and unsaved-change prompts. Role fields, grading, evidence, storage, and runtime behavior are unchanged.
 
 ## What is Study Buddy?
 

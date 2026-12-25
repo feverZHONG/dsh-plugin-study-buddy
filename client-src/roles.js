@@ -443,6 +443,25 @@
       return h('span', { className:'sb-roleAvatar sb-roleAvatarFallback', style:{ width:size, height:size, fontSize:Math.max(12, Math.round(size * .42)) }, 'aria-hidden':'true' }, label)
     }
 
+    function rolePreviewLines(role, t) {
+      const text = value => typeof value === 'string' ? value.trim() : ''
+      const lines = []
+      const userAddress = text(role?.userAddress)
+      const selfAddress = text(role?.selfAddress)
+      const addresses = []
+      if (userAddress) addresses.push(t('role.previewAddress', { name:userAddress }))
+      if (selfAddress) addresses.push(t('role.previewSelfAddress', { name:selfAddress }))
+      lines.push({ key:'address', label:t('role.preview.address'), value:addresses.length ? addresses.join(t('role.previewJoin')) : t('role.previewAddressDefault') })
+      const relationship = text(role?.relationship)
+      if (relationship) lines.push({ key:'relationship', label:t('role.preview.relationship'), value:relationship })
+      const personality = text(role?.personalitySurface)
+      if (personality) lines.push({ key:'personality', label:t('role.preview.personality'), value:personality })
+      lines.push({ key:'speech', label:t('role.preview.speech'), value:text(role?.speechStyle) || t('role.previewSpeech') })
+      const catchphrases = text(role?.catchphrases)
+      if (catchphrases) lines.push({ key:'catchphrases', label:t('role.preview.catchphrases'), value:catchphrases })
+      return lines
+    }
+
     function emptyRoleDraft() {
       return { id:'', name:'', avatar:'', userAddress:'', selfAddress:'', identity:'', relationship:'', personalitySurface:'', speechStyle:'', catchphrases:'' }
     }
@@ -460,7 +479,12 @@
       const [editing, setEditing] = useState(null)
       const [original, setOriginal] = useState(null)
       const [notice, setNotice] = useState('')
+      const [nameError, setNameError] = useState('')
       const [busy, setBusy] = useState(false)
+      const modalRef = useRef(null)
+      const bodyRef = useRef(null)
+      const titleRef = useRef(null)
+      const nameInputRef = useRef(null)
       const slotMeta = {
         companion: { title:t('role.companionTitle'), desc:t('role.companionDesc'), neutral:t('role.companionOff') },
         mentor: { title:t('role.mentorTitle'), desc:t('role.mentorDesc'), neutral:t('role.mentorNeutral') },
@@ -476,6 +500,7 @@
       function back() {
         setNotice('')
         if (view === 'edit' && dirty && !window.confirm(t('role.leaveConfirm'))) return
+        setNameError('')
         if (view === 'edit' || view === 'import') setView('library')
         else if (view === 'picker') setView('assign')
       }
@@ -483,10 +508,61 @@
         if (dirty && !window.confirm(t('role.leaveConfirm'))) return
         onClose()
       }
+      useEffect(() => {
+        const opener = document.activeElement
+        return () => {
+          if (!opener || typeof opener.focus !== 'function') return
+          window.requestAnimationFrame(() => {
+            if (opener.isConnected) opener.focus({ preventScroll:true })
+          })
+        }
+      }, [])
+      useEffect(() => {
+        if (bodyRef.current) bodyRef.current.scrollTop = 0
+        if (view === 'edit') nameInputRef.current?.focus({ preventScroll:true })
+        else titleRef.current?.focus({ preventScroll:true })
+      }, [view])
+      useEffect(() => {
+        function handleKeydown(event) {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            if (view === 'edit' || view === 'picker' || view === 'import') back()
+            else close()
+            return
+          }
+          if (event.key !== 'Tab' || !modalRef.current) return
+          const elements = [...modalRef.current.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          )].filter(element => element.offsetParent !== null)
+          if (elements.length === 0) {
+            event.preventDefault()
+            modalRef.current.focus()
+            return
+          }
+          const first = elements[0]
+          const last = elements[elements.length - 1]
+          const active = document.activeElement
+          const activeIndex = elements.indexOf(active)
+          if (activeIndex === -1) {
+            event.preventDefault()
+            const target = event.shiftKey ? last : first
+            target.focus()
+          } else if (event.shiftKey && activeIndex === 0) {
+            event.preventDefault()
+            last.focus()
+          } else if (!event.shiftKey && activeIndex === elements.length - 1) {
+            event.preventDefault()
+            first.focus()
+          }
+        }
+        document.addEventListener('keydown', handleKeydown, true)
+        return () => document.removeEventListener('keydown', handleKeydown, true)
+      }, [view, dirty])
       function newRole() {
         setEditing(emptyRoleDraft())
         setOriginal(null)
         setNotice('')
+        setNameError('')
         setView('edit')
       }
       function editLocal(role) {
@@ -495,11 +571,20 @@
         setEditing(roleDraftFrom(stored))
         setOriginal(roleDraftFrom(stored))
         setNotice('')
+        setNameError('')
         setView('edit')
       }
       function saveEdit() {
         if (busy) return
-        if (!String(editing?.name ?? '').trim()) { setNotice(t('role.nameRequired')); return }
+        if (!String(editing?.name ?? '').trim()) {
+          setNameError(t('role.nameRequired'))
+          window.requestAnimationFrame(() => {
+            nameInputRef.current?.focus()
+            nameInputRef.current?.scrollIntoView({ block:'center' })
+          })
+          return
+        }
+        setNameError('')
         const result = roles.saveRole(editing)
         if (!result?.ok) { setNotice(t(result?.error === 'limit' ? 'role.limitReached' : 'role.saveFailed')); return }
         setNotice(t('role.saved', { name:result.role.name }))
@@ -583,9 +668,25 @@
           mode)
       }
 
-      const tabs = h('div', { className:'sb-roleTabs', role:'tablist', 'aria-label':t('role.title') },
-        h('button', { type:'button', role:'tab', 'aria-selected':view === 'assign', className:classNames('sb-roleTab', view === 'assign' && 'sb-roleTabActive'), onClick:() => { setNotice(''); setView('assign') } }, t('role.tabAssign')),
-        h('button', { type:'button', role:'tab', 'aria-selected':view === 'library', className:classNames('sb-roleTab', view === 'library' && 'sb-roleTabActive'), onClick:() => { setNotice(''); setView('library') } }, t('role.tabLibrary')))
+      const tabNames = ['assign', 'library']
+      const selectTab = name => {
+        setNotice('')
+        setView(name)
+        window.requestAnimationFrame(() => document.getElementById(`sb-role-tab-${name}`)?.focus())
+      }
+      const tabs = h('div', { className:'sb-roleTabs', role:'tablist', 'aria-label':t('role.title'),
+        onKeyDown:event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const currentIndex = tabNames.indexOf(view)
+          const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabNames.length - 1
+            : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + tabNames.length) % tabNames.length
+          selectTab(tabNames[nextIndex])
+        } },
+        ...tabNames.map(name => h('button', { key:name, id:`sb-role-tab-${name}`, type:'button', role:'tab',
+          'aria-selected':view === name, 'aria-controls':`sb-role-panel-${name}`, tabIndex:view === name ? 0 : -1,
+          className:classNames('sb-roleTab', view === name && 'sb-roleTabActive'), onClick:() => selectTab(name) },
+          t(name === 'assign' ? 'role.tabAssign' : 'role.tabLibrary'))))
 
       let body
       if (view === 'edit') {
@@ -595,6 +696,9 @@
             : h('input', { className:'sb-input', type:'text', maxLength:max, value:editing?.[key] ?? '', onChange:event => setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), [key]:event.target.value })) }))
         body = h('div', { className:'sb-roleEditorView' },
           h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backLibrary')}`),
+          h('div', { className:'sb-roleEditorIntro' },
+            h('h3', null, editing?.id ? t('role.editTitle') : t('role.newTitle')),
+            h('p', { className:'sb-roleHint' }, t('role.editHint'))),
           h('div', { className:'sb-roleEditor' },
             h('div', { className:'sb-roleForm' },
               h('div', { className:'sb-roleAvatarEdit' },
@@ -606,7 +710,12 @@
                       onKeyDown:event => { if ((event.key === 'Enter' || event.key === ' ') && !busy) { event.preventDefault(); event.currentTarget.querySelector('input')?.click() } } }, busy ? t('role.avatarWorking') : t('role.avatarChoose'),
                       h('input', { type:'file', accept:'image/png,image/jpeg,image/webp,image/gif', disabled:busy, onChange:event => void pickAvatar(event), style:{ display:'none' } })),
                     editing?.avatar ? h(Btn, { small:true, onClick:() => setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), avatar:'' })) }, t('role.avatarRemove')) : null))),
-              field('name', t('role.field.name'), false, 120),
+              h('label', { className:'sb-field sb-roleField sb-roleNameField' },
+                h('span', { className:'sb-roleFieldLabel' }, t('role.field.name'), h('span', { className:'sb-roleRequired' }, t('role.required'))),
+                h('input', { ref:nameInputRef, id:'sb-role-name', className:'sb-input', type:'text', maxLength:120, required:true,
+                  'aria-required':'true', 'aria-invalid':nameError ? 'true' : 'false', 'aria-describedby':nameError ? 'sb-role-name-error' : undefined,
+                  value:editing?.name ?? '', onChange:event => { setEditing(draft => ({ ...(draft ?? emptyRoleDraft()), name:event.target.value })); if (nameError) setNameError('') } }),
+                nameError ? h('p', { id:'sb-role-name-error', className:'sb-roleFieldError', role:'alert' }, nameError) : null),
               field('speechStyle', t('role.field.speechStyle'), true, 600),
               field('identity', t('role.field.identity'), true, 320),
               h('div', { className:'sb-roleFieldGrid' },
@@ -615,14 +724,15 @@
                 field('relationship', t('role.field.relationship'), false, 320),
                 field('personalitySurface', t('role.field.personalitySurface'), false, 320),
                 field('catchphrases', t('role.field.catchphrases'), false, 320))),
-            h('aside', { className:'sb-rolePreview' },
+            h('aside', { className:'sb-rolePreview', 'aria-label':t('role.preview') },
               h('span', { className:'sb-roleEyebrow' }, t('role.preview')),
               h('div', { className:'sb-rolePreviewIdentity' }, h(PersonaAvatar, { persona:editing, name:editing?.name || '·', size:64 }),
-                h('div', null, h('h3', null, editing?.name || t('role.unnamed')), h('p', { className:'sb-small sb-muted' }, editing?.identity || t('role.previewIdentity')))),
-              h('p', null, editing?.userAddress ? t('role.previewAddress', { name:editing.userAddress }) : t('role.previewAddressDefault')),
-              h('p', { className:'sb-rolePreviewSpeech' }, editing?.speechStyle || t('role.previewSpeech')),
-              editing?.catchphrases ? h('p', { className:'sb-small sb-muted' }, t('role.previewCatchphrase', { text:editing.catchphrases })) : null,
-              h('p', { className:'sb-roleHint' }, t('role.fieldBoundary')))))
+                h('div', { className:'sb-rolePreviewIdentityText' },
+                  h('h3', null, editing?.name?.trim() || t('role.unnamed')),
+                  h('p', { className:'sb-small sb-muted' }, editing?.identity?.trim() || t('role.previewIdentity')))),
+              h('dl', { className:'sb-rolePreviewList' }, rolePreviewLines(editing, t).map(line =>
+                h('div', { key:line.key, className:'sb-rolePreviewRow' }, h('dt', null, line.label), h('dd', null, line.value)))),
+              h('p', { className:'sb-roleHint sb-rolePreviewNote' }, t('role.previewNote')))))
       } else if (view === 'picker') {
         const role = current[slot]
         body = h('div', { className:'sb-rolePickerView' },
@@ -691,18 +801,21 @@
             h('span', { className:'sb-small sb-muted' }, t('role.savedLocally')),
             h(Btn, { small:true, onClick:back }, t('role.back') ))
 
-      return h('div', { className:'sb-roleOverlay', role:'dialog', 'aria-modal':'true', 'aria-label':t('role.title'),
-        onMouseDown:event => { if (event.target === event.currentTarget) close() },
-        onKeyDown:event => { if (event.key === 'Escape') { event.preventDefault(); if (view === 'edit' || view === 'picker' || view === 'import') back(); else close() } } },
-        h('div', { className:'sb-roleModal sb-roleWorkshop' },
+      const isTabView = view === 'assign' || view === 'library'
+      return h('div', { className:'sb-roleOverlay', onMouseDown:event => { if (event.target === event.currentTarget) close() } },
+        h('div', { className:'sb-roleModal sb-roleWorkshop', ref:modalRef, role:'dialog', 'aria-modal':'true',
+          'aria-labelledby':'sb-role-title', 'aria-describedby':'sb-role-lead sb-role-boundary', tabIndex:-1 },
           h('header', { className:'sb-roleHead' },
-            h('div', null, h('div', { className:'sb-kicker' }, t('role.kicker')), h('h2', null, t('role.title')), h('p', { className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, t('role.lead'))),
-            h('button', { type:'button', className:'sb-closeX', onClick:close, 'aria-label':t('common.close'), autoFocus:true }, '×')),
-          h('div', { className:'sb-roleBody' },
-            h('div', { className:'sb-roleBoundary' }, t('role.boundary')),
-            notice ? h('div', { className:'sb-roleNotice', role:'status' }, h('p', null, notice)) : null,
-            view === 'assign' || view === 'library' ? tabs : null,
+            h('div', null, h('div', { className:'sb-kicker' }, t('role.kicker')), h('h2', { id:'sb-role-title', ref:titleRef, tabIndex:-1 }, t('role.title')),
+              h('p', { id:'sb-role-lead', className:'sb-small sb-muted', style:{ margin:'5px 0 0' } }, t('role.lead'))),
+            h('button', { type:'button', className:'sb-closeX', onClick:close, 'aria-label':t('common.close') }, '×')),
+          h('div', { className:'sb-roleBody', ref:bodyRef,
+            id:isTabView ? `sb-role-panel-${view}` : 'sb-role-workshop-body',
+            role:isTabView ? 'tabpanel' : undefined, 'aria-labelledby':isTabView ? `sb-role-tab-${view}` : undefined },
+            h('div', { id:'sb-role-boundary', className:'sb-roleBoundary' }, t('role.boundary')),
+            isTabView ? tabs : null,
             body),
+          notice ? h('div', { className:'sb-roleNoticeBar', role:'status' }, h('p', null, notice)) : null,
           footer))
     }
 

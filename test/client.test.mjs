@@ -175,6 +175,42 @@ test('native role library is bounded, editable, copyable, removable, and strips 
   assert.equal(client.saveLocalRole(full, { id:'role-too-many', name:'One too many' }).error, 'limit')
 })
 
+test('role preview reflects every optional presentation field and labels its limits', () => {
+  const client = loadClient(makeStorage()).__test
+  const t = makeT('zh')
+  const empty = client.rolePreviewLines({}, t)
+  assert.deepEqual(JSON.parse(JSON.stringify(empty.map(line => line.key))), ['address', 'speech'])
+  assert.match(empty[0].value, /还没设置它怎么称呼你/)
+  assert.match(empty[1].value, /中性口吻/)
+  const role = {
+    name:'林间同伴', userAddress:'小满', selfAddress:'小读', identity:'一个耐心的共读者',
+    relationship:'共读搭档', personalitySurface:'安静而好奇', speechStyle:'先问我的想法，再简短补充。', catchphrases:'慢慢想，不着急。',
+  }
+  const lines = client.rolePreviewLines(role, t)
+  assert.deepEqual(JSON.parse(JSON.stringify(lines.map(line => line.key))), ['address', 'relationship', 'personality', 'speech', 'catchphrases'])
+  assert.match(lines[0].value, /小满/)
+  assert.match(lines[0].value, /小读/)
+  assert.equal(lines[1].value, role.relationship)
+  assert.equal(lines[2].value, role.personalitySurface)
+  assert.equal(lines[3].value, role.speechStyle)
+  assert.equal(lines[4].value, role.catchphrases)
+  assert.match(t('role.previewNote'), /不是模型回复/)
+  assert.match(makeT('en')('role.previewNote'), /not a model reply/)
+})
+
+test('role workshop keeps dialog, focus, and validation contracts in the generated interface', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'client-src', 'roles.js'), 'utf8')
+  assert.match(source, /role:'dialog', 'aria-modal':'true'/)
+  assert.match(source, /'aria-labelledby':'sb-role-title'/)
+  assert.match(source, /document\.addEventListener\('keydown', handleKeydown, true\)/)
+  assert.match(source, /'aria-invalid':nameError \? 'true' : 'false'/)
+  assert.equal(source.includes("'aria-label':t('common.close'), autoFocus:true"), false)
+  const css = fs.readFileSync(path.join(ROOT, 'client-src', 'story-styles.js'), 'utf8')
+  assert.match(css, /\.sb-roleEditorView \{ container-type:inline-size/)
+  assert.equal(css.includes('max-height:min(90vh,900px)'), false)
+  assert.equal(css.includes('max-height:calc(100vh - 14px)'), false)
+})
+
 test('old workbench-bound slots become local snapshots without writing prompt or background', () => {
   const client = loadClient(makeStorage()).__test
   const workbench = [{

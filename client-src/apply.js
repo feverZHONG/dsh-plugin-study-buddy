@@ -34,6 +34,7 @@
         normalizeRoleBindings, normalizeRoleState, loadRoleState, saveRoleState, normalizeRoleProfile,
         normalizeRoleRef, normalizeRoleAvatar, resolveRole, saveLocalRole, duplicateLocalRole, removeLocalRole,
         importBoundWorkbenchRoles, roleFromWorkbench, roleThreadKey, encodeRoleRef,
+        rolePreviewLines,
         migrateLegacyRoleThreads, rekeyRoleThreads, clearRoleLocalData, newRoleId, ROLE_LIMIT, ROLE_AVATAR_MAX,
         mentorReviewSessions,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
