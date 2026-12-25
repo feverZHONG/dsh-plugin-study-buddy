@@ -1,6 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
+  "pluginVersion": "1.7.3",
   "checkedAt": "2026-12-25T12:30:00+08:00",
   "dshVersion": "0.3.0-rc.5",
   "notes": "v1.7.3 role-workshop editor correction from the real DSH 0.3.0-rc.5 desktop UI: wide, 1094x899 regular, 728x884 narrow, and the smallest window height the desktop allowed (1094x751). A synthetic temporary draft filled every presentation field to check that the preview reflects it; the draft was discarded. A separate named temporary role was saved and deleted, and the existing roles and bindings were left in place. Observed: field controls no longer intrude into the preview, the narrow editor stacks the preview below the form, header and footer remain reachable, a blank name puts an inline error beside the field and returns focus there, cancelling unsaved changes keeps the editor open, Tab/Shift+Tab wrap inside the dialog, arrow keys switch tabs, and Escape returns or closes. Chinese copy and the v1.7.3 screenshots were visually inspected; English key parity, preview fallback copy, and long-text wrapping rules are covered by tests, but no English live screenshot was captured. These are manual observations plus unit-tested helpers, not a pixel-diff or a learning-effect claim. Other surfaces retain their earlier v1.5.0/v1.7.0/v1.7.2 evidence.",
