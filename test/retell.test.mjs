@@ -63,7 +63,7 @@ test('retell examiner receives only the current point reference and bounded curr
   const memory = {}
   const store = await openStudyStore(storageContext(memory))
   const course = await seeded(store)
-  assert.equal(course.nodes.length, 10)
+  assert.equal(course.nodes.length, 16)
   const started = await store.startRetell({ courseId: course.id, nodeId: 'node-cycle' })
   const sessionId = started.retellSession.id
   const saved = await store.submitRetell({ courseId: course.id, sessionId, text: '学习要把理解、回忆和检查连起来。', submissionId: 'sub-1' })
@@ -303,8 +303,8 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   const evidenceDue = stored.retellSchedules['node-evidence'].due
 
   let pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 6
-  pack.updatedForVersion = '1.0.1'
+  pack.packRevision = 7
+  pack.updatedForVersion = '1.7.10'
   pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const updated = await store.syncBuiltin({ locale: 'zh' })
@@ -318,18 +318,18 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   started = await store.startRetell({ courseId: course.id, nodeId: 'node-cycle' })
   attempt = (await store.submitRetell({ courseId: course.id, sessionId: started.retellSession.id, text: '新版本也要先回忆再检查。' })).retellAttempt
   pack = structuredClone(pack)
-  pack.packRevision = 7
-  pack.updatedForVersion = '1.0.2'
+  pack.packRevision = 8
+  pack.updatedForVersion = '1.7.11'
   pack.changeSummary.zh = '再次更新。'
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const deferred = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(deferred.builtinSync.action, 'deferred')
-  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 6)
+  assert.equal(memory.state.courses.find(item => item.origin === 'builtin').packRevision, 7)
   await store.failRetellEvaluation({ courseId: course.id, attemptId: attempt.id, code: 'ai-failed' })
   await store.abandonRetell({ courseId: course.id, sessionId: started.retellSession.id })
   const applied = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(applied.builtinSync.action, 'updated')
-  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 7)
+  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 8)
   assert.equal(memory.state.courses.find(item => item.origin === 'builtin').retellSchedules['node-evidence'].due, evidenceDue)
   assert.ok(cycleDue)
 })
@@ -471,8 +471,8 @@ test('a changed built-in retell version removes old-version gaps from the active
   await store.rateRetell({ courseId, sessionId:session.id, rating:'good' })
   assert.equal((await store.snapshot()).courses.find(item => item.id === courseId).stats.misconceptionsPending, 1)
   const pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 6
-  pack.updatedForVersion = '1.0.1'
+  pack.packRevision = 7
+  pack.updatedForVersion = '1.7.10'
   pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 2
   store = await openStudyStore(storageContext(memory), { builtinPack:pack })
   const updated = await store.syncBuiltin({ locale:'zh' })

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packId": "study-buddy-foundations",
-  "packRevision": 5,
-  "updatedForVersion": "1.0.0",
+  "packRevision": 6,
+  "updatedForVersion": "1.7.9",
   "changeSummary": {
-    "zh": "内容包 r5 随 v1.0.0 的减法更新：内置课程不再讲「问搭子」与进度仪表盘，把复习一节改为 FSRS 回忆卡与学习档案的边界；改写的卡片与题目语义版本加一，其余进度保持兼容。",
-    "en": "Content pack r5 follows the v1.0.0 subtraction: the bundled course no longer covers Ask Buddy or the progress dashboard, and the review lesson now explains FSRS recall cards and the study archive boundary. Rewritten card and question semantics increment their versions; other progress stays compatible."
+    "zh": "内容包 r6 随 v1.7.9 更新：补上误解本、即时脱稿复验与 24 小时延迟变式复验，角色工坊、可选角色工作台和追问排练的边界，并更新模型调用的范围说明。保留既有知识点、题目与答案键；没有提高任何既有题目的语义版本、卡片版本或反讲版本，旧进度继续有效；新增知识点、题目与卡片从待学习开始。",
+    "en": "Content pack r6 follows v1.7.9: it now covers the misconception notebook, immediate cold verification, the 24-hour delayed variant retest, Role Workshop, the optional Role Workbench, and follow-up rehearsal boundaries, and updates which features may call a model. Existing knowledge points, question ids, and answer keys are kept. No existing question, card, or retell requirement has a higher semantic version, so prior progress stays valid; new points, questions, and cards start not learned."
   },
   "content": {
     "title": {
@@ -13,12 +13,12 @@
       "en": "Getting the most from Study Buddy: sources to mastery"
     },
     "description": {
-      "zh": "这门随插件附带的小课不调用模型。学完后，你会知道怎样把资料变成练习、什么时候才算掌握，以及版本更新会怎样对待你的作答与复习记录。",
-      "en": "This short course ships with the plugin and does not call a model. Learn how sources become practice, what counts as mastery, and how version updates treat your answers and reviews."
+      "zh": "这门随插件附带的小课不调用模型。学完后，你会知道怎样把资料变成练习、什么时候才算掌握、怎样确认补上误解与延迟复验，以及角色和排练为什么不改证据。",
+      "en": "This short course ships with the plugin and does not call a model. Learn how sources become practice, what counts as mastery, how you confirm a repaired misconception and a delayed retest, and why roles and rehearsal never change evidence."
     },
     "goal": {
-      "zh": "能独立完成资料导入、课程学习、小测与复习，并理解版本更新对内置课程与个人课程的不同影响。",
-      "en": "Use sources, lessons, quizzes, and reviews on your own, and understand how updates affect the built-in course versus your own courses."
+      "zh": "能独立完成资料导入、课程学习、小测与复习，说明两级复验与角色、排练的边界，并理解版本更新对内置课程与个人课程的不同影响。",
+      "en": "Use sources, lessons, quizzes, and reviews on your own; explain the two retest levels and the boundaries of roles and rehearsal; and understand how updates affect the built-in course versus your own courses."
     },
     "weeklyGoal": 3,
     "sources": [
@@ -54,8 +54,8 @@
         },
         "kind": "handbook",
         "text": {
-          "zh": "复习页的每张回忆卡按 FSRS 安排下一次到期时间；只有你在 Again、Hard、Good、Easy 中给出的真实回忆评分会推进排期。学习档案只在你主动操作时使用：插件把全部课程、回答、反讲与误解记录写入本机受管目录下的新 JSON 文件，不覆盖旧导出，也不会上传；文件未加密，包含私人回答和弱点。恢复前会校验格式、版本与 SHA-256 并展示预览，确认后整份替换，保留一次撤销机会。内置课程与用户课程不同：它由插件随包附带，不需要先生成，不允许普通删除，可以重置学习记录。插件升级时，内置课程在原课程上更新；普通的文字修正保留作答、掌握和复习排期，显式标记为语义变化的题目或卡片会让对应记录重新开始。旧记录保留为历史，但不再计入新题目的掌握。用户自己的课程不受内置课程更新影响，仍各自保留原来的删除规则。",
-          "en": "Each recall card on the Review page gets its next due date from FSRS; only your actual Again, Hard, Good, or Easy rating advances the schedule. The study archive works only when you choose it: the plugin writes all courses, answers, retells, and misconception records into a new JSON file in a managed local folder. It never overwrites older exports or uploads them; the file is unencrypted and contains private answers and weaknesses. Restore checks format, version, and SHA-256, shows a preview, then replaces the whole state after confirmation and keeps one undo slot. A built-in course differs from a user course: it ships with the plugin, needs no prior generation, cannot be deleted normally, and offers a learning-record reset. When the plugin upgrades, bundled content is updated on the same course. Ordinary wording fixes keep answers, mastery, and review schedules, while questions or cards explicitly marked with a semantic change restart the affected records. Old records remain as history but no longer count toward mastery of a changed question. Your own courses are untouched by built-in updates and keep their normal delete rules."
+          "zh": "复习页的每张回忆卡按 FSRS 安排下一次到期时间；只有你在 Again、Hard、Good、Easy 中给出的真实回忆评分会推进排期。学习档案只在你主动操作时使用：插件把全部课程、回答、反讲与误解记录写入本机受管目录下的新 JSON 文件，不覆盖旧导出，也不会上传；文件未加密，包含私人回答和弱点。恢复前会校验格式、版本与 SHA-256 并展示预览，确认后整份替换；成功后保留一次撤销，但恢复后再修改记录就会停用自动撤销。内置课程与用户课程不同：它由插件随包附带，不需要先生成，不允许普通删除，可以重置学习记录。插件升级时，内置课程在原课程上更新；普通的文字修正保留作答、掌握和复习排期，显式标记为语义变化的题目或卡片会让对应记录重新开始；反讲要求若显式改变，只清该节点的反讲排期。新增内容从待学习开始，停用内容退出当前地图与队列，但旧记录仍可回看。用户自己的课程不受内置课程更新影响，仍各自保留原来的删除规则。",
+          "en": "FSRS schedules each recall card's next due time on the review page; only your actual recall ratings in Again, Hard, Good, or Easy advance it. The study archive is used only when you choose it: the plugin writes all courses, answers, retells, and misconceptions into a new JSON file in a managed local folder, without overwriting older exports or uploading anything. The file is unencrypted and contains private answers and weaknesses. Before restoring, it checks the format, version, and SHA-256 and shows a preview; confirming replaces the whole current record. A successful restore keeps one undo, which stops being available if you change records afterward. A built-in course differs from a user course: it ships with the plugin, needs no generation, cannot be deleted normally, and can have its learning records reset. On a plugin upgrade, the built-in course updates in place. Wording fixes keep answers, mastery, and review schedules; questions or cards explicitly marked as semantically changed restart their records, and a materially changed retell requirement clears only that node's retell schedule. New content starts not learned; retired content leaves the current map and queues while old records remain readable. Your own courses are not involved in built-in updates and keep their original delete rules."
         }
       },
       {
@@ -68,6 +68,30 @@
         "text": {
           "zh": "反讲教练把顺序倒过来：合上资料，先用自己的话解释一个知识点，再由考官对照参考资料追问。第一遍看不到概述、详解、原文或旧答案，要先凭回忆组织因果、例子和边界。提交后，回答先保存在本机；只有点击“请考官看看”，才把这段回答、当前知识点的参考资料和本轮对话发给所选模型。模型没有工具，只扮演考官：指出你讲到的、遗漏或说错的地方，并追问一个问题，不会直接把某点标成已掌握。反馈只是参考，要由你核对：同意的才记入误解记录，不同意的可以忽略。后续回答用于查看哪些已确认缺口被补上。结束一轮时，按自己的掌握感安排下一次脱稿重讲；这个排期独立于题目掌握度和回忆卡。没有可用模型时，已经写下的回答仍会保留，可以重试，也可以直接自评并安排重讲。你确认的缺口会进入个人误解本。定向修补会展示误解提示，只用于练习，不算独立证据。后来重新开始一轮不显示提示的脱稿反讲，你可以对照新的回答和考官意见，亲自确认是否补上；考官认为补上或仍缺失都只是参考。",
           "en": "Retell coaching reverses the order: close the notes, explain a knowledge point in your own words, then let an examiner follow up against the reference material. The first explanation hides the overview, detailed explanation, sources, and previous answers; you first have to organise causes, examples, and limits from memory. Your answer is saved on this computer first. Only when you click Ask the examiner are that answer, the current point’s reference material, and the current round sent to the selected model. The model has no tools and acts only as an examiner: it says what you explained, what was missing or wrong, and asks one follow-up question. It does not directly mark mastery. Feedback is advisory and you check it: only gaps you accept enter your misconception record, and you can dismiss the rest. Later answers show which confirmed gaps you addressed. At the end you schedule the next from-memory retell using your own sense of mastery; this schedule is independent of question mastery and recall cards. With no model available, the answer you wrote is still saved and can be retried or self-rated for scheduling. Gaps you confirm enter your misconception notebook. Targeted repair shows the gap as a hint and is only practice, not independent evidence. After a later cold retell with no hints, you compare the new answer and examiner opinion and personally confirm whether the gap is resolved; whether the examiner says it is addressed or still missing is advisory."
+        }
+      },
+      {
+        "id": "src-5",
+        "name": {
+          "zh": "课程手册 05 · 误解本与两级复验",
+          "en": "Course handbook 05 · Misconceptions and two verification levels"
+        },
+        "kind": "handbook",
+        "text": {
+          "zh": "只有你在反讲反馈里确认的缺口才会进入误解本，未确认或忽略的只是考官意见。带提示的定向修补用于练习，不算独立证据。即时脱稿复验必须在确认这条误解之后新开一轮不显示提示的冷启动反讲，至少有一条回答通过考官评价，再由你对照新回答与考官意见亲自确认补上；考官认为补上或仍有问题都不能替代你的确认。延迟变式复验要在此基础上等你亲自确认补上满 24 小时，再新开一轮换过问法的变式反讲；它不是由 FSRS 到期或练习自评触发，也不能用提前、带提示或其他节点的轮次凑数。变式轮同样不展示旧回答、误解文字或参考资料，考官后台会重新检查已确认的缺口。延迟证据仍由你亲自确认，可单独撤销；撤销即时确认会一并撤销依赖它的延迟确认。延迟变式仍是试验，不保证提高长期保持。两种复验都不会自动修改题目掌握、回忆卡排期或考官判定。",
+          "en": "Only gaps you confirm from retell feedback enter the misconception notebook; unconfirmed or ignored points remain examiner opinions. Hinted targeted repair is practice, not independent evidence. An immediate cold retest must be a new round started after you confirmed the gap, with no hint shown to you, at least one answer assessed by the examiner, and your own confirmation after reading the new answer and the examiner's opinion. The examiner cannot confirm for you, whether it says resolved or still missing. A delayed variant retest requires that you have already confirmed the gap resolved and at least 24 hours have passed since that confirmation, then a new round with a different cue. It is not triggered by an FSRS due date or a practice rating, and early, hinted, or other-node rounds do not count. The variant round also hides old answers, misconception text, and reference material; the examiner rechecks the previously confirmed gap in the background. You must confirm the delayed evidence yourself; you can undo it separately, while undoing the immediate confirmation also removes the delayed one that depends on it. Delayed variants are experimental and are not proven to improve long-term retention. Neither retest level automatically changes question mastery, recall-card scheduling, or the examiner's judgment."
+        }
+      },
+      {
+        "id": "src-6",
+        "name": {
+          "zh": "课程手册 06 · 角色、排练与可选工作台",
+          "en": "Course handbook 06 · Roles, rehearsal, and the optional Workbench"
+        },
+        "kind": "handbook",
+        "text": {
+          "zh": "角色工坊在本机保存同行者、导师与考官呈现三类角色，角色只在浏览器本地保存，不进入课程、回答、证据、FSRS 或学习档案。同行者只在阅读时陪伴，可处于纯陪伴或共读辅导；合卷反讲、复验、练习与复习时收起。导师只在你已有已评价回答的轮次做复盘，不参与正式判分。正式考官始终按固定规则对照当前资料给出中性评价，角色只改语气；中性依据仍可展开核对。角色不能新增或删除缺口、改引用、改判定、改掌握或排期。追问排练从已完成且已有已评价回答的一轮开始，只练同一知识点，一轮最多 8 次回答；它不评分、不产生证据，也不改缺口、确认、FSRS，也不进入学习档案或下一轮正式反馈。角色工作台是独立可选插件 dsh-plugin-persona-workbench：可以从角色工坊进入，但学习搭子只把已保存的角色复制成本地副本，不复制系统提示或背景，不读取草稿，不写回，也不自动同步；未安装时本地角色仍完整可用。",
+          "en": "Role Workshop keeps three kinds of local roles: companion, mentor, and examiner presentation. Roles stay in this browser and do not enter courses, answers, evidence, FSRS, or the study archive. The companion appears only while reading, either as pure company or as co-reading help, and steps aside during closed-book retell, verification, practice, and review. The mentor only reviews rounds that already have assessed answers and never takes part in formal grading. The formal examiner always follows fixed rules against the current material to produce neutral evaluation; a role only changes the tone. The neutral basis remains expandable for checking. Roles cannot add or remove gaps, change citations, verdicts, mastery, or schedules. Follow-up rehearsal starts from a completed round that has an assessed answer, practises only that knowledge point, and allows at most 8 answers per session. It does not grade, produce evidence, change gaps, confirmations, or FSRS, and does not enter the study archive or the next formal round. The optional Persona Workbench is a separate plugin, dsh-plugin-persona-workbench. You can open it from Role Workshop, but Study Buddy only copies saved roles into independent local copies; it does not copy system prompts or backgrounds, read drafts, write back, or auto-sync. Local roles still work fully without it."
         }
       }
     ],
@@ -112,8 +136,8 @@
             "en": "Does an unavailable model block studying, answering, or reviewing an existing course?"
           },
           "back": {
-            "zh": "不会。课程学习、本地判分、自评和 FSRS 复习都仍可使用；模型只参与主动触发的课程草稿生成和考官反馈。",
-            "en": "No. Studying, local grading, self-assessment, and FSRS review remain available; a model is used only for explicitly triggered course-draft generation and examiner feedback."
+            "zh": "不会。课程学习、本地判分、自评和 FSRS 复习都仍可使用；模型只参与主动触发的课程草稿生成、考官评价、角色对话与追问排练。",
+            "en": "No. Studying, local grading, self-assessment, and FSRS review remain available; a model is used only for explicitly triggered course-draft generation, examiner evaluation, role conversations, and follow-up rehearsal."
           }
         },
         "explanation": [
@@ -152,8 +176,8 @@
           {
             "type": "callout",
             "text": {
-              "zh": "本地优先不等于所有功能都离线：只有主动触发的课程草稿生成和请考官看回答可能把内容发送给所选模型。",
-              "en": "Local-first does not mean every feature is offline: only explicitly triggered course-draft generation and examiner feedback may send content to the selected model."
+              "zh": "本地优先不等于所有功能都离线：生成课程草稿、请考官看回答、角色对话与追问排练，只在你主动触发时才把本次需要的范围交给所选模型。",
+              "en": "Local-first does not mean every feature is offline: course-draft generation, asking the examiner to review an answer, role conversations, and follow-up rehearsal send only the needed scope to the selected model when you trigger them."
             }
           }
         ],
@@ -353,8 +377,8 @@
                 "en": "You decide what comes next: end with your own Again, Hard, Good, or Easy rating. The separate retell schedule updates from that rating; question mastery and card schedules do not change."
               },
               {
-                "zh": "误解本不是考官判决书：认可后的缺口可以带提示定向修补，但补练不算复验。只有之后新开的冷启动反讲才留下可核对证据；考官仍认为有问题也不阻止你亲自确认，撤销同样由你决定。",
-                "en": "The notebook is not an examiner verdict: an accepted gap can be repaired with hints, but that practice is not verification. Only a later cold retell supplies evidence to review. You may confirm it yourself even if the examiner disagrees, and you may undo that confirmation."
+                "zh": "误解本不是考官判决书：认可后的缺口可以带提示定向修补，但补练不算复验。即时复验要等你确认缺口后新开一轮无提示的冷启动反讲；满 24 小时后还可换一种问法做延迟变式复验，仍由你亲自确认。考官仍认为有问题也不阻止你确认，撤销同样由你决定。",
+                "en": "The notebook is not an examiner verdict: an accepted gap can be repaired with hints, but that practice is not verification. Immediate verification needs a new closed-book cold retell started after you confirmed the gap; after at least 24 hours you can also retry with a different cue for delayed verification. You confirm both yourself, even if the examiner disagrees, and you may undo your confirmation."
               }
             ]
           },
@@ -498,8 +522,8 @@
           {
             "type": "text",
             "text": {
-              "zh": "学习卡片上的“AI 详解”是理解材料的一种结构化辅助，不是掌握证明。真正的检查发生在你暂时不看的回忆和独立作答里。",
-              "en": "A guided explanation is structured help for understanding, not proof of mastery. The real check happens when you recall without looking and answer independently."
+              "zh": "学习卡片上的详解（内置课程显示为「结构化详解」，模型生成的课程显示为「AI 详解」）是理解材料的一种结构化辅助，不是掌握证明。真正的检查发生在你暂时不看的回忆和独立作答里。",
+              "en": "An explanation on a learning card (labeled Structured explanation for the built-in course and Guided explanation for generated courses) is structured help for understanding, not proof of mastery. The real check happens when you recall without looking and answer independently."
             }
           },
           {
@@ -615,6 +639,14 @@
                 "en": "Recall-card scheduling advances only from actual recall ratings; the study archive and misconception confirmations never change card due times or quiz mastery."
               },
               {
+                "zh": "恢复是整份替换，不合并；确认前不改记录，预览后本机记录有变化会拒绝恢复并要求重新预览。",
+                "en": "A restore replaces the whole record instead of merging. Nothing changes before you confirm, and if local records change after the preview, the restore is refused and you must preview again."
+              },
+              {
+                "zh": "恢复成功后保留一次撤销；之后只要又修改了记录，自动撤销就会停用。",
+                "en": "A successful restore keeps one undo. Once you change records again, automatic undo stops being available."
+              },
+              {
                 "zh": "资料、自评、排期和统计保存在本机，不会自动同步到其他设备。",
                 "en": "Sources, assessments, schedules, and statistics stay on this computer and are not synced automatically."
               }
@@ -686,6 +718,14 @@
               {
                 "zh": "语义变化只让对应题目或卡片重新开始",
                 "en": "Semantic changes restart only the affected question or card"
+              },
+              {
+                "zh": "新增内容从待学习开始，停用内容退出当前地图但历史可回看",
+                "en": "New content starts not learned; retired content leaves the current map but remains in history"
+              },
+              {
+                "zh": "未结束的练习或反讲会延后整次内容更新",
+                "en": "An unfinished quiz or retell defers the whole content update"
               }
             ]
           },
@@ -703,6 +743,394 @@
         "retellVariants": [
           "升级插件后，你发现一张卡片又变成待学，旧简答还留在历史里却不再计分。请解释版本变化怎样保留旧记录、什么时候会重置对应进度，以及已停用内容和记录为什么不自动同步。",
           "After a plugin upgrade one card returns to not started, while an old short answer remains in history but no longer counts. Explain how version changes preserve old records, when the relevant progress resets, and why retired content and records are not automatically synced."
+        ]
+      },
+      {
+        "id": "chapter-gaps",
+        "parentId": null,
+        "title": {
+          "zh": "把缺口真正补上",
+          "en": "Close the gaps for real"
+        },
+        "summary": {
+          "zh": "误解本、带提示修补与两级复验：哪些只是练习，哪些能成为证据，谁来决定。",
+          "en": "The misconception notebook, hinted repair, and two retest levels: what is practice, what counts as evidence, and who decides."
+        },
+        "explanation": [],
+        "sourceIds": [
+          "src-5-c0"
+        ],
+        "order": 3
+      },
+      {
+        "id": "node-misconceptions",
+        "parentId": "chapter-gaps",
+        "title": {
+          "zh": "误解本：补上要你亲自确认",
+          "en": "Misconceptions: you confirm the repair"
+        },
+        "summary": {
+          "zh": "只有你认可的缺口进入误解本。带提示修补只是练习；确认误解之后新开的无提示冷反讲，才可能提供即时复验证据，由你核对后亲自确认补上。",
+          "en": "Only gaps you accept enter the misconception notebook. Hinted repair is practice; a new unhinted cold retell after accepting the gap can supply immediate evidence, and you confirm the repair yourself."
+        },
+        "thinkPrompt": {
+          "zh": "考官说“补上了”，为什么不能直接把这条误解结案？",
+          "en": "Why does the examiner saying “resolved” not close a misconception?"
+        },
+        "retellVersion": 1,
+        "flashcardVersion": 1,
+        "semanticVersion": 1,
+        "flashcard": {
+          "front": {
+            "zh": "一条误解从“待修补”走到“已确认补上”，需要哪些证据和谁的决定？",
+            "en": "What evidence and whose decision move a misconception from needing repair to confirmed resolved?"
+          },
+          "back": {
+            "zh": "先由你在反馈中确认缺口；之后新开一轮无提示的冷启动反讲并取得已评价回答，再由你对照回答与考官意见亲自确认。带提示修补不算；考官意见只是参考。",
+            "en": "First you accept the gap from feedback; then a new unhinted cold retell gets an assessed answer, and you confirm the repair yourself after comparing that answer with the examiner opinion. Hinted repair does not count; the examiner opinion is advisory."
+          }
+        },
+        "explanation": [
+          {
+            "type": "text",
+            "text": {
+              "zh": "误解本不是把每道错题抄一遍。它记下你明确认可的缺口、当时的回答与考官意见，以及后来能否脱稿讲清。",
+              "en": "The misconception notebook is not a copy of every wrong answer. It keeps the gaps you explicitly accepted, your answer and the examiner opinion at that time, and whether you can later explain the point without notes."
+            }
+          },
+          {
+            "type": "steps",
+            "title": {
+              "zh": "从待修补到已确认",
+              "en": "From needing repair to confirmed resolved"
+            },
+            "items": [
+              {
+                "zh": "确认缺口：在反讲反馈里点“确实如此，记下”。不同意的可以忽略；未确认的只是考官意见。",
+                "en": "Accept the gap: choose “That is right, record it” in retell feedback. You may dismiss anything you disagree with; unconfirmed points remain examiner opinions."
+              },
+              {
+                "zh": "再脱稿一轮：确认之后，重新开始一轮不显示误解提示的冷启动反讲，至少一条回答得到考官评价。",
+                "en": "Retell again cold: after accepting the gap, start a fresh closed-book cold retell that hides the misconception text, and get at least one answer assessed by the examiner."
+              },
+              {
+                "zh": "亲自确认：对照新回答与考官意见，再决定是否点“我确认已补上”。考官说补上或仍缺失都不替你决定。",
+                "en": "Confirm yourself: compare the new answer with the examiner opinion, then decide whether to click “I confirm this is resolved”. What the examiner says, resolved or still missing, does not decide for you."
+              },
+              {
+                "zh": "定向修补只用于练习：带误解提示的轮次不算独立证据，即使它发生在你确认误解之后。",
+                "en": "Hinted targeted repair is practice only: a round that shows the misconception hint is not independent evidence, even if it starts after you accepted the gap."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "撤销确认会回到待你核对；只要可用证据还在，可以再次确认，不必重做反讲。考官认为仍有问题，也不阻止你亲自确认。",
+              "en": "Undoing your confirmation returns the item to awaiting your check; if the evidence is still available you can confirm again without redoing the retell. The examiner disagreeing does not prevent you from confirming it yourself."
+            }
+          }
+        ],
+        "sourceIds": [
+          "src-5-c0"
+        ],
+        "retellVariants": [
+          {
+            "zh": "同学把“考官说补上了”当成误解结案，又把带提示修补练了三遍当作复验。请按误解本规则说明这条记录现在处于什么状态、还需要什么才算你确认补上。",
+            "en": "A classmate treats “the examiner says it is resolved” as closing a misconception, and counts three hinted repair sessions as verification. Using the misconception rules, explain the current state and what is still needed before the learner confirms it resolved."
+          }
+        ]
+      },
+      {
+        "id": "node-delayed",
+        "parentId": "chapter-gaps",
+        "title": {
+          "zh": "延迟变式复验：隔一天，换种问法",
+          "en": "Delayed variant retest: a new cue, a day later"
+        },
+        "summary": {
+          "zh": "已确认补上满 24 小时后，可换一种问法再脱稿讲；间隔从你亲自确认补上起算，不由 FSRS 到期决定，延迟证据仍要你确认。",
+          "en": "At least 24 hours after you confirm a repair, you can retell it from a different cue. The interval runs from your confirmation, not an FSRS due date, and you still confirm the delayed evidence."
+        },
+        "thinkPrompt": {
+          "zh": "为什么“现在能讲清”还不够，要再等至少 24 小时并换一种问法？",
+          "en": "Why is “I can explain it now” not enough — why wait at least 24 hours and change the cue?"
+        },
+        "retellVersion": 1,
+        "flashcardVersion": 1,
+        "semanticVersion": 1,
+        "flashcard": {
+          "front": {
+            "zh": "延迟变式复验从什么时候起算，怎样才算通过？",
+            "en": "When does the delayed variant retest begin counting, and what counts as passing it?"
+          },
+          "back": {
+            "zh": "从你亲自确认补上起至少满 24 小时，再新开一轮换过问法的变式反讲并取得已评价回答，最后由你亲自确认延迟通过。它不是由 FSRS 到期或练习自评触发，也不会自动通过。",
+            "en": "At least 24 hours after you confirm the gap resolved, start a new variant retell with a different cue and get an assessed answer; then you confirm that the delayed evidence is enough. FSRS due dates or practice ratings do not trigger it, and it never passes automatically."
+          }
+        },
+        "explanation": [
+          {
+            "type": "text",
+            "text": {
+              "zh": "即时脱稿复验回答的是“刚补上时能不能讲清”；延迟变式多问一句：“过一段时间、换一种问法，还讲得清吗？”目前它是试验，没有证据证明能提高长期保持。",
+              "en": "Immediate cold verification asks, “Can you explain it just after repairing it?” The delayed variant adds, “Can you still explain it after some time, from a different cue?” It is experimental, with no evidence yet that it improves long-term retention."
+            }
+          },
+          {
+            "type": "flow",
+            "title": {
+              "zh": "一条延迟变式的路径",
+              "en": "A delayed variant path"
+            },
+            "items": [
+              {
+                "zh": "你先亲自确认某条误解已补上",
+                "en": "You personally confirm a misconception resolved"
+              },
+              {
+                "zh": "从这次确认起满 24 小时",
+                "en": "At least 24 hours pass from that confirmation"
+              },
+              {
+                "zh": "新开一轮只换问法的变式反讲，至少一条回答得到评价",
+                "en": "Start a new variant retell with a different cue and get at least one assessed answer"
+              },
+              {
+                "zh": "你核对新提示、新回答、实际间隔与考官意见，再亲自确认延迟通过",
+                "en": "You check the new cue, answer, actual interval, and examiner opinion, then confirm the delayed check yourself"
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "容易混淆的边界",
+              "en": "Boundaries that are easy to confuse"
+            },
+            "items": [
+              {
+                "zh": "24 小时从你确认补上的那一刻起算，不是从确认缺口、FSRS 到期或练习自评起算。",
+                "en": "The 24 hours run from the moment you confirm the repair, not from accepting the gap, an FSRS due date, or a practice rating."
+              },
+              {
+                "zh": "首屏不展示旧回答、误解文字或参考资料，只给改过的问法。考官在后台仍会重查你此前确认补上的缺口，所以不是对考官盲评。",
+                "en": "The opening screen hides old answers, misconception text, and reference material, showing only the changed cue. The examiner still rechecks the previously confirmed gap in the background, so this is not blind to the examiner."
+              },
+              {
+                "zh": "延迟证据与即时确认分开：考官说补上或仍缺失都只供参考，必须由你亲自确认。撤销即时确认会一并移除依赖它的延迟确认；延迟确认可以单独撤销。",
+                "en": "Delayed evidence is separate from the immediate confirmation: whether the examiner says it is resolved or still missing, only your confirmation counts. Undoing the immediate confirmation also removes the delayed confirmation that depends on it; the delayed confirmation can be undone on its own."
+              },
+              {
+                "zh": "变式轮仍按你的 Again、Hard、Good 或 Easy 自评安排反讲练习，但练习排期不决定延迟资格，也不改题目掌握或回忆卡排期。",
+                "en": "A variant round still uses your Again, Hard, Good, or Easy rating to schedule retell practice, but that schedule does not decide delayed eligibility or change question mastery or recall-card schedules."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "满 24 小时只表示可以开始，不代表自动通过；提前、定向修补、普通冷反讲或其他节点的轮次都不产生延迟证据。",
+              "en": "Reaching 24 hours only means you may start; it is not an automatic pass. Early, hinted, ordinary cold, or other-node rounds do not produce delayed evidence."
+            }
+          }
+        ],
+        "sourceIds": [
+          "src-5-c0"
+        ],
+        "retellVariants": [
+          {
+            "zh": "朋友说“我昨天已经确认补上了，今天再让考官说一句补上了，就算延迟复验通过”。请说明延迟变式还要满足什么时间、哪种轮次和谁的确认，以及为什么 FSRS 还没到期也可以做。",
+            "en": "A friend says, “I confirmed it resolved yesterday, so if the examiner says it is resolved today, my delayed retest has passed.” Explain the required delay, round type, and whose confirmation is needed — and why the variant can be taken even if FSRS is not due yet."
+          }
+        ]
+      },
+      {
+        "id": "chapter-roles",
+        "parentId": null,
+        "title": {
+          "zh": "按你的方式陪你学",
+          "en": "Learn in your own way"
+        },
+        "summary": {
+          "zh": "角色工坊与追问排练让陪伴、语气和练习更合你意；它们不改正式评价与证据。",
+          "en": "Role Workshop and follow-up rehearsal shape company, tone, and practice; neither changes formal evaluation or evidence."
+        },
+        "explanation": [],
+        "sourceIds": [
+          "src-6-c0"
+        ],
+        "order": 4
+      },
+      {
+        "id": "node-roles",
+        "parentId": "chapter-roles",
+        "title": {
+          "zh": "角色只改呈现，不改证据",
+          "en": "Roles change presentation, not evidence"
+        },
+        "summary": {
+          "zh": "角色工坊在本机保存三类角色。同行者陪你读，导师帮复盘，考官呈现只改语气；正式评分与确认权始终固定。可选工作台只是只读导入源。",
+          "en": "Role Workshop keeps three kinds of local roles. The companion joins reading, the mentor reviews rounds, and the examiner presentation only changes tone; formal grading and confirmation rights stay fixed. The optional Workbench is only a read-only import source."
+        },
+        "thinkPrompt": {
+          "zh": "如果考官呈现角色可以换一种更严厉的语气，它能改判定、缺口或排期吗？",
+          "en": "If the examiner presentation role uses a harsher tone, can it change the verdict, gaps, or schedule?"
+        },
+        "retellVersion": 1,
+        "flashcardVersion": 1,
+        "semanticVersion": 1,
+        "flashcard": {
+          "front": {
+            "zh": "选择了考官呈现角色后，正式评价会由这个角色决定吗？",
+            "en": "Once an examiner presentation role is selected, does that role decide the formal evaluation?"
+          },
+          "back": {
+            "zh": "不会。固定考官按规则对当前资料给出中性评价，角色层只改写语气；不能增删优点或缺口、改引用或判定，也不改掌握与排期。中性依据仍可展开核对，改写失败会回退中性。",
+            "en": "No. A fixed examiner applies the rules to the current material and produces the neutral evaluation; the role layer only rephrases its tone. It cannot add or remove strengths or gaps, change citations or verdicts, or change mastery and schedules. The neutral basis remains expandable for checking, and a failed rephrase falls back to neutral."
+          }
+        },
+        "explanation": [
+          {
+            "type": "text",
+            "text": {
+              "zh": "角色工坊让你在本机创建、编辑、复制和删除带头像与说话方式的角色，但角色只改变陪伴与呈现。它不进入正式评分，也不改学习证据。",
+              "en": "Role Workshop lets you create, edit, duplicate, and delete local roles with an avatar and speaking style, but a role only changes company and presentation. It never enters formal grading or changes learning evidence."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "三类角色分别在什么时候出现",
+              "en": "When each role appears"
+            },
+            "items": [
+              {
+                "zh": "同行者：只在阅读时陪你，默认是纯陪伴，也可切到共读辅导；不读考官反馈、误解或排期，不判正式对错。合卷、复验、练习与复习时会收起。",
+                "en": "Companion: appears only while reading, as pure company by default or co-reading help when selected. It does not read examiner feedback, misconceptions, or schedules, and does not judge formal correctness. It steps aside during closed-book retell, verification, practice, and review."
+              },
+              {
+                "zh": "导师：只在你已有已评价回答的轮次里复盘，可以只依据那一轮，或加入当前知识点的资料；不参与正式判分，不改缺口或排期。",
+                "en": "Mentor: reviews only rounds that already have assessed answers, using either that frozen round alone or the current knowledge point's material as well. It does not take part in formal grading or change gaps or schedules."
+              },
+              {
+                "zh": "考官呈现：固定考官先生成中性评价，再由角色层改写语气。角色不进入评分调用；中性结构化依据仍展示在下方，追问仍须一句一问，否则回退中性。",
+                "en": "Examiner presentation: a fixed examiner first produces the neutral evaluation, and the role layer then rephrases the tone. The role never enters the grading call; the neutral structured basis stays below for checking, and a follow-up must still be one question in one sentence or the voice falls back to neutral."
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "本机保存与可选工作台",
+              "en": "Local storage and the optional Workbench"
+            },
+            "items": [
+              {
+                "zh": "角色库、绑定与角色对话保存在当前浏览器本地；角色不进入课程、回答、证据、FSRS 或学习档案，恢复学习档案也不会替换角色库。",
+                "en": "The role library, assignments, and role conversations stay in this browser. Roles do not enter courses, answers, evidence, FSRS, or the study archive, and restoring the archive never replaces the role library."
+              },
+              {
+                "zh": "角色工作台是独立可选插件 dsh-plugin-persona-workbench，入口在「角色工坊 → 我的角色 → 打开角色工作台」。学习搭子只复制它已保存的角色为独立本地副本：不复制系统提示或背景，不读取草稿，不写回，也不自动同步；未安装时本地角色仍完整可用。",
+                "en": "The optional Role Workbench is a separate plugin, dsh-plugin-persona-workbench, opened via Role Workshop → Your roles → Open Role Workbench. Study Buddy only copies its saved roles into independent local copies: system prompts and backgrounds are not copied, drafts are not read, and nothing is written back or auto-synced. Local roles work fully without it."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "角色不能改评分规则、缺口、引用、确认、掌握或 FSRS；角色带来的只有呈现、陪伴和练习方式。",
+              "en": "Roles cannot change grading rules, gaps, citations, confirmations, mastery, or FSRS; they change only presentation, company, and practice style."
+            }
+          }
+        ],
+        "sourceIds": [
+          "src-6-c0"
+        ],
+        "retellVariants": [
+          {
+            "zh": "有人担心“让角色来当考官，会不会更容易放过我”。请说明正式考官、考官呈现角色和可选角色工作台各自做什么，以及为什么角色不会改变证据。",
+            "en": "Someone worries that “letting a role act as examiner might let me off more easily”. Explain what the formal examiner, the examiner presentation role, and the optional Role Workbench each do, and why roles cannot change evidence."
+          }
+        ]
+      },
+      {
+        "id": "node-rehearsal",
+        "parentId": "chapter-roles",
+        "title": {
+          "zh": "追问排练：练追问，不计证据",
+          "en": "Follow-up rehearsal: practice without evidence"
+        },
+        "summary": {
+          "zh": "完成一轮后，可用考官呈现角色继续练同一知识点，最多 8 次回答；不评分，不改缺口、确认或排期，也不进入学习档案或下一轮正式反馈。",
+          "en": "After finishing a round, you can keep practising follow-ups on the same point with the examiner presentation role, up to 8 answers. It does not grade or change gaps, confirmations, schedules, the archive, or the next formal round."
+        },
+        "thinkPrompt": {
+          "zh": "为什么“再多追问几次”应该被放在正式证据之外？",
+          "en": "Why should extra follow-up practice stay outside formal evidence?"
+        },
+        "retellVersion": 1,
+        "flashcardVersion": 1,
+        "semanticVersion": 1,
+        "flashcard": {
+          "front": {
+            "zh": "追问排练会改变正式回答、误解确认或 FSRS 排期吗？",
+            "en": "Does follow-up rehearsal change formal answers, misconception confirmations, or FSRS schedules?"
+          },
+          "back": {
+            "zh": "不会。它在一轮已完成后另开练习，沿用同一知识点与冻结的正式材料，最多 8 次回答；只给短回应与追问，不评分，不改缺口、确认、排期或证据，也不进学习档案。",
+            "en": "No. It is a separate practice after a round is completed, using the same knowledge point and frozen formal material, with at most 8 answers. It only gives short replies and follow-up questions; it does not grade, change gaps, confirmations, schedules, or evidence, and it does not enter the study archive."
+          }
+        },
+        "explanation": [
+          {
+            "type": "text",
+            "text": {
+              "zh": "追问排练从一轮已经结束、并且至少有一条回答得到考官评价的反讲开始。你可以随时回到正式反馈；排练不是新的一轮评分，也不新增正式回答。",
+              "en": "Follow-up rehearsal starts from a completed retell round that has at least one answer assessed by the examiner. You can always return to the formal feedback; rehearsal is not a new graded round and creates no formal answers."
+            }
+          },
+          {
+            "type": "bullets",
+            "title": {
+              "zh": "它做什么，不做什么",
+              "en": "What it does and does not do"
+            },
+            "items": [
+              {
+                "zh": "只练这一轮同一个知识点，使用冻结的正式材料；卡住时，可以请它换一种问法或给一条最小提示。",
+                "en": "It practises only that same point from the round, using the frozen formal material; when stuck you can ask for a different wording or one minimal hint."
+              },
+              {
+                "zh": "一轮最多 8 次回答；第 8 次后只作简短收尾，不再提新问题。想继续要“重新开始”，并清空本次排练。",
+                "en": "One round allows at most 8 answers; after the eighth it gives only a short closing without a new question. To continue, choose Start over and clear this rehearsal."
+              },
+              {
+                "zh": "不评分，不判定通过或掌握，不生成新的误解缺口，也不改确认、FSRS、正式回答或下一轮考官材料。",
+                "en": "It does not grade, decide pass or mastery, create new misconception gaps, or change confirmations, FSRS, formal answers, or the next round's examiner material."
+              },
+              {
+                "zh": "对话只保存在当前浏览器本机，并按考官呈现角色分开；它不进入学习档案，删除或重置课程会清掉对应排练。",
+                "en": "Conversation stays in this browser and is separated by examiner presentation role; it does not enter the study archive, and deleting or resetting a course clears its rehearsal."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "text": {
+              "zh": "失败、无模型或输出不合法时，你上一条回答会退回输入框，之前的对话与正式记录不变；排练也不会产生证据。",
+              "en": "If a request fails, no model is available, or output is invalid, your last answer returns to the input box; earlier conversation and formal records stay unchanged. Rehearsal never produces evidence."
+            }
+          }
+        ],
+        "sourceIds": [
+          "src-6-c0"
+        ],
+        "retellVariants": [
+          {
+            "zh": "同学觉得追问排练里的表现应该算进掌握度。请说明排练从哪里开始、最多能答几次、会改哪些记录，以及为什么它的回答不能当正式证据。",
+            "en": "A classmate thinks performance in follow-up rehearsal should count toward mastery. Explain where rehearsal starts, its answer limit, which records it may change, and why its answers are not formal evidence."
+          }
         ]
       }
     ],
@@ -768,8 +1196,8 @@
         },
         "answer": "false",
         "explanation": {
-          "zh": "答题判分、简答自评和 FSRS 复习都在本地工作；模型只参与主动触发的课程草稿生成和考官反馈。",
-          "en": "Grading, short-answer self-assessment, and FSRS reviews work locally. A model is used only for explicitly triggered course-draft generation and examiner feedback."
+          "zh": "答题判分、简答自评和 FSRS 复习都在本地工作；模型只参与主动触发的课程草稿生成、考官评价、角色对话与追问排练。",
+          "en": "Grading, short-answer self-assessment, and FSRS reviews work locally. A model is used only for explicitly triggered course-draft generation, examiner evaluation, role conversations, and follow-up rehearsal."
         },
         "sourceIds": [
           "src-1-c0"
@@ -1180,6 +1608,256 @@
         },
         "sourceIds": [
           "src-4-c0"
+        ]
+      },
+      {
+        "id": "q-misconceptions-evidence",
+        "nodeId": "node-misconceptions",
+        "type": "single",
+        "order": 0,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "哪一项可以作为确认误解之后的即时脱稿复验证据？",
+          "en": "Which one can serve as immediate closed-book verification evidence after you confirm a misconception?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "zh": "把带误解提示的定向修补再做一遍",
+              "en": "Repeat the hinted targeted repair for that misconception"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "确认误解后新开一轮无提示冷反讲，且至少一条回答已得到考官评价",
+              "en": "Start a new unhinted cold retell after confirming the gap, with at least one answer assessed by the examiner"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "考官在后续反馈里写“已补上”",
+              "en": "The examiner writes “resolved” in later feedback"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "把原来的回答重新读三遍",
+              "en": "Reread your original answer three times"
+            }
+          }
+        ],
+        "answer": "b",
+        "explanation": {
+          "zh": "即时证据需要你在确认缺口之后新开的无提示冷启动反讲：同一节点、同一重讲版本，至少一条回答得到考官评价。带提示修补、考官判断和重读都不算；最后由你亲自确认补上。",
+          "en": "Immediate evidence needs a new unhinted cold retell started after you accepted the gap: the same node and retell version, with at least one answer assessed by the examiner. Hinted repair, an examiner opinion, or rereading does not count; you finally confirm the repair yourself."
+        },
+        "sourceIds": [
+          "src-5-c0"
+        ]
+      },
+      {
+        "id": "q-misconceptions-owner",
+        "nodeId": "node-misconceptions",
+        "type": "truefalse",
+        "order": 1,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "只要考官认为缺口已经补上，误解本就会自动把这条记录标为“已确认补上”。",
+          "en": "Once the examiner thinks a gap is resolved, the notebook automatically marks it as confirmed resolved."
+        },
+        "answer": "false",
+        "explanation": {
+          "zh": "考官意见始终只供参考。“已确认补上”只能由你在有可用证据时亲自确认；考官认为仍有问题也不阻止你确认，撤销同样由你决定。",
+          "en": "The examiner opinion is always advisory. Only you can confirm a repair as resolved when usable evidence exists; the examiner disagreeing does not prevent your confirmation, and you alone decide whether to undo it."
+        },
+        "sourceIds": [
+          "src-5-c0"
+        ]
+      },
+      {
+        "id": "q-delayed-clock",
+        "nodeId": "node-delayed",
+        "type": "single",
+        "order": 0,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "延迟变式复验的 24 小时从哪一刻起算？",
+          "en": "When does the 24-hour clock for a delayed variant retest start?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "zh": "我在反馈里确认缺口时",
+              "en": "When I accept the gap in feedback"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "我亲自确认这条误解已补上时",
+              "en": "When I personally confirm the misconception resolved"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "FSRS 显示这张反讲卡到期时",
+              "en": "When FSRS says the retell card is due"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "我结束一轮练习并自评后",
+              "en": "After I end a practice round and rate it"
+            }
+          }
+        ],
+        "answer": "b",
+        "explanation": {
+          "zh": "24 小时从你亲自确认补上的时间起算，是独立的经过时间，不看确认缺口的时间、FSRS 到期日或练习自评；提前开始会被拒绝。",
+          "en": "The 24 hours run from when you personally confirm the repair. This is independent elapsed time: accepting the gap, an FSRS due date, or a practice rating does not start it, and starting early is refused."
+        },
+        "sourceIds": [
+          "src-5-c0"
+        ]
+      },
+      {
+        "id": "q-delayed-confirm",
+        "nodeId": "node-delayed",
+        "type": "truefalse",
+        "order": 1,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "满 24 小时并做完一轮变式反讲后，系统会自动把“已确认补上”提升为延迟通过。",
+          "en": "After 24 hours and one variant round, the system automatically upgrades a confirmed resolution to a passed delayed check."
+        },
+        "answer": "false",
+        "explanation": {
+          "zh": "满 24 小时只让你可以开始变式轮；还要至少一条回答得到评价，再由你核对新提示、新回答、实际间隔与考官意见后亲自确认。考官说通过或仍缺失都只是参考，延迟确认也可以单独撤销。",
+          "en": "Reaching 24 hours only lets you start the variant round; at least one answer must be assessed, and you then confirm after checking the new cue, answer, actual interval, and examiner opinion. Whether the examiner says it passed or is still missing is advisory, and the delayed confirmation can be undone on its own."
+        },
+        "sourceIds": [
+          "src-5-c0"
+        ]
+      },
+      {
+        "id": "q-roles-grade",
+        "nodeId": "node-roles",
+        "type": "truefalse",
+        "order": 0,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "选择考官呈现角色后，这个角色可以修改判定、缺口引用、掌握度或 FSRS 排期。",
+          "en": "After selecting an examiner presentation role, that role can change verdicts, gap citations, mastery, or FSRS schedules."
+        },
+        "answer": "false",
+        "explanation": {
+          "zh": "正式考官始终按固定规则产出中性评价，角色只改写语气；角色不能增删优点或缺口、改引用或判定，也不改掌握或排期。中性依据仍可核对，转述失败会回退中性。",
+          "en": "The formal examiner always produces the neutral evaluation by fixed rules, and the role only rephrases the tone. A role cannot add or remove strengths or gaps, change citations or verdicts, or change mastery or schedules. The neutral basis stays available for checking, and a failed rephrase falls back to neutral."
+        },
+        "sourceIds": [
+          "src-6-c0"
+        ]
+      },
+      {
+        "id": "q-roles-workbench",
+        "nodeId": "node-roles",
+        "type": "single",
+        "order": 1,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "学习搭子与可选角色工作台的关系，哪一项描述正确？",
+          "en": "Which statement correctly describes Study Buddy and the optional Role Workbench?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "zh": "学习搭子必须安装工作台，才能创建本地角色",
+              "en": "Study Buddy needs the Workbench installed before you can create local roles"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "zh": "只读复制工作台已保存的角色为独立本地副本；不复制提示或背景，不写回、不同步，没有工作台也能用本地角色",
+              "en": "It copies saved Workbench roles as independent local copies; prompts and backgrounds are not copied, nothing is written back or synced, and local roles work without the Workbench"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "zh": "两边的角色会自动双向同步",
+              "en": "Roles on both sides sync automatically in both directions"
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "zh": "导入时会把角色的系统提示和背景一起带过来",
+              "en": "Importing brings the role's system prompt and background along"
+            }
+          }
+        ],
+        "answer": "b",
+        "explanation": {
+          "zh": "角色工作台 dsh-plugin-persona-workbench 是独立可选插件，入口在「角色工坊 → 我的角色 → 打开角色工作台」。学习搭子只复制它已保存的展示字段，形成独立本地副本；不读草稿、不复制系统提示或背景、不写回、不自动同步。未安装时本地角色仍完整可用。",
+          "en": "The Role Workbench dsh-plugin-persona-workbench is a separate optional plugin opened via Role Workshop → Your roles → Open Role Workbench. Study Buddy copies only saved presentation fields into independent local copies; it does not read drafts, copy system prompts or backgrounds, write back, or auto-sync. Local roles work fully without it."
+        },
+        "sourceIds": [
+          "src-6-c0"
+        ]
+      },
+      {
+        "id": "q-rehearsal-limit",
+        "nodeId": "node-rehearsal",
+        "type": "fill",
+        "order": 0,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "追问排练一轮最多可以回答几次？",
+          "en": "At most how many answers can one follow-up rehearsal round accept?"
+        },
+        "answer": [
+          "8",
+          "8 次",
+          "8次",
+          "八次",
+          "eight",
+          "eight answers",
+          "8 answers"
+        ],
+        "explanation": {
+          "zh": "每轮最多 8 次回答；第 8 次后只作简短收尾，不再提新问题。想继续要重新开始，只清空这次排练，不影响正式反讲记录。",
+          "en": "One round allows at most 8 answers; after the eighth it gives only a short closing without a new question. To continue, choose Start over, which clears only this rehearsal and does not affect formal retell records."
+        },
+        "sourceIds": [
+          "src-6-c0"
+        ]
+      },
+      {
+        "id": "q-rehearsal-evidence",
+        "nodeId": "node-rehearsal",
+        "type": "truefalse",
+        "order": 1,
+        "semanticVersion": 1,
+        "prompt": {
+          "zh": "追问排练里的回答可以作为正式证据，并会影响下一轮考官的判断。",
+          "en": "Answers in follow-up rehearsal can serve as formal evidence and affect what the next examiner round sees."
+        },
+        "answer": "false",
+        "explanation": {
+          "zh": "排练不评分、不产生证据，不改缺口、确认、FSRS、正式回答或下一轮考官材料，也不进入学习档案；它只在本机按角色保留独立的练习记录。",
+          "en": "Rehearsal does not grade, produce evidence, or change gaps, confirmations, FSRS, formal answers, or the next examiner round's material, and it does not enter the study archive. It keeps only a separate local practice thread per role."
+        },
+        "sourceIds": [
+          "src-6-c0"
         ]
       }
     ]

@@ -7,6 +7,7 @@
 - 课程包：`content/builtin/foundations.json`。字段包括 `packId`、`packRevision`、`updatedForVersion`、中英文 `changeSummary`，以及两套同构的课程文字、原文、知识点、题目和闪卡。
 - Host 物化：`lib/builtin.js`。它把当前语言的课程文字物化为普通课程数据，并在写入前校验题量、题型、答案、选项、引用、知识点层级、卡片、资源上限和中英文结构一致性。
 - 课程包随 npm 包发布，不需要新的运行依赖，也不得在打开课程时调用模型或访问网络。
+- 当前随包内容为 r6（适配 v1.7.9）：5 章、11 个可反讲知识点、22 道题、11 张回忆卡、6 本课程手册原文；r6 新增的两章四个知识点从待学习开始。
 - 改包后至少运行 `node --test test/builtin.test.mjs`、完整 `node --test test/*.test.mjs` 和交付校验。
 
 ## 稳定标识

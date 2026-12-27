@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.8",
-  "checkedAt": "2026-12-27T18:40:24+08:00",
+  "pluginVersion": "1.7.9",
+  "checkedAt": "2026-12-28T01:42:05+08:00",
   "dshVersion": "0.4.0-rc.1",
-  "notes": "v1.7.8 entry link and subtraction: this patch adds clickable Persona Workbench links and trims maintainer-only README material, removes the superseded LibraryView component plus orphaned helpers, and deletes 12 CSS classes and their responsive rules that were used only by that old component. No rendered current view changed, so the eight live UI images from v1.7.7 are retained after reviewing that none references the removed old library. The live plugin was rebuilt and reloaded; the 75-test suite, generated client check, README audit with zero warnings, and UI acceptance manifest checks passed. The unchanged interface claims remain manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
+  "notes": "v1.7.9 built-in course r6: this patch updates only the bundled bilingual content pack (two new chapters, four points, eight new questions, four new cards, two new handbook sources), tests, README, and related maintenance docs; browser UI source and the generated client were not changed. The eight live role editor, picker, and optional Role Workbench images from v1.7.7 remain valid for v1.7.9 because none shows the built-in course content. The changed course was not visually re-verified in the running DSH desktop: the local profile has an unfinished built-in cold retell round started 2026-12-24 that defers content updates under the pack rules, and after plugin and bundle disable-enable the opened panel still showed content pack r5. The r5-to-r6 progress-preservation, new-lessons-empty, structure, and deferred-update paths are covered by the 76 passing automated tests; no new screenshots were produced and no user round or user-owned course was modified.",
   "surfaces": [
     {
       "id": "wide-role-editor",

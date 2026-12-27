@@ -33,8 +33,8 @@ function userDraft() {
 
 function updatedPack() {
   const pack = structuredClone(loadBuiltinPack())
-  pack.packRevision = 6
-  pack.updatedForVersion = '1.0.1'
+  pack.packRevision = 7
+  pack.updatedForVersion = '1.7.10'
   pack.changeSummary = { zh: '测试更新：修正措辞并调整一道题。', en: 'Test update: clarify wording and change one question.' }
   const source = pack.content.questions.find(question => question.id === 'q-cycle-source')
   source.prompt.zh = '第一次打开学习搭子时，这门内置课程从哪里来？（措辞修订）'
@@ -79,22 +79,50 @@ function updatedPack() {
   return pack
 }
 
+function packBeforeGapLessons() {
+  const pack = structuredClone(loadBuiltinPack())
+  pack.packRevision = 5
+  pack.updatedForVersion = '1.0.0'
+  const addedNodes = new Set([
+    'chapter-gaps', 'node-misconceptions', 'node-delayed',
+    'chapter-roles', 'node-roles', 'node-rehearsal',
+  ])
+  pack.content.nodes = pack.content.nodes.filter(node => !addedNodes.has(node.id))
+  pack.content.questions = pack.content.questions.filter(question => !addedNodes.has(question.nodeId))
+  pack.content.sources = pack.content.sources.filter(source => !['src-5', 'src-6'].includes(source.id))
+  pack.changeSummary = { zh: 'r5 基线', en: 'r5 baseline' }
+  return pack
+}
+
 test('bundled foundations pack is bilingual, structurally stable, and within limits', () => {
   const pack = loadBuiltinPack()
   assert.equal(pack.packId, 'study-buddy-foundations')
-  assert.equal(pack.packRevision, 5)
+  assert.equal(pack.packRevision, 6)
+  assert.equal(pack.updatedForVersion, '1.7.9')
   const { zh, en } = validateBuiltinPack(pack)
   assert.equal(zh.title, '用好学习搭子：从资料到掌握')
   assert.equal(en.title, 'Getting the most from Study Buddy: sources to mastery')
-  assert.equal(zh.nodes.length, 10)
-  assert.equal(zh.questions.length, 14)
-  assert.equal(zh.cards.length, 7)
+  assert.equal(zh.nodes.length, 16)
+  assert.equal(zh.questions.length, 22)
+  assert.equal(zh.cards.length, 11)
   assert.deepEqual([...new Set(zh.questions.map(question => question.type))].sort(), ['fill', 'multi', 'short', 'single', 'truefalse'])
   assert.equal(zh.attempts.length, 0)
   assert.equal(en.nodes.some(node => node.title.includes('学习')), false)
-  assert.deepEqual(zh.chunks.map(chunk => chunk.id), ['src-1-c0', 'src-2-c0', 'src-3-c0', 'src-4-c0'])
+  assert.deepEqual(zh.chunks.map(chunk => chunk.id), ['src-1-c0', 'src-2-c0', 'src-3-c0', 'src-4-c0', 'src-5-c0', 'src-6-c0'])
   assert.equal(zh.nodes.find(node => node.id === 'node-retell').retellVersion, 1)
-  assert.equal(zh.nodes.every(node => Number.isInteger(node.retellVersion) && node.retellVersion >= 1), true)
+  assert.equal(zh.nodes.every(node => node.retellVersion === 1), true)
+  assert.deepEqual(zh.nodes.filter(node => node.parentId === null).map(node => node.id), [
+    'chapter-start', 'chapter-work', 'chapter-grow', 'chapter-gaps', 'chapter-roles',
+  ])
+  assert.equal(zh.questions.filter(question => question.semanticVersion === 2).map(question => question.id).join(','), 'q-review-scope')
+  assert.equal(zh.cards.filter(card => card.semanticVersion === 2).map(card => card.id).join(','), 'card-node-review')
+  for (const id of ['node-misconceptions', 'node-delayed', 'node-roles', 'node-rehearsal']) {
+    const node = zh.nodes.find(candidate => candidate.id === id)
+    assert.ok(node, `missing ${id}`)
+    assert.equal(node.retellVariants.length, 1, `${id} needs an authored variant cue`)
+    assert.equal(node.retellVersion, 1)
+    assert.equal(node.flashcardVersion, 1)
+  }
   for (const question of zh.questions) {
     for (const sourceId of question.sourceIds) assert.ok(zh.chunks.some(chunk => chunk.id === sourceId))
     assert.equal(typeof question.answer === 'string' || Array.isArray(question.answer), true)
@@ -114,11 +142,11 @@ test('first sync seeds one built-in course without touching user courses and rep
   const builtin = seeded.courses.find(course => course.origin === 'builtin')
   const user = seeded.courses.find(course => course.origin === 'user')
   assert.equal(builtin.id, 'builtin-study-buddy-foundations')
-  assert.equal(builtin.packRevision, 5)
-  assert.equal(builtin.updatedForVersion, '1.0.0')
+  assert.equal(builtin.packRevision, 6)
+  assert.equal(builtin.updatedForVersion, '1.7.9')
   assert.equal(builtin.contentLocale, 'zh')
   assert.equal(builtin.title, '用好学习搭子：从资料到掌握')
-  assert.equal(builtin.nodes.length, 10)
+  assert.equal(builtin.nodes.length, 16)
   assert.equal(user.title, 'My private course')
   assert.equal(memory.state.courses.find(course => course.origin === 'user').attempts.length, 0)
   assert.equal(seeded.courses.some(course => 'retired' in course), false)
@@ -188,12 +216,12 @@ test('pack revision keeps harmless edits, archives changed items, resets only af
   store = await openStudyStore(storageContext(memory), { builtinPack: updatedPack() })
   const updated = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(updated.builtinSync.action, 'updated')
-  assert.equal(updated.builtinSync.previousRevision, 5)
-  assert.equal(updated.builtinSync.packRevision, 6)
+  assert.equal(updated.builtinSync.previousRevision, 6)
+  assert.equal(updated.builtinSync.packRevision, 7)
   const builtin = updated.courses.find(item => item.origin === 'builtin')
   assert.equal(builtin.id, courseId)
-  assert.equal(builtin.packRevision, 6)
-  assert.equal(builtin.updatedForVersion, '1.0.1')
+  assert.equal(builtin.packRevision, 7)
+  assert.equal(builtin.updatedForVersion, '1.7.10')
   assert.equal(builtin.changeSummary, '测试更新：修正措辞并调整一道题。')
   assert.equal(builtin.questions.find(question => question.id === 'q-cycle-source').prompt, '第一次打开学习搭子时，这门内置课程从哪里来？（措辞修订）')
   assert.equal(builtin.questions.find(question => question.id === 'q-cycle-model').semanticVersion, 2)
@@ -224,6 +252,45 @@ test('pack revision keeps harmless edits, archives changed items, resets only af
   assert.match(historical.items.find(item => item.question.id === 'q-cycle-source').question.prompt, /措辞修订/)
 })
 
+test('r5 to r6 adds the gap and role lessons empty while preserving existing built-in progress', async () => {
+  const memory = {}
+  let store = await openStudyStore(storageContext(memory), { builtinPack: packBeforeGapLessons() })
+  let snapshot = await store.syncBuiltin({ locale: 'zh' })
+  const old = snapshot.courses.find(item => item.origin === 'builtin')
+  assert.equal(old.packRevision, 5)
+  assert.equal(old.nodes.length, 10)
+  assert.equal(old.questions.length, 14)
+  const session = await store.startSession({ courseId: old.id, mode: 'quiz', nodeId: 'node-cycle', count: 10 })
+  await store.answer({ courseId: old.id, sessionId: session.sessionId, questionId: 'q-cycle-source', response: 'b' })
+  await store.answer({ courseId: old.id, sessionId: session.sessionId, questionId: 'q-cycle-model', response: 'false' })
+  await store.endSession({ courseId: old.id, sessionId: session.sessionId })
+  snapshot = await store.review({ courseId: old.id, cardId: 'card-node-cycle', rating: 'good' })
+  const due = snapshot.courses.find(item => item.origin === 'builtin').cards.find(card => card.id === 'card-node-cycle').due
+  assert.ok(due)
+
+  store = await openStudyStore(storageContext(memory))
+  const updated = await store.syncBuiltin({ locale: 'zh' })
+  assert.equal(updated.builtinSync.action, 'updated')
+  assert.equal(updated.builtinSync.previousRevision, 5)
+  assert.equal(updated.builtinSync.packRevision, 6)
+  const builtin = updated.courses.find(item => item.origin === 'builtin')
+  assert.equal(builtin.packRevision, 6)
+  assert.equal(builtin.updatedForVersion, '1.7.9')
+  assert.equal(builtin.nodes.length, 16)
+  assert.equal(builtin.questions.length, 22)
+  assert.equal(builtin.mastery['node-cycle'].status, 'mastered')
+  assert.equal(builtin.mastery['node-cycle'].attempts, 2)
+  assert.equal(builtin.cards.find(card => card.id === 'card-node-cycle').due, due)
+  for (const id of ['node-misconceptions', 'node-delayed', 'node-roles', 'node-rehearsal']) {
+    assert.equal(builtin.nodes.some(node => node.id === id), true)
+    assert.equal(builtin.mastery[id].status, 'new')
+    assert.equal(builtin.mastery[id].attempts, 0)
+  }
+  const stored = memory.state.courses.find(item => item.origin === 'builtin')
+  assert.equal(stored.attempts.length, 2)
+  assert.equal(stored.sessions.length, 1)
+})
+
 test('an unfinished session defers content updates; reset clears progress without touching user courses', async () => {
   const memory = {}
   let store = await openStudyStore(storageContext(memory))
@@ -235,12 +302,12 @@ test('an unfinished session defers content updates; reset clears progress withou
   store = await openStudyStore(storageContext(memory), { builtinPack: updatedPack() })
   const deferred = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(deferred.builtinSync.action, 'deferred')
-  assert.equal(deferred.builtinSync.packRevision, 5)
-  assert.equal(deferred.courses.find(item => item.origin === 'builtin').packRevision, 5)
+  assert.equal(deferred.builtinSync.packRevision, 6)
+  assert.equal(deferred.courses.find(item => item.origin === 'builtin').packRevision, 6)
   await store.endSession({ courseId: builtin.id, sessionId: session.sessionId })
   const applied = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(applied.builtinSync.action, 'updated')
-  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 6)
+  assert.equal(applied.courses.find(item => item.origin === 'builtin').packRevision, 7)
   const goal = await store.updateCourse({ courseId: builtin.id, weeklyGoal: 5, expectedRevision: memory.state.courses.find(item => item.origin === 'builtin').revision })
   assert.equal(goal.courses.find(item => item.origin === 'builtin').weeklyGoal, 5)
   await assert.rejects(() => store.updateCourse({ courseId: builtin.id, title: 'Renamed', expectedRevision: memory.state.courses.find(item => item.origin === 'builtin').revision }), error => error.code === 'builtin-course-readonly')

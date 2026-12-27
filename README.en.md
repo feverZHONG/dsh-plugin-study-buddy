@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.8 (2026-12-27), entry link and subtraction**: the README now links directly to Persona Workbench. Removed the superseded library view, an orphaned relative-time helper, and 12 unused style selectors; maintainer-only build commands left the user README. Learning flows, role data, and evidence rules are unchanged.
+> **v1.7.9 (2026-12-28), built-in course r6**: the bundled course *Getting the most from Study Buddy: sources to mastery* now covers the misconception notebook and immediate/delayed verification, Role Workshop and the optional Role Workbench, and follow-up rehearsal boundaries, with updated scope for model calls. Existing points, questions, and progress are kept; two new chapters with four points start not learned. The content pack moves from r5 to r6.
 
 ## What is Study Buddy?
 
