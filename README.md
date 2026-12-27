@@ -66,6 +66,7 @@ DeepSeek Harness（DSH）WebUI 里的学习同伴插件。学习搭子陪你读�
 | Client | `client-src/` 构建成 `client.js`，React 由 DSH 提供 |
 | 数据域 | DSH `storageDomain` 的 `study_buddy`；角色与对话另存浏览器本地 |
 | 模型服务 | DSH `llm` 与 `agentDefaultModel`；没有模型时已有课程仍可阅读、作答、复习与自评 |
+| 插件目录 | [dshmarket 收录页](https://awesome-dsh-plugin.com/p/feverZHONG/dsh-plugin-study-buddy/) |
 
 依赖 `ts-fsrs`、`pdfjs-dist`、`mammoth`、`fflate`，版本见 `package-lock.json`。
 

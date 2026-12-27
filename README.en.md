@@ -66,6 +66,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 | Client | `client-src/` builds to `client.js`; DSH supplies React |
 | Storage | DSH `storageDomain` `study_buddy`; roles and conversations in browser localStorage |
 | Models | DSH `llm` and `agentDefaultModel`; existing courses remain readable, answerable, and reviewable without a model |
+| Plugin directory | [dshmarket listing](https://awesome-dsh-plugin.com/p/feverZHONG/dsh-plugin-study-buddy/) |
 
 Dependencies: `ts-fsrs`, `pdfjs-dist`, `mammoth`, and `fflate`; versions are in `package-lock.json`.
 
