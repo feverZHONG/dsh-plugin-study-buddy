@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.5 (2026-12-27), DSH 0.4 compatibility maintenance**: adopts DSH 0.4.0-rc.1 as the supported baseline, updates `engines.dsh`, and rechecks the Host, Client, model, and panel entry points used by the plugin. It changes no runtime features; courses, roles, grading, evidence, storage, and UI behavior remain unchanged.
+> **v1.7.6 (2026-12-27), missing-avatar layout fix**: when a role has no avatar or its image cannot be decoded, role pickers and import lists show a fixed-size circular initial fallback instead of a stretched row. Role data, grading, and evidence rules are unchanged.
 
 ## What is Study Buddy?
 

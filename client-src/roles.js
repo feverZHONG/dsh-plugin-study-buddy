@@ -438,8 +438,12 @@
     }
 
     function PersonaAvatar({ persona, name, size = 32 }) {
-      if (persona?.avatar) return h('img', { className:'sb-roleAvatar', src:persona.avatar, alt:'', width:size, height:size, style:{ width:size, height:size } })
-      const label = (name || persona?.name || '·').trim().slice(0, 1) || '·'
+      const avatar = typeof persona?.avatar === 'string' ? persona.avatar : ''
+      const [failedAvatar, setFailedAvatar] = useState(null)
+      useEffect(() => { setFailedAvatar(null) }, [avatar])
+      const label = Array.from((typeof name === 'string' ? name : typeof persona?.name === 'string' ? persona.name : '').trim())[0] || '·'
+      if (avatar && failedAvatar !== avatar) return h('img', { className:'sb-roleAvatar', src:avatar, alt:'', width:size, height:size, draggable:false,
+        style:{ width:size, height:size }, onError:() => setFailedAvatar(avatar) })
       return h('span', { className:'sb-roleAvatar sb-roleAvatarFallback', style:{ width:size, height:size, fontSize:Math.max(12, Math.round(size * .42)) }, 'aria-hidden':'true' }, label)
     }
 
@@ -742,12 +746,12 @@
           h('div', { className:'sb-rolePickerList' },
             h('button', { type:'button', className:classNames('sb-roleOption', !role && 'sb-roleOptionSelected'), onClick:() => choose(slot, null) },
               h(PersonaAvatar, { persona:null, name:'·', size:36 }),
-              h('span', null, h('strong', null, slotMeta[slot]?.neutral ?? ''), h('span', { className:'sb-small sb-muted' }, t('role.neutralHint')))),
+              h('span', { className:'sb-roleOptionText' }, h('strong', null, slotMeta[slot]?.neutral ?? ''), h('span', { className:'sb-small sb-muted' }, t('role.neutralHint')))),
             profiles.map(item => {
               const ref = `local:${item.id}`
               return h('button', { key:item.id, type:'button', className:classNames('sb-roleOption', role?.ref === ref && 'sb-roleOptionSelected'), onClick:() => choose(slot, ref) },
                 h(PersonaAvatar, { persona:item, size:36 }),
-                h('span', null, h('strong', null, item.name), h('span', { className:'sb-small sb-muted' }, item.identity || item.speechStyle || t('role.noDescription'))))
+                h('span', { className:'sb-roleOptionText' }, h('strong', null, item.name), h('span', { className:'sb-small sb-muted' }, item.identity || item.speechStyle || t('role.noDescription'))))
             })))
       } else if (view === 'import') {
         body = h('div', { className:'sb-rolePickerView' },
@@ -759,7 +763,7 @@
           ready && personas.length === 0 ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importEmpty'))) : null,
           ready ? h('div', { className:'sb-rolePickerList' }, personas.map(persona => h('div', { key:persona.id, className:'sb-roleOption sb-roleImportOption' },
             h(PersonaAvatar, { persona, size:36 }),
-            h('span', null, h('strong', null, optionLabel(persona)), h('span', { className:'sb-small sb-muted' }, persona.identity || persona.speechStyle || t('role.noDescription'))),
+            h('span', { className:'sb-roleOptionText' }, h('strong', null, optionLabel(persona)), h('span', { className:'sb-small sb-muted' }, persona.identity || persona.speechStyle || t('role.noDescription'))),
             h(Btn, { small:true, disabled:busy, onClick:() => void importPersona(persona) }, t('role.importCopy'))))) : null)
       } else if (view === 'library') {
         body = h('div', { className:'sb-roleLibraryView' },

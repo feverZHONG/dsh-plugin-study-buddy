@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.5",
-  "checkedAt": "2026-12-27T15:02:04+08:00",
+  "pluginVersion": "1.7.6",
+  "checkedAt": "2026-12-27T17:44:43+08:00",
   "dshVersion": "0.4.0-rc.1",
-  "notes": "v1.7.5 DSH 0.4 compatibility maintenance: the four current role-editor views were reviewed again in real DSH 0.4.0-rc.1 at the same wide, regular, narrow, and short window sizes, replacing the prior v1.7.4 evidence captured on DSH 0.3.0-rc.5. A synthetic temporary draft filled every presentation field and updated the preview; the draft was discarded, no synthetic role was saved, and the existing roles and bindings were left in place. Wide and short use an empty new-role editor with display name focused; regular and narrow use the unsaved synthetic draft. Observed: controls do not intrude into the preview at wide or regular width; narrow switches to one column with the preview below the form; the header, focused name field, and footer actions remain reachable in the short window; preview rows wrap inside the card and the card labels itself as presentation data rather than a model reply. Chinese copy and all four screenshots were visually inspected; English key parity, preview fallback copy, and helper behavior are covered by tests, but no English live screenshot was captured. These are manual observations plus unit-tested helpers, not a pixel-diff or a learning-effect claim.",
+  "notes": "v1.7.6 role-avatar fallback fix: real DSH 0.4.0-rc.1 was reloaded and observed at 1806x959, 728x884, and the desktop minimum width of 652x876. No-avatar fallbacks now remain circular at the same size and alignment as image avatars in the role picker, including the neutral default and a custom role without an avatar. At 652px, a temporary role with a deliberately long English name wrapped only in the text column while its 36px fallback stayed circular. The temporary roles were deleted, the existing three roles and their bindings were left in place, and the window was restored to maximized. The wide editor was recaptured in this version with empty display fields and focused display name; the regular, narrow, and short editor images were retained from v1.7.5 after full-size visual review because the fix changes only avatar sizing/failure fallback and those views still show square circular fallbacks with no overlap. The image-decode-failure transition is covered by the component source and regression assertions, not by a separately captured corrupt-image screenshot. Chinese live screenshots and the long English display label were observed; a complete English UI screenshot was not captured. These are manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
   "surfaces": [
     {
       "id": "wide-role-editor",
@@ -61,6 +61,34 @@
         "The dialog fits inside the available short window instead of using a fixed viewport-height value.",
         "Header, boundary, editor heading, focused name field, and both footer actions are reachable; the body scrolls to the remaining fields.",
         "The preview card remains inside the same editor body rather than overlaying the form or footer."
+      ]
+    },
+    {
+      "id": "wide-role-picker-no-avatar",
+      "width": 1806,
+      "height": 959,
+      "pixelRatio": 1,
+      "state": "wide role picker with the neutral fallback, image avatars, and a temporary custom role without an avatar (role removed after observation)",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-role-picker-no-avatar.png",
+      "checks": [
+        "The neutral default and the custom role without an avatar occupy fixed circular slots aligned with the adjacent image avatars; neither becomes a full-width pill.",
+        "The text column fills the remaining width while the avatar keeps its own 36px square slot.",
+        "The temporary no-avatar role was deleted after observation and existing roles and bindings were left unchanged."
+      ]
+    },
+    {
+      "id": "narrow-role-picker-wrapped-label",
+      "width": 652,
+      "height": 876,
+      "pixelRatio": 1,
+      "state": "role picker at desktop minimum width with a temporary custom role named with a deliberately long English label and no avatar (role removed after observation)",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-role-picker-wrapped-label.png",
+      "checks": [
+        "The long English display name wraps to two lines inside the text column without stretching or shrinking the avatar.",
+        "The no-avatar fallback remains a 36px circle aligned with the image avatars in the other rows, and the row grows only to fit its text.",
+        "The dialog scrolls within its own body while the footer remains visible; the temporary role was removed and the window was restored afterward."
       ]
     }
   ]

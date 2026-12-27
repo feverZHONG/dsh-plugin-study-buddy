@@ -211,6 +211,17 @@ test('role workshop keeps dialog, focus, and validation contracts in the generat
   assert.equal(css.includes('max-height:calc(100vh - 14px)'), false)
 })
 
+test('role option avatars keep their own slot when no picture can be rendered', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'client-src', 'roles.js'), 'utf8')
+  const css = fs.readFileSync(path.join(ROOT, 'client-src', 'story-styles.js'), 'utf8')
+  assert.equal((source.match(/className:'sb-roleOptionText'/g) || []).length, 3)
+  assert.match(source, /onError:\(\) => setFailedAvatar\(avatar\)/)
+  assert.match(source, /if \(avatar && failedAvatar !== avatar\) return h\('img'/)
+  assert.equal(css.includes('.sb-roleOption > span'), false)
+  assert.match(css, /\.sb-roleOptionText \{[^}]*flex:1;/)
+  assert.match(css, /\.sb-roleAvatar \{[^}]*flex:none;[^}]*border-radius:50%;[^}]*overflow:hidden;/)
+})
+
 test('old workbench-bound slots become local snapshots without writing prompt or background', () => {
   const client = loadClient(makeStorage()).__test
   const workbench = [{
