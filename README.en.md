@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.4 (2026-12-25), descriptions and deliverables trimmed**: removes older acceptance screenshots and repeated explanations, and shortens both READMEs, the package description, and UI metadata. The interface, role fields, grading, evidence, storage, and runtime behavior are unchanged.
+> **v1.7.5 (2026-12-27), DSH 0.4 compatibility maintenance**: adopts DSH 0.4.0-rc.1 as the supported baseline, updates `engines.dsh`, and rechecks the Host, Client, model, and panel entry points used by the plugin. It changes no runtime features; courses, roles, grading, evidence, storage, and UI behavior remain unchanged.
 
 ## What is Study Buddy?
 
@@ -70,8 +70,8 @@ Rebuild `client.js` after changing `client-src/`. Tests use local drafts, fake m
 | Item | Details |
 |:--|:--|
 | Package | `@feverZHONG/dsh-plugin-study-buddy` (loader row `study-buddy`, same client module id) |
-| Runtime | DSH 0.3.0-rc.5 |
-| `engines.dsh` | `^0.3.0-rc.5` |
+| Runtime | DSH 0.4.0-rc.1 |
+| `engines.dsh` | `^0.4.0-rc.1` |
 | Host | ESM, `index.js` + `lib/` |
 | Client | `client-src/` builds to `client.js`; DSH supplies React |
 | Storage | DSH `storageDomain` `study_buddy`; roles and conversations in browser localStorage |

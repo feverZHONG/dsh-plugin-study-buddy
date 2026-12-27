@@ -6,7 +6,7 @@ DeepSeek Harness（DSH）WebUI 里的学习同伴插件。学习搭子陪你读�
 
 > **分类：代码插件（Host + Web Client）· 学习与复习（`education`）**
 >
-> **v1.7.4（2026-12-25）描述与交付物减负**：删除旧版本验收截图和重复说明，压缩中英文 README、包描述与界面元描述。界面、角色字段、评分、证据、存储与运行行为不变。
+> **v1.7.5（2026-12-27）DSH 0.4 兼容性维护**：以 DSH 0.4.0-rc.1 为支持基线，更新 `engines.dsh`，并核对插件使用的 Host、Client、模型与面板入口。没有运行时功能变更，课程、角色、评分、证据、存储与界面行为不变。
 
 ## 学习搭子是什么
 
@@ -70,8 +70,8 @@ node ..\..\.dsh\skills\dsh-plugin-delivery\scripts\plugin-delivery.mjs validate 
 | 项目 | 说明 |
 |:--|:--|
 | 包标识 | `@feverZHONG/dsh-plugin-study-buddy`（Loader 行 `study-buddy`，客户端模块 id 相同） |
-| 运行版本 | DSH 0.3.0-rc.5 |
-| `engines.dsh` | `^0.3.0-rc.5` |
+| 运行版本 | DSH 0.4.0-rc.1 |
+| `engines.dsh` | `^0.4.0-rc.1` |
 | Host | ESM，`index.js` + `lib/` |
 | Client | `client-src/` 构建成 `client.js`，React 由 DSH 提供 |
 | 数据域 | DSH `storageDomain` 的 `study_buddy`；角色与对话另存浏览器本地 |

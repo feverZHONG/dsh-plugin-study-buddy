@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.4",
-  "checkedAt": "2026-12-25T19:55:00+08:00",
-  "dshVersion": "0.3.0-rc.5",
-  "notes": "v1.7.4 description and deliverable cleanup: the role-editor evidence was reduced to the four current views from the v1.7.3 real DSH 0.3.0-rc.5 review; UI and runtime behavior are unchanged. Older role-workshop, retell, and rehearsal captures from earlier versions were removed instead of being retained as if they were current acceptance. A synthetic temporary draft filled every presentation field to check that the preview reflects it; the draft was discarded. A separate named temporary role was saved and deleted, and the existing roles and bindings were left in place. Observed in v1.7.3 and unchanged here: field controls no longer intrude into the preview, the narrow editor stacks the preview below the form, header and footer remain reachable, a blank name puts an inline error beside the field and returns focus there, cancelling unsaved changes keeps the editor open, Tab/Shift+Tab wrap inside the dialog, arrow keys switch tabs, and Escape returns or closes. Chinese copy and the screenshots were visually inspected; English key parity, preview fallback copy, and long-text wrapping rules are covered by tests, but no English live screenshot was captured. These are manual observations plus unit-tested helpers, not a pixel-diff or a learning-effect claim.",
+  "pluginVersion": "1.7.5",
+  "checkedAt": "2026-12-27T15:02:04+08:00",
+  "dshVersion": "0.4.0-rc.1",
+  "notes": "v1.7.5 DSH 0.4 compatibility maintenance: the four current role-editor views were reviewed again in real DSH 0.4.0-rc.1 at the same wide, regular, narrow, and short window sizes, replacing the prior v1.7.4 evidence captured on DSH 0.3.0-rc.5. A synthetic temporary draft filled every presentation field and updated the preview; the draft was discarded, no synthetic role was saved, and the existing roles and bindings were left in place. Wide and short use an empty new-role editor with display name focused; regular and narrow use the unsaved synthetic draft. Observed: controls do not intrude into the preview at wide or regular width; narrow switches to one column with the preview below the form; the header, focused name field, and footer actions remain reachable in the short window; preview rows wrap inside the card and the card labels itself as presentation data rather than a model reply. Chinese copy and all four screenshots were visually inspected; English key parity, preview fallback copy, and helper behavior are covered by tests, but no English live screenshot was captured. These are manual observations plus unit-tested helpers, not a pixel-diff or a learning-effect claim.",
   "surfaces": [
     {
       "id": "wide-role-editor",
@@ -46,7 +46,7 @@
       "checks": [
         "The editor switches to one column: the form fields use the available width and the preview follows below them.",
         "All preview rows wrap inside the card, and the closing note remains readable without horizontal scrolling.",
-        "The footer Close and Save actions are not covered by the host floating button."
+        "The footer Cancel and Save actions are visible and not covered by the host floating button."
       ]
     },
     {
@@ -60,7 +60,7 @@
       "checks": [
         "The dialog fits inside the available short window instead of using a fixed viewport-height value.",
         "Header, boundary, editor heading, focused name field, and both footer actions are reachable; the body scrolls to the remaining fields.",
-        "The preview follows the same body scroll rather than clipping independently of the form."
+        "The preview card remains inside the same editor body rather than overlaying the form or footer."
       ]
     }
   ]
