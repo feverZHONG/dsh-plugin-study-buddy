@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.6 (2026-12-27), missing-avatar layout fix**: when a role has no avatar or its image cannot be decoded, role pickers and import lists show a fixed-size circular initial fallback instead of a stretched row. Role data, grading, and evidence rules are unchanged.
+> **v1.7.7 (2026-12-27), Role Workbench entry**: the Role Workshop now explains the separate optional `dsh-plugin-persona-workbench` plugin and offers an **Open Role Workbench** entry. Study Buddy still copies saved presentation fields only; it does not depend on that plugin, read drafts, write back, or auto-sync.
 
 ## What is Study Buddy?
 
@@ -22,6 +22,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 - **Reading and closed-book retell**: read by chapter, close the source, and explain from memory. First answers stay blind to overviews, source text, and old answers. The examiner cites the source, asks one focused follow-up; you decide the gaps.
 - **Role workshop**: create, edit, duplicate, or delete local roles with an avatar and presentation fields for companion, mentor, and examiner. All three share one whitelist and never receive arbitrary prompts, background, or grading rules.
+- **Optional Persona Workbench**: open the separate dsh-plugin-persona-workbench from **Role Workshop → Your roles**, or import saved roles as independent local copies. No auto-sync or write-back; local roles still work without it.
 - **Post-round follow-up rehearsal**: after a completed round, keep practicing the same point in the examiner-presentation style. Up to 8 exchanges; no score and no change to gaps, schedules, or evidence.
 - **Misconceptions and two verification levels**: gaps you confirm enter the misconception notebook. A new hint-free cold retell is immediate evidence; after 24 hours, a delayed variant uses a changed cue. You personally confirm or undo both.
 - **Study archive and courses**: export records as local JSON; restores are checked and previewed, replace the whole record, and keep one undo. Use the bundled course, or import common document formats for a model to draft reviewable courses.

@@ -149,7 +149,9 @@
 .sb-roleCardText { min-width:0; flex:1; }
 .sb-roleCardText h3 { margin:0 0 2px; font-size:14px; overflow-wrap:anywhere; }
 .sb-roleCardText p { margin:0; }
-.sb-roleImportBox { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; }
+.sb-roleImportBox { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; }
+.sb-roleImportCopy { flex:1 1 280px; min-width:0; }
+.sb-roleImportActions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; flex:0 1 auto; max-width:100%; }
 .sb-roleImportBox p { margin:3px 0 0; }
 .sb-roleOption { display:flex; align-items:flex-start; gap:9px; width:100%; padding:10px 11px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); cursor:pointer; text-align:left; }
 .sb-roleOption:hover { border-color:var(--dsw-alias-brand-primary); }
@@ -271,6 +273,8 @@
   .sb-roleFoot > .sb-small { max-width:100%; }
   .sb-roleCards { grid-template-columns:1fr; }
   .sb-roleImportBox, .sb-roleAssignBar, .sb-roleLibraryBar { flex-direction:column; align-items:stretch; }
+  .sb-roleImportCopy, .sb-roleImportActions { flex:none; }
+  .sb-roleImportActions { justify-content:flex-start; }
   .sb-roleSlotCard { padding:12px; }
   .sb-rehearsalEntry { flex-direction:column; align-items:stretch; }
   .sb-rehearsalHead { flex-direction:column; }

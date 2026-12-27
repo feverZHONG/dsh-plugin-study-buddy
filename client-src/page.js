@@ -177,6 +177,7 @@
         deleteRole,
         importPersona,
         refresh:refreshPersonas,
+        openWorkbench: () => props.openWorkbench?.() === true,
       }
       let content
       if (loading) {

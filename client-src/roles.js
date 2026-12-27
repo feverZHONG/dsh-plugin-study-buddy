@@ -498,9 +498,16 @@
       const personas = directory.personas ?? []
       const unavailable = directory.status === 'error'
       const ready = directory.status === 'ready'
+      const workbenchStatus = ready
+        ? personas.length ? t('role.workbenchAvailable') : t('role.importEmpty')
+        : unavailable ? t('role.importUnavailable') : t('role.importLoading')
       const dirty = view === 'edit' && JSON.stringify(editing) !== JSON.stringify(original ?? emptyRoleDraft())
       const optionLabel = persona => persona.origin ? `${persona.name} · ${persona.origin}` : persona.name
 
+      function openWorkbench() {
+        setNotice('')
+        if (!roles.openWorkbench?.()) setNotice(t('role.workbenchOpenFailed'))
+      }
       function back() {
         setNotice('')
         if (view === 'edit' && dirty && !window.confirm(t('role.leaveConfirm'))) return
@@ -758,6 +765,7 @@
           h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backLibrary')}`),
           h('h3', null, t('role.importTitle')),
           h('p', { className:'sb-small sb-muted' }, t('role.importHint')),
+          h('div', { className:'sb-row' }, h(Btn, { small:true, variant:'primary', onClick:openWorkbench }, t('role.workbenchOpen'))),
           directory.status === 'loading' ? h(Spinner, { label:t('role.importLoading') }) : null,
           unavailable ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importUnavailable'))) : null,
           ready && personas.length === 0 ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importEmpty'))) : null,
@@ -780,8 +788,12 @@
                 h(Btn, { small:true, onClick:() => copyRole(role) }, t('role.duplicate')),
                 h(Btn, { small:true, variant:'danger', onClick:() => eraseRole(role) }, t('role.delete')))))),
           h('div', { className:'sb-roleImportBox' },
-            h('div', null, h('strong', null, t('role.workbenchTitle')), h('p', { className:'sb-small sb-muted' }, ready && personas.length ? t('role.workbenchAvailable') : unavailable ? t('role.importUnavailable') : t('role.importLoading'))),
-            h('div', { className:'sb-row' },
+            h('div', { className:'sb-roleImportCopy' },
+              h('strong', null, t('role.workbenchTitle')),
+              h('p', { className:'sb-small sb-muted' }, t('role.workbenchLead')),
+              h('p', { className:'sb-roleHint' }, workbenchStatus)),
+            h('div', { className:'sb-roleImportActions' },
+              h(Btn, { small:true, variant:'primary', onClick:openWorkbench }, t('role.workbenchOpen')),
               h(Btn, { small:true, onClick:() => { void roles.refresh(); setNotice('') } }, t('role.refresh')),
               ready && personas.length ? h(Btn, { small:true, onClick:() => setView('import') }, t('role.importOpen')) : null)))
       } else {

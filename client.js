@@ -532,8 +532,11 @@ function round1(value) {
       'role.libraryTitle':'我的角色',
       'role.libraryLead':'只保存在此浏览器。编辑同一个角色会保留它的对话；换角色时对话按角色分开。',
       'role.noRoles':'还没有自己的角色。创建一个，或从角色工作台导入。',
-      'role.workbenchTitle':'从角色工作台导入（可选）',
-      'role.workbenchAvailable':'把已有角色复制一份到学习搭子；导入后独立编辑，不会同步。',
+      'role.workbenchTitle':'角色工作台（独立可选插件）',
+      'role.workbenchLead':'角色工作台是独立的可选插件 dsh-plugin-persona-workbench，用来集中创建、编辑和保存人设。学习搭子不依赖它也能使用自己的角色。',
+      'role.workbenchAvailable':'只把已保存角色复制一份；导入后独立编辑，不会自动同步，也不读取草稿或写回工作台。',
+      'role.workbenchOpen':'打开角色工作台',
+      'role.workbenchOpenFailed':'未找到角色工作台面板。请确认已安装并启用独立插件 dsh-plugin-persona-workbench；本地角色仍可正常使用。',
       'role.importOpen':'查看可导入角色',
       'role.importTitle':'从角色工作台导入',
       'role.importHint':'只复制姓名、头像、称呼、身份、关系、性格、说话方式和口头禅。不会复制系统提示或背景，也不会写回工作台。',
@@ -541,8 +544,8 @@ function round1(value) {
       'role.imported':'已导入「{name}」为本地角色。',
       'role.importFailed':'没能导入这个角色。',
       'role.importLoading':'正在读取角色工作台…',
-      'role.importUnavailable':'角色工作台未安装、未启用或暂时不可用。你仍可新建和使用自己的角色。',
-      'role.importEmpty':'角色工作台里还没有角色。',
+      'role.importUnavailable':'当前读不到角色工作台。它可能需要单独安装并启用；你仍可新建和使用自己的角色。',
+      'role.importEmpty':'角色工作台里还没有已保存角色。可以打开它创建一个，回来后点「重新读取」。',
       'role.migratedWorkbench':'已把正在使用的角色工作台角色保存为本地副本（{count} 个），之后不再依赖工作台。',
     })
 
@@ -650,8 +653,11 @@ function round1(value) {
       'role.libraryTitle':'My roles',
       'role.libraryLead':'Stored in this browser only. Editing one role keeps its threads; switching roles keeps each role’s conversations separate.',
       'role.noRoles':'No custom roles yet. Create one or import from Role Workbench.',
-      'role.workbenchTitle':'Import from Role Workbench (optional)',
-      'role.workbenchAvailable':'Copy an existing role into Study Buddy. The copy is edited independently and does not sync.',
+      'role.workbenchTitle':'Role Workbench (separate optional plugin)',
+      'role.workbenchLead':'Role Workbench is the separate optional dsh-plugin-persona-workbench plugin for creating, editing, and saving personas. Study Buddy works without it and still keeps its own local roles.',
+      'role.workbenchAvailable':'Only saved roles are copied. The copy is edited independently, never auto-synced, and Study Buddy never reads drafts or writes back.',
+      'role.workbenchOpen':'Open Role Workbench',
+      'role.workbenchOpenFailed':'The Role Workbench panel was not found. Make sure the separate optional dsh-plugin-persona-workbench plugin is installed and enabled; local roles still work.',
       'role.importOpen':'View importable roles',
       'role.importTitle':'Import from Role Workbench',
       'role.importHint':'Only name, avatar, forms of address, identity, relationship, surface personality, speaking style, and catchphrases are copied. No system prompt or background, and nothing is written back.',
@@ -659,8 +665,8 @@ function round1(value) {
       'role.imported':'Imported “{name}” as a local role.',
       'role.importFailed':'Could not import that role.',
       'role.importLoading':'Reading Role Workbench…',
-      'role.importUnavailable':'Role Workbench is not installed, enabled, or reachable. You can still create and use your own roles.',
-      'role.importEmpty':'Role Workbench has no roles yet.',
+      'role.importUnavailable':'Role Workbench cannot be reached right now. It may need to be installed and enabled separately; you can still create and use local roles.',
+      'role.importEmpty':'Role Workbench has no saved roles yet. Open it to create one, then choose Read again when you return.',
       'role.migratedWorkbench':'Saved your in-use Role Workbench roles as local copies ({count}); they no longer depend on the workbench.',
     })
 
@@ -1164,9 +1170,16 @@ function round1(value) {
       const personas = directory.personas ?? []
       const unavailable = directory.status === 'error'
       const ready = directory.status === 'ready'
+      const workbenchStatus = ready
+        ? personas.length ? t('role.workbenchAvailable') : t('role.importEmpty')
+        : unavailable ? t('role.importUnavailable') : t('role.importLoading')
       const dirty = view === 'edit' && JSON.stringify(editing) !== JSON.stringify(original ?? emptyRoleDraft())
       const optionLabel = persona => persona.origin ? `${persona.name} · ${persona.origin}` : persona.name
 
+      function openWorkbench() {
+        setNotice('')
+        if (!roles.openWorkbench?.()) setNotice(t('role.workbenchOpenFailed'))
+      }
       function back() {
         setNotice('')
         if (view === 'edit' && dirty && !window.confirm(t('role.leaveConfirm'))) return
@@ -1424,6 +1437,7 @@ function round1(value) {
           h('button', { type:'button', className:'sb-roleBack', onClick:back }, `← ${t('role.backLibrary')}`),
           h('h3', null, t('role.importTitle')),
           h('p', { className:'sb-small sb-muted' }, t('role.importHint')),
+          h('div', { className:'sb-row' }, h(Btn, { small:true, variant:'primary', onClick:openWorkbench }, t('role.workbenchOpen'))),
           directory.status === 'loading' ? h(Spinner, { label:t('role.importLoading') }) : null,
           unavailable ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importUnavailable'))) : null,
           ready && personas.length === 0 ? h('div', { className:'sb-roleNotice' }, h('p', null, t('role.importEmpty'))) : null,
@@ -1446,8 +1460,12 @@ function round1(value) {
                 h(Btn, { small:true, onClick:() => copyRole(role) }, t('role.duplicate')),
                 h(Btn, { small:true, variant:'danger', onClick:() => eraseRole(role) }, t('role.delete')))))),
           h('div', { className:'sb-roleImportBox' },
-            h('div', null, h('strong', null, t('role.workbenchTitle')), h('p', { className:'sb-small sb-muted' }, ready && personas.length ? t('role.workbenchAvailable') : unavailable ? t('role.importUnavailable') : t('role.importLoading'))),
-            h('div', { className:'sb-row' },
+            h('div', { className:'sb-roleImportCopy' },
+              h('strong', null, t('role.workbenchTitle')),
+              h('p', { className:'sb-small sb-muted' }, t('role.workbenchLead')),
+              h('p', { className:'sb-roleHint' }, workbenchStatus)),
+            h('div', { className:'sb-roleImportActions' },
+              h(Btn, { small:true, variant:'primary', onClick:openWorkbench }, t('role.workbenchOpen')),
               h(Btn, { small:true, onClick:() => { void roles.refresh(); setNotice('') } }, t('role.refresh')),
               ready && personas.length ? h(Btn, { small:true, onClick:() => setView('import') }, t('role.importOpen')) : null)))
       } else {
@@ -2259,7 +2277,9 @@ function round1(value) {
 .sb-roleCardText { min-width:0; flex:1; }
 .sb-roleCardText h3 { margin:0 0 2px; font-size:14px; overflow-wrap:anywhere; }
 .sb-roleCardText p { margin:0; }
-.sb-roleImportBox { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; }
+.sb-roleImportBox { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 13px; border:1px dashed var(--dsw-alias-border-l2); border-radius:11px; }
+.sb-roleImportCopy { flex:1 1 280px; min-width:0; }
+.sb-roleImportActions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; flex:0 1 auto; max-width:100%; }
 .sb-roleImportBox p { margin:3px 0 0; }
 .sb-roleOption { display:flex; align-items:flex-start; gap:9px; width:100%; padding:10px 11px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); cursor:pointer; text-align:left; }
 .sb-roleOption:hover { border-color:var(--dsw-alias-brand-primary); }
@@ -2381,6 +2401,8 @@ function round1(value) {
   .sb-roleFoot > .sb-small { max-width:100%; }
   .sb-roleCards { grid-template-columns:1fr; }
   .sb-roleImportBox, .sb-roleAssignBar, .sb-roleLibraryBar { flex-direction:column; align-items:stretch; }
+  .sb-roleImportCopy, .sb-roleImportActions { flex:none; }
+  .sb-roleImportActions { justify-content:flex-start; }
   .sb-roleSlotCard { padding:12px; }
   .sb-rehearsalEntry { flex-direction:column; align-items:stretch; }
   .sb-rehearsalHead { flex-direction:column; }
@@ -5000,6 +5022,7 @@ function round1(value) {
         deleteRole,
         importPersona,
         refresh:refreshPersonas,
+        openWorkbench: () => props.openWorkbench?.() === true,
       }
       let content
       if (loading) {
@@ -5037,6 +5060,16 @@ function round1(value) {
       return h(StudyGlyph, { size })
     }
 
+    function openPersonaWorkbench(layout) {
+      if (!layout || typeof layout.selectPanel !== 'function') return false
+      try {
+        layout.selectPanel('persona-workbench')
+        return true
+      } catch {
+        return false
+      }
+    }
+
     function apply(ctx) {
       ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'study-buddy: dictionaries')
       const t = ctx.locale.bind(NS)
@@ -5052,6 +5085,7 @@ function round1(value) {
         inject: () => ({
           getLocaleSnapshot: () => ctx.locale.getSnapshot(),
           subscribeLocale: listener => ctx.locale.subscribe(listener),
+          openWorkbench: () => openPersonaWorkbench(ctx.layout),
         }),
       }, StudyBuddyPage))
     }
@@ -5072,6 +5106,7 @@ function round1(value) {
         rolePreviewLines,
         migrateLegacyRoleThreads, rekeyRoleThreads, clearRoleLocalData, newRoleId, ROLE_LIMIT, ROLE_AVATAR_MAX,
         mentorReviewSessions,
+        openPersonaWorkbench,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
         paneModeForWidth, retellLayoutForWidth, retellActionPhase, retellPromptCopy,

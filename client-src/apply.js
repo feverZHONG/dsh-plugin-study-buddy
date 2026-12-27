@@ -2,6 +2,16 @@
       return h(StudyGlyph, { size })
     }
 
+    function openPersonaWorkbench(layout) {
+      if (!layout || typeof layout.selectPanel !== 'function') return false
+      try {
+        layout.selectPanel('persona-workbench')
+        return true
+      } catch {
+        return false
+      }
+    }
+
     function apply(ctx) {
       ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'study-buddy: dictionaries')
       const t = ctx.locale.bind(NS)
@@ -17,6 +27,7 @@
         inject: () => ({
           getLocaleSnapshot: () => ctx.locale.getSnapshot(),
           subscribeLocale: listener => ctx.locale.subscribe(listener),
+          openWorkbench: () => openPersonaWorkbench(ctx.layout),
         }),
       }, StudyBuddyPage))
     }
@@ -37,6 +48,7 @@
         rolePreviewLines,
         migrateLegacyRoleThreads, rekeyRoleThreads, clearRoleLocalData, newRoleId, ROLE_LIMIT, ROLE_AVATAR_MAX,
         mentorReviewSessions,
+        openPersonaWorkbench,
         rehearsalThreadKey, loadRehearsalThread, saveRehearsalThread, clearCourseRehearsalPrefs,
         rehearsalSourceAttempt, rehearsalEligibleSession, rehearsalProgress,
         paneModeForWidth, retellLayoutForWidth, retellActionPhase, retellPromptCopy,

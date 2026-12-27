@@ -222,6 +222,23 @@ test('role option avatars keep their own slot when no picture can be rendered', 
   assert.match(css, /\.sb-roleAvatar \{[^}]*flex:none;[^}]*border-radius:50%;[^}]*overflow:hidden;/)
 })
 
+test('optional Role Workbench entry opens its panel and fails without breaking local roles', () => {
+  const client = loadClient(makeStorage()).__test
+  let selected = null
+  assert.equal(client.openPersonaWorkbench({ selectPanel: id => { selected = id } }), true)
+  assert.equal(selected, 'persona-workbench')
+  assert.equal(client.openPersonaWorkbench({ selectPanel: () => { throw new Error('panel missing') } }), false)
+  assert.equal(client.openPersonaWorkbench({}), false)
+  assert.equal(client.openPersonaWorkbench(null), false)
+  const roles = fs.readFileSync(path.join(ROOT, 'client-src', 'roles.js'), 'utf8')
+  const css = fs.readFileSync(path.join(ROOT, 'client-src', 'story-styles.js'), 'utf8')
+  assert.match(roles, /t\('role\.workbenchLead'\)/)
+  assert.equal((roles.match(/onClick:openWorkbench/g) || []).length, 2)
+  assert.match(roles, /if \(!roles\.openWorkbench\?\.\(\)\) setNotice\(t\('role\.workbenchOpenFailed'\)\)/)
+  assert.match(css, /\.sb-roleImportBox \{[^}]*flex-wrap:wrap/)
+  assert.match(css, /\.sb-roleImportCopy, \.sb-roleImportActions \{ flex:none; \}/)
+})
+
 test('old workbench-bound slots become local snapshots without writing prompt or background', () => {
   const client = loadClient(makeStorage()).__test
   const workbench = [{

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.6",
-  "checkedAt": "2026-12-27T17:44:43+08:00",
+  "pluginVersion": "1.7.7",
+  "checkedAt": "2026-12-27T18:33:08+08:00",
   "dshVersion": "0.4.0-rc.1",
-  "notes": "v1.7.6 role-avatar fallback fix: real DSH 0.4.0-rc.1 was reloaded and observed at 1806x959, 728x884, and the desktop minimum width of 652x876. No-avatar fallbacks now remain circular at the same size and alignment as image avatars in the role picker, including the neutral default and a custom role without an avatar. At 652px, a temporary role with a deliberately long English name wrapped only in the text column while its 36px fallback stayed circular. The temporary roles were deleted, the existing three roles and their bindings were left in place, and the window was restored to maximized. The wide editor was recaptured in this version with empty display fields and focused display name; the regular, narrow, and short editor images were retained from v1.7.5 after full-size visual review because the fix changes only avatar sizing/failure fallback and those views still show square circular fallbacks with no overlap. The image-decode-failure transition is covered by the component source and regression assertions, not by a separately captured corrupt-image screenshot. Chinese live screenshots and the long English display label were observed; a complete English UI screenshot was not captured. These are manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
+  "notes": "v1.7.7 Role Workbench entry: real DSH 0.4.0-rc.1 at 1806x959 and the desktop minimum width of 652x876 shows the Role Workshop library section naming the separate optional dsh-plugin-persona-workbench plugin, explaining independent local copies and no auto-sync, and offering Open Role Workbench. In the live app the button switched the central panel to the actual Persona Workbench; returning through the sidebar reloaded Study Buddy and its import list showed the nine saved workbench personas as copies, with no workbench data changed. The first narrow capture exposed a tall flex-basis gap in the new import section; the narrow flex rules were corrected and the narrow image was recaptured showing compact copy and all three actions visible. The previous six editor and picker surfaces were retained from v1.7.6 after review because this patch changes only the library import section and its responsive layout; those views are unaffected. The missing-panel fallback is covered by the tested openPersonaWorkbench helper and notice path, not by uninstalling the workbench from the live profile. Only the Chinese UI was captured; English copy parity is covered by tests, not a live English screenshot. These are manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
   "surfaces": [
     {
       "id": "wide-role-editor",
@@ -89,6 +89,34 @@
         "The long English display name wraps to two lines inside the text column without stretching or shrinking the avatar.",
         "The no-avatar fallback remains a 36px circle aligned with the image avatars in the other rows, and the row grows only to fit its text.",
         "The dialog scrolls within its own body while the footer remains visible; the temporary role was removed and the window was restored afterward."
+      ]
+    },
+    {
+      "id": "wide-role-library-workbench",
+      "width": 1806,
+      "height": 959,
+      "pixelRatio": 1,
+      "state": "Role Workshop library at wide size with the optional Role Workbench explanation and Open Role Workbench entry",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-role-library-workbench.png",
+      "checks": [
+        "The section names dsh-plugin-persona-workbench as a separate optional plugin and says Study Buddy still works without it.",
+        "The copy states that only saved roles are copied, the copy is independently edited, there is no auto-sync and no draft read or write-back.",
+        "Open Role Workbench, Read again and View importable roles are visible; the live Open Role Workbench button switched to the actual Persona Workbench panel."
+      ]
+    },
+    {
+      "id": "narrow-role-library-workbench",
+      "width": 652,
+      "height": 876,
+      "pixelRatio": 1,
+      "state": "Role Workshop library scrolled to the Workbench section at the desktop minimum width",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/narrow-role-library-workbench.png",
+      "checks": [
+        "At 652x876 the Workbench copy stacks above its actions without a tall blank gap or horizontal overflow.",
+        "Open Role Workbench, Read again and View importable roles remain visible in one wrapped action row above the dialog footer.",
+        "The dialog body scroll keeps the Workbench section reachable while the footer stays fixed."
       ]
     }
   ]
