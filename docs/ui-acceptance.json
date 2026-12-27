@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.7",
-  "checkedAt": "2026-12-27T18:33:08+08:00",
+  "pluginVersion": "1.7.8",
+  "checkedAt": "2026-12-27T18:40:24+08:00",
   "dshVersion": "0.4.0-rc.1",
-  "notes": "v1.7.7 Role Workbench entry: real DSH 0.4.0-rc.1 at 1806x959 and the desktop minimum width of 652x876 shows the Role Workshop library section naming the separate optional dsh-plugin-persona-workbench plugin, explaining independent local copies and no auto-sync, and offering Open Role Workbench. In the live app the button switched the central panel to the actual Persona Workbench; returning through the sidebar reloaded Study Buddy and its import list showed the nine saved workbench personas as copies, with no workbench data changed. The first narrow capture exposed a tall flex-basis gap in the new import section; the narrow flex rules were corrected and the narrow image was recaptured showing compact copy and all three actions visible. The previous six editor and picker surfaces were retained from v1.7.6 after review because this patch changes only the library import section and its responsive layout; those views are unaffected. The missing-panel fallback is covered by the tested openPersonaWorkbench helper and notice path, not by uninstalling the workbench from the live profile. Only the Chinese UI was captured; English copy parity is covered by tests, not a live English screenshot. These are manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
+  "notes": "v1.7.8 entry link and subtraction: this patch adds clickable Persona Workbench links and trims maintainer-only README material, removes the superseded LibraryView component plus orphaned helpers, and deletes 12 CSS classes and their responsive rules that were used only by that old component. No rendered current view changed, so the eight live UI images from v1.7.7 are retained after reviewing that none references the removed old library. The live plugin was rebuilt and reloaded; the 75-test suite, generated client check, README audit with zero warnings, and UI acceptance manifest checks passed. The unchanged interface claims remain manual observations plus unit-tested behavior, not a pixel-diff or a learning-effect claim.",
   "surfaces": [
     {
       "id": "wide-role-editor",

@@ -69,14 +69,6 @@
       return h('div', null, sourceIds.map(id => h('button', { key:id, type:'button', className:'sb-citation', title:chunkTitle(course, id), onClick:() => onCite?.(id) }, `[${id}]`)))
     }
 
-    function RelativeTime({ value, language }) {
-      if (!value) return null
-      try {
-        const date = new Date(value)
-        return h('span', null, new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', { month:'short', day:'numeric' }).format(date))
-      } catch { return h('span', null, String(value).slice(0, 10)) }
-    }
-
     function studyError(t, error) {
       return apiErrorText(t, error)
     }

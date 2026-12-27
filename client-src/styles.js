@@ -22,23 +22,11 @@
 .sb-btnSmall { min-height:28px; padding:3px 9px; font-size:12px; border-radius:7px; }
 .sb-iconBtn { width:34px; padding:0; }
 .sb-page { flex:1; min-height:0; overflow:auto; padding:clamp(22px,3.2vw,44px); }
-.sb-library { max-width:1600px; margin:0 auto; width:100%; }
-.sb-hero { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:28px; }
 .sb-kicker { margin:0 0 6px; color:var(--dsw-alias-brand-primary); font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
-.sb-title { margin:0; font-size:clamp(25px,3vw,38px); line-height:1.22; letter-spacing:-.025em; }
-.sb-subtitle { margin:9px 0 0; max-width:70ch; color:var(--dsw-alias-label-secondary); }
 .sb-muted { color:var(--dsw-alias-label-secondary); }
 .sb-small { font-size:12px; }
-.sb-courseGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)); gap:16px; }
-.sb-courseCard { display:flex; flex-direction:column; gap:12px; min-height:210px; padding:19px; border:1px solid var(--dsw-alias-border-l1); border-radius:16px; background:var(--dsw-alias-bg-layer-1); box-shadow:0 1px 1px rgba(0,0,0,.03); }
-.sb-courseCard:hover { border-color:var(--dsw-alias-border-l2); }
-.sb-courseTop { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.sb-courseTitle { margin:0; font-size:17px; line-height:1.4; }
-.sb-courseDesc { margin:0; color:var(--dsw-alias-label-secondary); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .sb-progressTrack { height:7px; border-radius:99px; background:var(--dsw-alias-bg-layer-2); overflow:hidden; }
 .sb-progressFill { height:100%; border-radius:inherit; background:var(--dsw-alias-brand-primary); transition:width .25s ease; }
-.sb-metaRow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--dsw-alias-label-secondary); font-size:12px; }
-.sb-cardActions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:4px; }
 .sb-empty { display:flex; align-items:center; justify-content:center; min-height:55vh; text-align:center; padding:24px; }
 .sb-emptyInner { max-width:560px; padding:34px; border:1px dashed var(--dsw-alias-border-l2); border-radius:22px; background:var(--dsw-alias-bg-layer-1); }
 .sb-emptyArt { width:76px; height:76px; display:grid; place-items:center; margin:0 auto 16px; border-radius:24px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
@@ -180,7 +168,6 @@
 @media (max-width: 900px) {
   .sb-importGrid { grid-template-columns:minmax(0,1fr); }
   .sb-ratingGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .sb-hero { flex-direction:column; }
 }
 @media (max-width: 560px) {
   .sb-page { padding:16px; }
@@ -322,7 +309,6 @@
   .sb-misGroup { padding:12px; }
   .sb-misCard { padding:12px; }
 }
-.sb-heroActions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
 .sb-emptyActions { justify-content:center; }
 .sb-archiveOverlay { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(4,10,24,.74); backdrop-filter:blur(5px); }
 .sb-archiveModal { display:flex; flex-direction:column; width:min(900px,100%); max-height:calc(100vh - 36px); min-height:0; overflow:hidden; border:1px solid var(--dsw-alias-border-l2); border-radius:18px; background:var(--dsw-alias-bg-base); box-shadow:0 24px 80px rgba(0,0,0,.4); }
@@ -361,8 +347,6 @@
 .sb-archiveUndo p { margin:4px 0 0; }
 .sb-archiveFoot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 22px; border-top:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); }
 @media (max-width: 620px) {
-  .sb-hero { flex-wrap:wrap; gap:14px; }
-  .sb-heroActions { justify-content:flex-start; }
   .sb-archiveOverlay { padding:8px; }
   .sb-archiveModal { max-height:calc(100vh - 16px); border-radius:14px; }
   .sb-archiveHead { padding:15px 14px 12px; }

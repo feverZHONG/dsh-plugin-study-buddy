@@ -67,10 +67,13 @@ test('error codes become localized, actionable messages', () => {
   assert.equal(apiErrorText(t, { code: 'unknown-code', message: 'raw text' }), 'raw text')
 })
 
-test('the subtracted tutor and progress dashboard stay out of the bundle while practice and review remain', () => {
+test('the superseded library, tutor, and progress dashboard stay out of the bundle while practice and review remain', () => {
   const bundle = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   const host = fs.readFileSync(path.join(ROOT, 'index.js'), 'utf8')
-  for (const removed of ['studyApi.tutor', 'TutorDrawer', 'ProgressPane', 'tabs.progress', 'sb-msgRole', 'sb-progressGrid']) {
+  for (const removed of [
+    'studyApi.tutor', 'TutorDrawer', 'ProgressPane', 'tabs.progress', 'sb-msgRole', 'sb-progressGrid',
+    'function LibraryView', 'function RelativeTime', 'toggleActivity', 'sb-courseGrid', 'sb-heroActions',
+  ]) {
     assert.equal(bundle.includes(removed), false, `${removed} should not return to the generated client`)
   }
   assert.equal(host.includes("register('/tutor'"), false, 'the tutor route should not be registered')

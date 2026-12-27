@@ -1776,23 +1776,11 @@ function round1(value) {
 .sb-btnSmall { min-height:28px; padding:3px 9px; font-size:12px; border-radius:7px; }
 .sb-iconBtn { width:34px; padding:0; }
 .sb-page { flex:1; min-height:0; overflow:auto; padding:clamp(22px,3.2vw,44px); }
-.sb-library { max-width:1600px; margin:0 auto; width:100%; }
-.sb-hero { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:28px; }
 .sb-kicker { margin:0 0 6px; color:var(--dsw-alias-brand-primary); font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
-.sb-title { margin:0; font-size:clamp(25px,3vw,38px); line-height:1.22; letter-spacing:-.025em; }
-.sb-subtitle { margin:9px 0 0; max-width:70ch; color:var(--dsw-alias-label-secondary); }
 .sb-muted { color:var(--dsw-alias-label-secondary); }
 .sb-small { font-size:12px; }
-.sb-courseGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)); gap:16px; }
-.sb-courseCard { display:flex; flex-direction:column; gap:12px; min-height:210px; padding:19px; border:1px solid var(--dsw-alias-border-l1); border-radius:16px; background:var(--dsw-alias-bg-layer-1); box-shadow:0 1px 1px rgba(0,0,0,.03); }
-.sb-courseCard:hover { border-color:var(--dsw-alias-border-l2); }
-.sb-courseTop { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.sb-courseTitle { margin:0; font-size:17px; line-height:1.4; }
-.sb-courseDesc { margin:0; color:var(--dsw-alias-label-secondary); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .sb-progressTrack { height:7px; border-radius:99px; background:var(--dsw-alias-bg-layer-2); overflow:hidden; }
 .sb-progressFill { height:100%; border-radius:inherit; background:var(--dsw-alias-brand-primary); transition:width .25s ease; }
-.sb-metaRow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--dsw-alias-label-secondary); font-size:12px; }
-.sb-cardActions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:4px; }
 .sb-empty { display:flex; align-items:center; justify-content:center; min-height:55vh; text-align:center; padding:24px; }
 .sb-emptyInner { max-width:560px; padding:34px; border:1px dashed var(--dsw-alias-border-l2); border-radius:22px; background:var(--dsw-alias-bg-layer-1); }
 .sb-emptyArt { width:76px; height:76px; display:grid; place-items:center; margin:0 auto 16px; border-radius:24px; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
@@ -1934,7 +1922,6 @@ function round1(value) {
 @media (max-width: 900px) {
   .sb-importGrid { grid-template-columns:minmax(0,1fr); }
   .sb-ratingGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .sb-hero { flex-direction:column; }
 }
 @media (max-width: 560px) {
   .sb-page { padding:16px; }
@@ -2076,7 +2063,6 @@ function round1(value) {
   .sb-misGroup { padding:12px; }
   .sb-misCard { padding:12px; }
 }
-.sb-heroActions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
 .sb-emptyActions { justify-content:center; }
 .sb-archiveOverlay { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(4,10,24,.74); backdrop-filter:blur(5px); }
 .sb-archiveModal { display:flex; flex-direction:column; width:min(900px,100%); max-height:calc(100vh - 36px); min-height:0; overflow:hidden; border:1px solid var(--dsw-alias-border-l2); border-radius:18px; background:var(--dsw-alias-bg-base); box-shadow:0 24px 80px rgba(0,0,0,.4); }
@@ -2115,8 +2101,6 @@ function round1(value) {
 .sb-archiveUndo p { margin:4px 0 0; }
 .sb-archiveFoot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 22px; border-top:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); }
 @media (max-width: 620px) {
-  .sb-hero { flex-wrap:wrap; gap:14px; }
-  .sb-heroActions { justify-content:flex-start; }
   .sb-archiveOverlay { padding:8px; }
   .sb-archiveModal { max-height:calc(100vh - 16px); border-radius:14px; }
   .sb-archiveHead { padding:15px 14px 12px; }
@@ -2485,73 +2469,8 @@ function round1(value) {
       return h('div', null, sourceIds.map(id => h('button', { key:id, type:'button', className:'sb-citation', title:chunkTitle(course, id), onClick:() => onCite?.(id) }, `[${id}]`)))
     }
 
-    function RelativeTime({ value, language }) {
-      if (!value) return null
-      try {
-        const date = new Date(value)
-        return h('span', null, new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en', { month:'short', day:'numeric' }).format(date))
-      } catch { return h('span', null, String(value).slice(0, 10)) }
-    }
-
     function studyError(t, error) {
       return apiErrorText(t, error)
-    }
-
-    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, onArchive, builtinNotice, onDismissBuiltinNotice }) {
-      if (courses.length === 0) {
-        return h('div', { className:'sb-page' },
-          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
-          h('div', { className:'sb-empty' },
-            h('div', { className:'sb-emptyInner' },
-              h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
-              h('h2', null, t('library.emptyTitle')),
-              h('p', null, t('library.emptyBody')),
-              h('div', { className:'sb-row sb-emptyActions' },
-                h(Btn, { variant:'primary', onClick:onImport }, t('library.import')),
-                h(Btn, { onClick:onArchive }, t('library.archive'))))))
-      }
-      const cards = courses.map(course => {
-        const stats = course.stats
-        const builtin = course.origin === 'builtin'
-        const lastAttempt = course.mastery ? Object.values(course.mastery).map(item => item.lastAttemptAt).filter(Boolean).sort().at(-1) : null
-        return h('article', { key:course.id, className:'sb-courseCard' },
-          h('div', { className:'sb-courseTop' },
-            h('div', { style:{ minWidth:0 } },
-              h('div', { className:'sb-row', style:{ alignItems:'center', gap:'8px', flexWrap:'wrap' } },
-                h('h2', { className:'sb-courseTitle', style:{ margin:0 } }, course.title),
-                builtin ? h('span', { className:'sb-pill sb-builtinBadge' }, t('library.builtinBadge')) : null),
-              h('div', { className:'sb-metaRow' },
-                h('span', null, t('library.questions', { n:stats.totalQuestions })),
-                builtin ? h('span', null, t('library.builtinFor', { version:course.updatedForVersion, revision:course.packRevision })) : null,
-                h('span', null, lastAttempt ? h(RelativeTime, { value:lastAttempt, language }) : t('status.new')))),
-            h('span', { className:'sb-pill' }, `${stats.masteredPercent}%`)),
-          h('p', { className:'sb-courseDesc' }, course.description || course.goal || t('app.tagline')),
-          h('div', null,
-            h('div', { className:'sb-metaRow', style:{ marginBottom:'5px' } },
-              h('span', null, t('library.mastered', { done:stats.mastered, total:stats.totalPoints })),
-              h('span', { className:stats.due > 0 ? '' : 'sb-muted' }, stats.due > 0 ? t('library.due', { n:stats.due }) : t('library.noDue')),
-              stats.retellDue > 0 ? h('span', null, t('library.retellDue', { n:stats.retellDue })) : null,
-              stats.misconceptionsPending > 0 ? h('span', null, t('library.misconceptions', { n:stats.misconceptionsPending })) : null),
-            h('div', { className:'sb-progressTrack', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':100, 'aria-valuenow':stats.masteredPercent },
-              h('div', { className:'sb-progressFill', style:{ width:`${stats.masteredPercent}%` } }))),
-          h('div', { className:'sb-cardActions' },
-            h(Btn, { variant:'primary', onClick:() => onOpen(course.id) }, `${t('library.open')}`, h(ArrowIcon, { direction:'right' })),
-            builtin
-              ? h(Btn, { variant:'ghost', small:true, onClick:() => onResetBuiltin(course) }, t('library.resetProgress'))
-              : h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete'))))
-      })
-      return h('div', { className:'sb-page' },
-        h('div', { className:'sb-library' },
-          h('div', { className:'sb-hero' },
-            h('div', null,
-              h('p', { className:'sb-kicker' }, t('app.local')),
-              h('h1', { className:'sb-title' }, t('library.title')),
-              h('p', { className:'sb-subtitle' }, `${t('library.courseCount', { n:courses.length })} · ${t('app.tagline')}`)),
-            h('div', { className:'sb-heroActions' },
-              h(Btn, { onClick:onArchive }, t('library.archive')),
-              h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`))),
-          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
-          h('div', { className:'sb-courseGrid' }, cards)))
     }
 
     function ImportFlow({ t, language, models, onBack, onSaved }) {
@@ -2672,11 +2591,6 @@ function round1(value) {
           else next.add(id)
           return next
         })
-      }
-
-      function toggleActivity(event, id) {
-        event.stopPropagation()
-        if (draft) toggleNode(id)
       }
 
       async function save() {

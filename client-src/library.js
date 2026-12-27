@@ -1,60 +1,3 @@
-    function LibraryView({ courses, t, language, onImport, onOpen, onDelete, onResetBuiltin, onArchive, builtinNotice, onDismissBuiltinNotice }) {
-      if (courses.length === 0) {
-        return h('div', { className:'sb-page' },
-          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
-          h('div', { className:'sb-empty' },
-            h('div', { className:'sb-emptyInner' },
-              h('div', { className:'sb-emptyArt' }, h(StudyGlyph, { size:36 })),
-              h('h2', null, t('library.emptyTitle')),
-              h('p', null, t('library.emptyBody')),
-              h('div', { className:'sb-row sb-emptyActions' },
-                h(Btn, { variant:'primary', onClick:onImport }, t('library.import')),
-                h(Btn, { onClick:onArchive }, t('library.archive'))))))
-      }
-      const cards = courses.map(course => {
-        const stats = course.stats
-        const builtin = course.origin === 'builtin'
-        const lastAttempt = course.mastery ? Object.values(course.mastery).map(item => item.lastAttemptAt).filter(Boolean).sort().at(-1) : null
-        return h('article', { key:course.id, className:'sb-courseCard' },
-          h('div', { className:'sb-courseTop' },
-            h('div', { style:{ minWidth:0 } },
-              h('div', { className:'sb-row', style:{ alignItems:'center', gap:'8px', flexWrap:'wrap' } },
-                h('h2', { className:'sb-courseTitle', style:{ margin:0 } }, course.title),
-                builtin ? h('span', { className:'sb-pill sb-builtinBadge' }, t('library.builtinBadge')) : null),
-              h('div', { className:'sb-metaRow' },
-                h('span', null, t('library.questions', { n:stats.totalQuestions })),
-                builtin ? h('span', null, t('library.builtinFor', { version:course.updatedForVersion, revision:course.packRevision })) : null,
-                h('span', null, lastAttempt ? h(RelativeTime, { value:lastAttempt, language }) : t('status.new')))),
-            h('span', { className:'sb-pill' }, `${stats.masteredPercent}%`)),
-          h('p', { className:'sb-courseDesc' }, course.description || course.goal || t('app.tagline')),
-          h('div', null,
-            h('div', { className:'sb-metaRow', style:{ marginBottom:'5px' } },
-              h('span', null, t('library.mastered', { done:stats.mastered, total:stats.totalPoints })),
-              h('span', { className:stats.due > 0 ? '' : 'sb-muted' }, stats.due > 0 ? t('library.due', { n:stats.due }) : t('library.noDue')),
-              stats.retellDue > 0 ? h('span', null, t('library.retellDue', { n:stats.retellDue })) : null,
-              stats.misconceptionsPending > 0 ? h('span', null, t('library.misconceptions', { n:stats.misconceptionsPending })) : null),
-            h('div', { className:'sb-progressTrack', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':100, 'aria-valuenow':stats.masteredPercent },
-              h('div', { className:'sb-progressFill', style:{ width:`${stats.masteredPercent}%` } }))),
-          h('div', { className:'sb-cardActions' },
-            h(Btn, { variant:'primary', onClick:() => onOpen(course.id) }, `${t('library.open')}`, h(ArrowIcon, { direction:'right' })),
-            builtin
-              ? h(Btn, { variant:'ghost', small:true, onClick:() => onResetBuiltin(course) }, t('library.resetProgress'))
-              : h(Btn, { variant:'ghost', small:true, onClick:() => onDelete(course) }, t('common.delete'))))
-      })
-      return h('div', { className:'sb-page' },
-        h('div', { className:'sb-library' },
-          h('div', { className:'sb-hero' },
-            h('div', null,
-              h('p', { className:'sb-kicker' }, t('app.local')),
-              h('h1', { className:'sb-title' }, t('library.title')),
-              h('p', { className:'sb-subtitle' }, `${t('library.courseCount', { n:courses.length })} · ${t('app.tagline')}`)),
-            h('div', { className:'sb-heroActions' },
-              h(Btn, { onClick:onArchive }, t('library.archive')),
-              h(Btn, { variant:'primary', onClick:onImport }, `＋ ${t('library.import')}`))),
-          builtinNotice ? h(Banner, { tone:'info', onClose:onDismissBuiltinNotice }, builtinNotice) : null,
-          h('div', { className:'sb-courseGrid' }, cards)))
-    }
-
     function ImportFlow({ t, language, models, onBack, onSaved }) {
       const [sources, setSources] = useState([])
       const [pasteText, setPasteText] = useState('')
@@ -173,11 +116,6 @@
           else next.add(id)
           return next
         })
-      }
-
-      function toggleActivity(event, id) {
-        event.stopPropagation()
-        if (draft) toggleNode(id)
       }
 
       async function save() {
