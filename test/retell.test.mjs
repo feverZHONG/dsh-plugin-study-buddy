@@ -321,6 +321,7 @@ test('built-in retell versions preserve history, reset only their own schedule, 
   pack.packRevision = 8
   pack.updatedForVersion = '1.7.11'
   pack.changeSummary.zh = '再次更新。'
+  pack.content.nodes.find(node => node.id === 'node-cycle').retellVersion = 3
   store = await openStudyStore(storageContext(memory), { builtinPack: pack })
   const deferred = await store.syncBuiltin({ locale: 'zh' })
   assert.equal(deferred.builtinSync.action, 'deferred')

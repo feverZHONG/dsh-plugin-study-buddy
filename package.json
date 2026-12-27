@@ -1,6 +1,6 @@
 {
   "name": "@feverZHONG/dsh-plugin-study-buddy",
-  "version": "1.7.9",
+  "version": "1.7.10",
   "private": true,
   "type": "module",
   "description": "A DSH learning companion for reading, source-grounded retell feedback, and learner-confirmed gaps. Roles change presentation only; grading and evidence stay fixed.",

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "plugin": "@feverZHONG/dsh-plugin-study-buddy",
-  "pluginVersion": "1.7.9",
-  "checkedAt": "2026-12-28T01:42:05+08:00",
+  "pluginVersion": "1.7.10",
+  "checkedAt": "2026-12-28T01:53:24+08:00",
   "dshVersion": "0.4.0-rc.1",
-  "notes": "v1.7.9 built-in course r6: this patch updates only the bundled bilingual content pack (two new chapters, four points, eight new questions, four new cards, two new handbook sources), tests, README, and related maintenance docs; browser UI source and the generated client were not changed. The eight live role editor, picker, and optional Role Workbench images from v1.7.7 remain valid for v1.7.9 because none shows the built-in course content. The changed course was not visually re-verified in the running DSH desktop: the local profile has an unfinished built-in cold retell round started 2026-12-24 that defers content updates under the pack rules, and after plugin and bundle disable-enable the opened panel still showed content pack r5. The r5-to-r6 progress-preservation, new-lessons-empty, structure, and deferred-update paths are covered by the 76 passing automated tests; no new screenshots were produced and no user round or user-owned course was modified.",
+  "notes": "v1.7.10 hot-update application fix: the built-in course pack and its linked installation were already r6 at updatedForVersion 1.7.9; the stale 1.0.0/r5 display came from the saved r5 course, which the old rule deferred while any round was active. The sync rule now defers only when an update removes or changes an in-progress question semantic version, removes an active retell node, or changes its retell version. In the running DSH desktop at 1806x959, set_plugin hot reload loaded the new host code without a restart, the library showed the r6 update notice, and the built-in card changed to 16 chapters, for v1.7.9, content pack r6 while the 2026-12-24 cold retell round on node-cycle stayed active with its saved answer. No learning record was created, answered, reset, ended, or abandoned, and the user-owned course and role data stayed unchanged. The added wide knowledge-map image shows the two new chapters, four new points, the misunderstanding lesson card and its source passage. The original eight role editor, picker, and Role Workbench surfaces remain valid because this patch changes no browser UI source and none of those images shows built-in course content. Narrow-width verification of the new course content and a fresh live quiz/reset cycle were not performed; the pack structure, update preservation and affected/unaffected active-round paths are covered by the 77 passing automated tests.",
   "surfaces": [
     {
       "id": "wide-role-editor",
@@ -117,6 +117,21 @@
         "At 652x876 the Workbench copy stacks above its actions without a tall blank gap or horizontal overflow.",
         "Open Role Workbench, Read again and View importable roles remain visible in one wrapped action row above the dialog footer.",
         "The dialog body scroll keeps the Workbench section reachable while the footer stays fixed."
+      ]
+    },
+    {
+      "id": "wide-builtin-course-r6",
+      "width": 1806,
+      "height": 959,
+      "pixelRatio": 1,
+      "state": "Built-in course updated in place from r5 to r6 during an unfinished cold retell round; Knowledge map showing the new lessons and the selected Misconception lesson card",
+      "method": "manual",
+      "screenshot": "docs/images/acceptance/wide-builtin-course-r6.png",
+      "checks": [
+        "After plugin_manager set_plugin hot reload, DSH showed the r6 update notice and the built-in card changed to 16 chapters, for v1.7.9, content pack r6, without restarting DSH.",
+        "The 2026-12-24 cold retell on node-cycle remained active with its saved answer; no round was finished, abandoned, or reset, and the user-owned course and roles were unchanged.",
+        "At 1806x959 the knowledge map exposed both new chapters and four new points; selecting the Misconception lesson showed its title, steps, callout, citations, and source passage.",
+        "The screenshot contains built-in course content only, not the user-owned course description or the saved retell answer."
       ]
     }
   ]

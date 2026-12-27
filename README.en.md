@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.9 (2026-12-28), built-in course r6**: the bundled course *Getting the most from Study Buddy: sources to mastery* now covers the misconception notebook and immediate/delayed verification, Role Workshop and the optional Role Workbench, and follow-up rehearsal boundaries, with updated scope for model calls. Existing points, questions, and progress are kept; two new chapters with four points start not learned. The content pack moves from r5 to r6.
+> **v1.7.10 (2026-12-28), built-in update application fix**: a built-in course revision now waits only when it would remove or change the meaning of an in-progress question, or remove the node or change the retell version used by an active retell round. Other revisions apply after hot reload while unaffected active rounds stay open. The content remains r6 (v1.7.9 added misconceptions and two verification levels, Role Workshop and the optional Role Workbench, follow-up rehearsal boundaries, and related explanations).
 
 ## What is Study Buddy?
 

@@ -323,6 +323,33 @@ test('an unfinished session defers content updates; reset clears progress withou
   assert.equal(reset.courses.find(item => item.origin === 'user').title, 'My private course')
 })
 
+test('unaffected active quiz and retell rounds continue when a built-in pack update applies', async () => {
+  const memory = {}
+  let store = await openStudyStore(storageContext(memory))
+  const seeded = await store.syncBuiltin({ locale: 'zh' })
+  const courseId = seeded.courses.find(item => item.origin === 'builtin').id
+  const quiz = await store.startSession({ courseId, mode: 'quiz', nodeId: 'node-evidence', count: 10 })
+  await store.answer({ courseId, sessionId: quiz.sessionId, questionId: 'q-evidence-fill', response: '不会' })
+  const retell = await store.startRetell({ courseId, nodeId: 'node-cycle' })
+  const answer = await store.submitRetell({ courseId, sessionId: retell.retellSession.id, text: '先理解，再回忆，然后用题目检查。' })
+
+  store = await openStudyStore(storageContext(memory), { builtinPack: updatedPack() })
+  const updated = await store.syncBuiltin({ locale: 'zh' })
+  assert.equal(updated.builtinSync.action, 'updated')
+  const builtin = updated.courses.find(item => item.origin === 'builtin')
+  assert.equal(builtin.packRevision, 7)
+  assert.equal(builtin.nodes.some(node => node.id === 'node-added'), true)
+  assert.equal(builtin.nodes.some(node => node.id === 'node-review'), false)
+  assert.equal(builtin.sessions.some(session => session.id === quiz.sessionId && !session.endedAt), true)
+  assert.equal(builtin.retellSessions.some(session => session.id === retell.retellSession.id && session.status === 'active'), true)
+  assert.equal(builtin.retellAttempts.some(attempt => attempt.id === answer.retellAttempt.id), true)
+  const stored = memory.state.courses.find(item => item.origin === 'builtin')
+  assert.equal(stored.sessions.some(session => session.id === quiz.sessionId && !session.endedAt), true)
+  assert.equal(stored.retellSessions.some(session => session.id === retell.retellSession.id && session.status === 'active'), true)
+  const next = await store.answer({ courseId, sessionId: quiz.sessionId, questionId: 'q-evidence-two', response: ['a', 'b'] })
+  assert.equal(next.result.outcome, 'correct')
+})
+
 test('legacy storage migrates its courses to user origin and a bad pack leaves old courses usable', async () => {
   const legacyUser = {
     id: 'legacy-user', title: 'Legacy', description: '', goal: '', language: 'en', weeklyGoal: 3,
