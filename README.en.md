@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 
 > **Category: code plugin (Host + Web Client) · learning and review (`education`)**
 >
-> **v1.7.10 (2026-12-28), built-in update application fix**: a built-in course revision now waits only when it would remove or change the meaning of an in-progress question, or remove the node or change the retell version used by an active retell round. Other revisions apply after hot reload while unaffected active rounds stay open. The content remains r6 (v1.7.9 added misconceptions and two verification levels, Role Workshop and the optional Role Workbench, follow-up rehearsal boundaries, and related explanations).
+> **v1.7.11 (2026-12-30), DSH 0.4.0-rc.2 compatibility maintenance**: adopts DSH 0.4.0-rc.2 as the supported baseline, updates `engines.dsh`, and rechecks the Host, Client, model, and panel entry points the plugin uses. It changes no runtime features; courses, roles, grading, evidence, storage, and UI behavior remain unchanged. The built-in course content stays r6 (for v1.7.9).
 
 ## What is Study Buddy?
 
@@ -60,8 +60,8 @@ A DeepSeek Harness (DSH) WebUI learning companion. Study Buddy reads with you, t
 | Item | Details |
 |:--|:--|
 | Package | `@feverZHONG/dsh-plugin-study-buddy` (loader row `study-buddy`, same client module id) |
-| Runtime | DSH 0.4.0-rc.1 |
-| `engines.dsh` | `^0.4.0-rc.1` |
+| Runtime | DSH 0.4.0-rc.2 |
+| `engines.dsh` | `^0.4.0-rc.2` |
 | Host | ESM, `index.js` + `lib/` |
 | Client | `client-src/` builds to `client.js`; DSH supplies React |
 | Storage | DSH `storageDomain` `study_buddy`; roles and conversations in browser localStorage |
